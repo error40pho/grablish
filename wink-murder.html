@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grab Lish! Oh My God, The Killer!</title>
+<meta name="claude:search" content="A party role dealer for Wink Murder called Grab Lish: Oh My God, The Killer! Enter the players and pass the phone so each person privately flips a card to see if they are the Killer, the Detective or a Guest. The killer winks to kill, the detective must catch them. Optional room code lets every player see their own role on their own phone. Like Murder in the Dark or Mafia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--killer:#B3164F;--detective:#F2B33D;--guest:#2F5FB8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,h2,.big,.btn,.card p{font-family:'Fredoka',Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.top h1{font-size:32px;line-height:1.05;margin:0;font-weight:600}
+.top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
+</style>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Grab Lish! home">
+<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
+<h1>Grab Lish! <small>Oh My God, The Killer!</small></h1>
+</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<style>
+.room{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.roomBtn{border:1px solid #4A4363;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#2B2640;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#C9C3DA;font-size:15px}
+.rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#E8457A;color:#1E1A2E}
+.rrow button.alt{background:#F4F1E8}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #4A4363;background:#16132A;color:#F4F1E8;min-height:44px}
+.rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
+</style>
+<div class="room">
+<button id="roomBtn" class="roomBtn">Play together</button>
+<div id="roomPanel" class="roompanel" hidden>
+<div id="roomStart">
+<p>Optional: play on several phones at once. One phone hosts, the others join with the host’s code.</p>
+<div class="rrow">
+<button id="roomHost">Host a room</button>
+<label for="roomCode" class="rs" style="margin:0!important">Code</label>
+<input id="roomCode" maxlength="4" autocomplete="off">
+<button id="roomJoin" class="alt">Join</button>
+</div>
+</div>
+<div id="roomOn" class="rrow" hidden><button id="roomLeave" class="alt">Leave room</button></div>
+<p id="roomStatus" class="rs" aria-live="polite"></p>
+</div>
+</div>
+
+<style>
+main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
+.panel{background:var(--panel);border-radius:24px;padding:20px}
+h2{font-size:28px;margin:0 0 6px;font-weight:600}
+.muted{color:var(--soft);margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
+textarea,input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.row>*{flex:1 1 160px}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#1E1A2E}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:default}
+.card{border-radius:28px;min-height:min(56dvh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;background:var(--panel)}
+.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.flip{animation:flip .4s ease-in-out}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.card .who{font-size:clamp(26px,5vw,40px);font-weight:600;margin:0}
+.card .sub{font-family:'Nunito Sans',Arial,sans-serif;color:var(--soft);font-size:17px;margin:8px 0 0}
+.card .role{font-size:clamp(48px,11vw,96px);font-weight:700;line-height:1;margin:6px 0 10px}
+.card .txt{font-family:'Nunito Sans',Arial,sans-serif;font-size:18px;max-width:520px;margin:0}
+.card.killer{background:var(--killer)}.card.guest{background:var(--guest)}.card.detective{background:var(--detective);color:#2A1E0F}.card.detective .txt,.card.detective .who{color:#2A1E0F}
+.icon{width:110px;height:80px}
+.prog{color:var(--soft);text-align:center;margin:12px 0 0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.list li{border-radius:14px;padding:10px 14px;font-weight:700}
+</style>
+<main>
+<div id="meBox" hidden style="margin:0 0 14px">
+<label for="me">Which player is on this phone?</label>
+<select id="me"></select>
+</div>
+
+<section id="setup" class="panel">
+<h2>Who’s playing?</h2>
+<p class="muted" id="setupNote">Add everyone’s name, one per line. With 4 or more players, one person is also the Detective.</p>
+<label for="names">Players</label>
+<textarea id="names"></textarea>
+<div class="row">
+<div><label for="nChasers">Killers</label><input id="nChasers" type="number" min="1" value="1" inputmode="numeric"></div>
+<button class="btn" id="deal">Deal secret roles</button>
+</div>
+</section>
+
+<section id="reveal" hidden>
+<div id="card" class="card back"></div>
+<p class="prog" id="prog"></p>
+<div class="row">
+<button class="btn" id="next" hidden>Hide it and pass on</button>
+<button class="btn ghost" id="showAll">Reveal everyone</button>
+<button class="btn ghost" id="again">Deal again</button>
+<button class="btn ghost" id="edit">Change players</button>
+</div>
+<ul class="list" id="all" hidden></ul>
+</section>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+// ---- Room mode: optional play-together over the internet (PeerJS, no sign-up) ----
+// The host's phone runs the game; everyone else's phone mirrors it and sends taps to the host.
+const Room={peer:null,conns:[],host:false,code:null};
+function roomSay(t){const e=document.getElementById('roomStatus');if(e)e.textContent=t}
+function roomUI(){
+  const on=!!Room.code;
+  document.getElementById('roomStart').hidden=on;
+  document.getElementById('roomOn').hidden=!on;
+  const n=document.getElementById('roomBtn');if(n)n.textContent=on?'Room '+Room.code:'Play together';
+}
+function roomCount(){roomSay('Room '+Room.code+' · '+(Room.conns.length+1)+' phone'+(Room.conns.length?'s':'')+' connected. Share the code.')}
+function roomReady(){if(typeof Peer==='undefined'){roomSay('Room mode needs the internet and a normal web browser. It doesn’t run inside this preview.');return false}return true}
+function hostRoom(prefix){
+  if(!roomReady())return;
+  roomSay('Opening a room…');
+  const code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');
+  const peer=new Peer(prefix+code);Room.peer=peer;
+  peer.on('open',()=>{Room.host=true;Room.code=code;roomUI();roomCount();onRoomChange()});
+  peer.on('connection',c=>{
+    c.on('open',()=>{Room.conns.push(c);c.send({type:'state',s:snapshot()});roomCount()});
+    c.on('data',d=>{if(d&&d.type==='act')act(d.a,true)});
+    c.on('close',()=>{Room.conns=Room.conns.filter(x=>x!==c);roomCount()});
+  });
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom(prefix)}else roomSay('Couldn’t open a room ('+e.type+'). Check your internet and try again.')});
+}
+function joinRoom(prefix,code){
+  if(!roomReady())return;
+  code=(code||'').trim().toUpperCase();
+  if(code.length!==4){roomSay('Room codes have 4 letters.');return}
+  roomSay('Joining '+code+'…');
+  const peer=new Peer();Room.peer=peer;
+  peer.on('open',()=>{
+    const c=peer.connect(prefix+code,{reliable:true});
+    c.on('open',()=>{Room.conns=[c];Room.code=code;Room.host=false;roomUI();roomSay('Joined room '+code+'. The host’s phone runs the game.');onRoomChange()});
+    c.on('data',d=>{if(d&&d.type==='state')takeState(d.s)});
+    c.on('close',()=>{roomSay('The room closed.');leaveRoom(true)});
+  });
+  peer.on('error',e=>roomSay(e.type==='peer-unavailable'?'No room with that code. Check it with the host.':'Couldn’t join ('+e.type+'). Try Wi-Fi, or try again.'));
+}
+function leaveRoom(quiet){
+  try{Room.peer&&Room.peer.destroy()}catch(e){}
+  Room.peer=null;Room.conns=[];Room.host=false;Room.code=null;roomUI();
+  if(!quiet)roomSay('You left the room. You’re playing on your own phone again.');
+  onRoomChange();
+}
+function act(a,fromGuest){
+  if(Room.code&&!Room.host&&!fromGuest){const c=Room.conns[0];if(c&&c.open)c.send({type:'act',a});return}
+  apply(a);
+}
+function broadcast(){if(Room.host)Room.conns.forEach(c=>{if(c.open)c.send({type:'state',s:snapshot()})})}
+function wireRoom(prefix){
+  const $r=id=>document.getElementById(id);
+  $r('roomBtn').addEventListener('click',()=>{const p=$r('roomPanel');p.hidden=!p.hidden});
+  $r('roomHost').addEventListener('click',()=>hostRoom(prefix));
+  $r('roomJoin').addEventListener('click',()=>joinRoom(prefix,$r('roomCode').value));
+  $r('roomCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom(prefix,$r('roomCode').value)});
+  $r('roomLeave').addEventListener('click',()=>leaveRoom(false));
+  roomUI();
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FISH='<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><path d="M10 40 Q40 6 78 40 Q40 74 10 40Z" fill="#F4F1E8"/><path d="M76 40 L104 18 L104 62Z" fill="#F4F1E8"/><circle cx="30" cy="36" r="5" fill="#2F5FB8"/></svg>';
+const CHASER='<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><path d="M8 40 Q46 0 84 40 Q46 80 8 40Z" fill="#F4F1E8"/><path d="M82 40 L106 16 L106 64Z" fill="#F4F1E8"/><path d="M20 46 L28 38 L36 46 L44 38 L52 46 L60 38 L68 46" fill="none" stroke="#B3164F" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="30" r="5" fill="#B3164F"/></svg>';
+let S={names:'',n:1,roles:{},order:[],idx:0,up:false,all:false,stage:'setup'},solo=null,me='',last='',myUp=false;
+try{const s=JSON.parse(localStorage.getItem('grablish-wm'));if(s&&s.stage)S=Object.assign(S,s)}catch(e){}
+try{me=localStorage.getItem('grablish-wm-me')||''}catch(e){}
+const guest=()=>Room.code&&!Room.host;
+function save(){if(guest())return;try{localStorage.setItem('grablish-wm',JSON.stringify(S))}catch(e){}}
+const list=()=>S.names.split(/[\n,]/).map(s=>s.trim()).filter(Boolean);
+window.snapshot=()=>S;
+window.takeState=s=>{const was=S.order.join();S=s;if(S.order.join()!==was)myUp=false;render()};
+window.onRoomChange=()=>{if(guest()){solo=solo||S}else if(solo){S=solo;solo=null}myUp=false;render()};
+window.apply=a=>{
+  if(a.t==='setup'){S.names=a.names;S.n=a.n}
+  else if(a.t==='deal'){
+    const p=list();if(p.length<3)return;
+    const det=p.length>=4?1:0,n=Math.max(1,Math.min(S.n,p.length-1-det));
+    const sh=p.slice().sort(()=>Math.random()-.5);
+    S.roles={};sh.forEach((x,i)=>S.roles[x]=i<n?'killer':(i<n+det?'detective':'guest'));
+    S.order=p.slice();S.idx=0;S.up=false;S.all=false;S.stage='reveal';
+  }
+  else if(a.t==='flip'){S.up=true}
+  else if(a.t==='next'){S.idx++;S.up=false}
+  else if(a.t==='all'){S.all=true}
+  else if(a.t==='edit'){S.stage='setup';S.all=false}
+  save();render();broadcast();
+};
+const ROLE={killer:'Killer',detective:'Detective',guest:'Guest'};
+const ICON={killer:'<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><circle cx="55" cy="40" r="30" fill="#F4F1E8"/><path d="M36 34 Q44 28 50 34" fill="none" stroke="#B3164F" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="33" r="5" fill="#B3164F"/><path d="M42 52 Q55 60 68 52" fill="none" stroke="#B3164F" stroke-width="5" stroke-linecap="round"/></svg>',detective:'<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><circle cx="46" cy="36" r="22" fill="none" stroke="#2A1E0F" stroke-width="8"/><path d="M62 52 L86 74" stroke="#2A1E0F" stroke-width="10" stroke-linecap="round"/></svg>',guest:'<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><circle cx="55" cy="40" r="30" fill="#F4F1E8"/><circle cx="44" cy="34" r="5" fill="#2F5FB8"/><circle cx="66" cy="34" r="5" fill="#2F5FB8"/><path d="M42 50 Q55 60 68 50" fill="none" stroke="#2F5FB8" stroke-width="5" stroke-linecap="round"/></svg>'};
+function face(name){
+  const r=S.roles[name],others=Object.keys(S.roles).filter(x=>x!==name&&S.roles[x]==='killer');
+  const txt=r==='killer'?(others.length?'Your fellow Killers: '+others.map(esc).join(', ')+'. ':'')+'Wink at someone to kill them. Don’t let anyone catch you doing it.':r==='detective'?'Watch everyone closely. When you think you know who’s winking, name the Killer.':'If someone winks at you, wait a few seconds, then die as dramatically as you can.';
+  return `<p class="who">${esc(name)}, you’re ${r==='guest'?'a':'the'}</p>${ICON[r]}<p class="role">${ROLE[r]}</p><p class="txt">${txt}</p>`;
+}
+function setCard(cls,html,tap,label){
+  const c=$('card'),key=cls+html;if(key===last)return;
+  const anim=/killer|detective|guest/.test(cls);last=key;
+  c.className='card '+cls;if(anim){void c.offsetWidth;c.className='card flip '+cls}
+  c.innerHTML=html;
+  if(tap){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label',label)}else{c.removeAttribute('role');c.tabIndex=-1;c.removeAttribute('aria-label')}
+}
+function render(){
+  $('setup').hidden=S.stage!=='setup';$('reveal').hidden=S.stage!=='reveal';
+  const names=list();
+  $('meBox').hidden=!Room.code||!names.length;
+  if(Room.code)$('me').innerHTML='<option value="">Choose your name</option>'+names.map(n=>`<option${n===me?' selected':''}>${esc(n)}</option>`).join('');
+  if(S.stage==='setup'){
+    const lock=guest();
+    if(document.activeElement!==$('names'))$('names').value=S.names;
+    if(document.activeElement!==$('nChasers'))$('nChasers').value=S.n;
+    $('names').disabled=lock;$('nChasers').disabled=lock;$('deal').disabled=lock||names.length<3;
+    $('setupNote').textContent=lock?'The host is adding the players. Hang tight.':names.length<3?'Add at least 3 players, one per line. With 4 or more, one person is also the Detective.':'Choose how many Killers, then deal. One player becomes the Detective once you have 4.';
+    last='';return;
+  }
+  // reveal stage
+  $('all').hidden=!S.all;
+  $('all').innerHTML=S.all?S.order.map(n=>`<li style="background:var(--${S.roles[n]});color:${S.roles[n]==='detective'?'#2A1E0F':'#F4F1E8'}">${esc(n)}: ${ROLE[S.roles[n]]}</li>`).join(''):'';
+  $('showAll').textContent=S.all?'Everyone revealed':'Reveal everyone';
+  if(Room.code){
+    // every phone shows its own player's card
+    $('next').hidden=true;
+    if(!me||!S.roles[me]){setCard('back','<p class="who">Pick your name above</p><p class="sub">Then flip your secret card</p>',false);$('prog').textContent='';return}
+    $('prog').textContent='Keep your screen to yourself.';
+    if(myUp)setCard(S.roles[me],face(me),false);
+    else setCard('back',`<p class="who">${esc(me)}</p><p class="sub">Tap to flip your secret card</p>`,true,'Your face-down role card. Tap to flip.');
+    return;
+  }
+  if(S.idx>=S.order.length){
+    setCard('','<p class="who">Everyone knows their role</p><p class="sub">Sit in a circle. Let the winking begin.</p>',false);
+    $('next').hidden=true;$('prog').textContent='';return;
+  }
+  const name=S.order[S.idx];
+  $('prog').textContent='Player '+(S.idx+1)+' of '+S.order.length;
+  if(!S.up){setCard('back',`<p class="sub">Pass the phone to</p><p class="who">${esc(name)}</p><p class="sub">Only ${esc(name)} taps to flip</p>`,true,'Face-down role card for '+name+'. Tap to flip.');$('next').hidden=true}
+  else{setCard(S.roles[name],face(name),false);$('next').hidden=false}
+}
+$('card').addEventListener('click',()=>{
+  if(S.stage!=='reveal')return;
+  if(Room.code){if(me&&S.roles[me]&&!myUp){myUp=true;render()}return}
+  if(S.idx<S.order.length&&!S.up)act({t:'flip'});
+});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').click()}});
+$('next').addEventListener('click',()=>act({t:'next'}));
+const armed={};
+function twice(k,b,label){if(armed[k]){armed[k]=0;b.textContent=label;return true}armed[k]=1;b.textContent='Tap again to confirm';setTimeout(()=>{armed[k]=0;render();b.textContent=b===$('showAll')&&S.all?'Everyone revealed':label},3000);return false}
+$('showAll').addEventListener('click',()=>{if(!S.all&&twice('a',$('showAll'),'Reveal everyone'))act({t:'all'})});
+$('again').addEventListener('click',()=>{if(twice('g',$('again'),'Deal again')){myUp=false;act({t:'deal'})}});
+$('edit').addEventListener('click',()=>act({t:'edit'}));
+$('deal').addEventListener('click',()=>{act({t:'setup',names:$('names').value,n:Math.max(1,parseInt($('nChasers').value)||1)});act({t:'deal'})});
+$('names').addEventListener('change',()=>act({t:'setup',names:$('names').value,n:Math.max(1,parseInt($('nChasers').value)||1)}));
+$('names').addEventListener('input',()=>{S.names=$('names').value;$('deal').disabled=guest()||list().length<3});
+$('nChasers').addEventListener('change',()=>act({t:'setup',names:$('names').value,n:Math.max(1,parseInt($('nChasers').value)||1)}));
+$('me').addEventListener('change',()=>{me=$('me').value;myUp=false;try{localStorage.setItem('grablish-wm-me',me)}catch(e){}render()});
+wireRoom('grablish-wm-');
+render();
+}
+</script>
+<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}#reveal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 18px;align-items:start}#reveal>.card{grid-column:1;grid-row:1/span 3;min-height:calc(100dvh - 130px);padding:14px}#reveal>:not(.card){grid-column:2;margin:0}.card .role{font-size:52px;margin:2px 0 6px}.card .who{font-size:24px}.card .txt{font-size:15px}.icon{width:70px;height:50px}}</style>
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
+.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Oh My God, The Killer!</h2><ol><li><span>Add everyone’s name. Sit in a circle.</span></li><li><span>Pass the phone. Each person flips their secret card, then hides it.</span></li><li><span>The <b>Killer</b> winks to kill. Wink at you? Wait a beat, then die dramatically.</span></li><li><span>The <b>Detective</b> watches the eyes and names the Killer.</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-wink-murder',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+</body>
+</html>

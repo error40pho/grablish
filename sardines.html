@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grab Lish! Sardines</title>
+<meta name="claude:search" content="A party hide and seek helper called Grab Lish Sardines. Add the players, let the app pick a secret hider, run the hiding countdown, then tap each player as they find the hider and squeeze in. The last one still searching loses the round. Like hide and seek in reverse.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--sea:#1F7A8C;--green:#2E7D4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,h2,.big,.btn,.card p,.clock{font-family:'Fredoka',Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.top h1{font-size:32px;line-height:1.05;margin:0;font-weight:600}
+.top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
+main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
+.panel{background:var(--panel);border-radius:24px;padding:20px}
+h2{font-size:28px;margin:0 0 6px;font-weight:600}
+.muted{color:var(--soft);margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
+textarea,input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.row>*{flex:1 1 160px}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#1E1A2E}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:default}
+.card{border-radius:28px;min-height:min(46dvh,360px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--panel)}
+.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.sea{background:var(--sea)}
+.card.flip{animation:flip .4s ease-in-out}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.card .sub{font-family:'Nunito Sans',Arial,sans-serif;color:var(--soft);font-size:17px;margin:6px 0 0}
+.card.sea .sub{color:#DDF3F6}
+.card .big{font-size:clamp(40px,9vw,80px);font-weight:600;line-height:1.05;margin:4px 0}
+.clock{font-size:clamp(56px,14vw,110px);font-weight:600;line-height:1;margin:6px 0}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.found button{width:100%;text-align:left;border:0;border-radius:14px;padding:10px 14px;min-height:48px;background:#211D33;color:var(--ink);font-weight:700}
+.found button[aria-pressed=true]{background:var(--green)}
+.found b{float:right;font-family:'Fredoka',Arial,sans-serif}
+.tally{margin:14px 0 0;color:var(--soft)}
+</style>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Grab Lish! home">
+<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
+<h1>Grab Lish! <small>Sardines</small></h1>
+</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<main>
+<section id="setup" class="panel">
+<h2>Who’s playing?</h2>
+<p class="muted">Add everyone’s name, one per line.</p>
+<label for="names">Players</label>
+<textarea id="names"></textarea>
+<div class="row">
+<div><label for="hideSecs">Hiding time (seconds)</label><input id="hideSecs" type="number" min="15" max="600" value="60" inputmode="numeric"></div>
+<button class="btn" id="go">Pick a hider</button>
+</div>
+</section>
+
+<section id="game" hidden>
+<div id="card" class="card back"></div>
+<ul class="found" id="found" hidden></ul>
+<p class="tally" id="tally"></p>
+<div class="row">
+<button class="btn" id="main" hidden></button>
+<button class="btn ghost" id="newRound">New round</button>
+<button class="btn ghost" id="edit">Change players</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={names:'',hide:60,hider:'',phase:'setup',found:[],losses:{}},timer=null,t0=0,left=0,last='';
+try{const s=JSON.parse(localStorage.getItem('grablish-sar'));if(s)S=Object.assign(S,s)}catch(e){}
+if(S.phase==='hiding'||S.phase==='search')S.phase='flipped';
+function save(){try{localStorage.setItem('grablish-sar',JSON.stringify(S))}catch(e){}}
+const list=()=>S.names.split(/[\n,]/).map(s=>s.trim()).filter(Boolean);
+const seekers=()=>list().filter(n=>n!==S.hider);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function card(cls,html,tap){
+  const c=$('card'),key=cls+html;if(key===last&&!/clock/.test(html))return;
+  const anim=cls.includes('flip');last=key;
+  c.className='card '+cls.replace('flip','');if(anim){void c.offsetWidth;c.className='card flip '+cls.replace('flip','')}
+  c.innerHTML=html;
+  if(tap){c.setAttribute('role','button');c.tabIndex=0}else{c.removeAttribute('role');c.tabIndex=-1}
+}
+function render(){
+  $('setup').hidden=S.phase!=='setup';$('game').hidden=S.phase==='setup';
+  if(S.phase==='setup'){if(document.activeElement!==$('names'))$('names').value=S.names;$('hideSecs').value=S.hide;$('go').disabled=list().length<3;return}
+  const m=$('main');m.hidden=true;$('found').hidden=true;
+  const tl=Object.entries(S.losses).filter(([,v])=>v).map(([k,v])=>esc(k)+' '+v).join(' · ');
+  $('tally').innerHTML=tl?'Times caught searching last: '+tl:'';
+  if(S.phase==='picked'){card('back','<p class="big">Who’s hiding?</p><p class="sub">Everyone close your eyes. Then tap to flip.</p>',true);return}
+  if(S.phase==='flipped'){card('sea flip','<p class="sub">Your hider is</p><p class="big">'+esc(S.hider)+'</p><p class="sub">Everyone else: eyes closed and count with the timer.</p>',false);m.hidden=false;m.textContent='Start the hiding countdown';return}
+  if(S.phase==='hiding'){card('sea','<p class="sub">'+esc(S.hider)+' is hiding</p><p class="clock">'+fmt(left)+'</p><p class="sub">Eyes closed, no peeking!</p>',false);return}
+  if(S.phase==='search'||S.phase==='done'){
+    const sk=seekers(),f=S.found;
+    if(S.phase==='search')card('sea','<p class="sub">Ready or not! Find '+esc(S.hider)+' and squeeze in.</p><p class="clock">'+fmt((Date.now()-t0)/1000)+'</p><p class="sub">Tap your name below when you’re in the hiding spot.</p>',false);
+    else{const loser=sk.find(n=>!f.includes(n));card('flip','<p class="sub">Last one searching</p><p class="big">'+esc(loser||'Nobody')+'</p><p class="sub">'+esc(loser||'')+(loser?' hides next round, or takes a sip.':'')+'</p>',false)}
+    $('found').hidden=false;
+    $('found').innerHTML=sk.map(n=>{const i=f.indexOf(n);return `<li><button aria-pressed="${i>=0}" data-n="${esc(n)}">${esc(n)}${i>=0?'<b>'+(i+1)+'</b>':''}</button></li>`}).join('');
+  }
+}
+function stop(){clearInterval(timer);timer=null}
+$('go').addEventListener('click',()=>{S.names=$('names').value;S.hide=Math.max(15,parseInt($('hideSecs').value)||60);const p=list();if(p.length<3)return;S.hider=p[Math.floor(Math.random()*p.length)];S.found=[];S.phase='picked';save();render()});
+$('card').addEventListener('click',()=>{if(S.phase==='picked'){S.phase='flipped';save();render()}});
+$('card').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&S.phase==='picked'){e.preventDefault();S.phase='flipped';save();render()}});
+$('main').addEventListener('click',()=>{
+  if(S.phase!=='flipped')return;
+  S.phase='hiding';left=S.hide;render();
+  timer=setInterval(()=>{left--;if(left<=0){stop();beep();S.phase='search';t0=Date.now();render();timer=setInterval(render,1000)}else render()},1000);
+});
+$('found').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||S.phase!=='search')return;
+  const n=b.dataset.n,i=S.found.indexOf(n);if(i>=0)S.found.splice(i,1);else S.found.push(n);
+  if(S.found.length>=seekers().length-1&&seekers().length>1){stop();S.phase='done';const loser=seekers().find(x=>!S.found.includes(x));if(loser)S.losses[loser]=(S.losses[loser]||0)+1;beep()}
+  save();render();
+});
+$('newRound').addEventListener('click',()=>{stop();const p=list();if(p.length<3){S.phase='setup'}else{S.hider=p[Math.floor(Math.random()*p.length)];S.found=[];S.phase='picked'}save();render()});
+$('edit').addEventListener('click',()=>{stop();S.phase='setup';save();render()});
+$('names').addEventListener('input',()=>{S.names=$('names').value;$('go').disabled=list().length<3;save()});
+render();
+}
+</script>
+<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}#game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 18px;align-items:start}#game>.card{grid-column:1;grid-row:1/span 4;min-height:calc(100dvh - 90px)}#game>:not(.card){grid-column:2;margin:0}.clock{font-size:64px}.card .big{font-size:48px}}</style>
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
+.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Sardines, lish!</h2><ol><li><span>Add everyone’s name. The app picks a secret hider.</span></li><li><span>Everyone closes their eyes while the hider hides.</span></li><li><span>When time’s up, search. Find the hider? Squeeze in quietly and tap your name.</span></li><li><span>Last one still searching loses the round.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-sardines',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+</body>
+</html>

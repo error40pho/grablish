@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grab Lish! 30 Seconds</title>
+<meta name="claude:search" content="A team party game app called Grab Lish 30 Seconds. Set up teams with names and players, then each describer flips a card of five people, places and things and has 30 seconds to get their team to guess them, tapping each one guessed to score points. A live scoreboard tracks teams to a target score, and an optional room code lets several phones share the game. Like the 30 Seconds board game or Heads Up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--green:#2E7D4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,h2,.big,.btn,.clock{font-family:'Fredoka',Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.top h1{font-size:32px;line-height:1.05;margin:0;font-weight:600}
+.top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
+.score{display:flex;gap:8px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:0 16px 8px}
+.score div{flex:1 1 120px;border-radius:16px;padding:8px 12px;background:var(--panel);border:2px solid transparent}
+.score div.now{border-color:var(--pink)}
+.score span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score b{font-family:'Fredoka',Arial,sans-serif;font-size:30px;line-height:1.1}
+</style>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Grab Lish! home">
+<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
+<h1>Grab Lish! <small>30 Seconds</small></h1>
+</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<style>
+.room{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.roomBtn{border:1px solid #4A4363;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#2B2640;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#C9C3DA;font-size:15px}
+.rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#E8457A;color:#1E1A2E}
+.rrow button.alt{background:#F4F1E8}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #4A4363;background:#16132A;color:#F4F1E8;min-height:44px}
+.rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
+</style>
+<div class="room">
+<button id="roomBtn" class="roomBtn">Play together</button>
+<div id="roomPanel" class="roompanel" hidden>
+<div id="roomStart">
+<p>Optional: play on several phones at once. One phone hosts, the others join with the host’s code.</p>
+<div class="rrow">
+<button id="roomHost">Host a room</button>
+<label for="roomCode" class="rs" style="margin:0!important">Code</label>
+<input id="roomCode" maxlength="4" autocomplete="off">
+<button id="roomJoin" class="alt">Join</button>
+</div>
+</div>
+<div id="roomOn" class="rrow" hidden><button id="roomLeave" class="alt">Leave room</button></div>
+<p id="roomStatus" class="rs" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="score" id="score" aria-live="polite"></div>
+
+<style>
+main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
+.panel{background:var(--panel);border-radius:24px;padding:20px}
+h2{font-size:28px;margin:0 0 6px;font-weight:600}
+.muted{color:var(--soft);margin:0 0 16px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.team{border-radius:18px;padding:14px;background:#211D33;border-top:6px solid var(--c)}
+label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:8px 0 4px}
+input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:16px}
+.row>*{flex:1 1 160px}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#1E1A2E}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:active{transform:scale(.97)}
+.me{margin:0 0 14px}
+.turn{text-align:center}
+.turn .who{font-size:18px;color:var(--soft);margin:0}
+.turn .big{font-size:clamp(30px,6vw,48px);font-weight:600;line-height:1.1;margin:4px 0 14px}
+.card{border-radius:26px;min-height:340px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--panel)}
+.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);align-items:center;text-align:center}
+.card.back.tap{cursor:pointer}
+.card.back p{font-family:'Fredoka',Arial,sans-serif;font-size:26px;color:var(--soft);margin:0}
+.card.flip{animation:flip .4s ease-in-out}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.item{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:16px;padding:12px 16px;min-height:56px;background:#211D33;color:var(--ink);font-family:'Fredoka',Arial,sans-serif;font-size:clamp(20px,4vw,28px);font-weight:500}
+.item i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--line);font-style:normal;display:grid;place-items:center;font-size:18px}
+.item[aria-pressed=true]{background:var(--green)}
+.item[aria-pressed=true] i{border-color:var(--ink);background:var(--ink);color:var(--green)}
+.clockrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+.clock{font-size:52px;font-weight:600;line-height:1}
+.clock.low{color:var(--pink)}
+.got{font-size:18px;color:var(--soft)}
+.end{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.end>*{flex:1 1 180px}
+.win{text-align:center;padding:28px 16px}
+.win .big{font-size:clamp(34px,7vw,56px);margin:6px 0}
+</style>
+<main>
+<div class="me" id="meBox" hidden>
+<label for="me">Which player is on this phone?</label>
+<select id="me"></select>
+</div>
+
+<section id="setup" class="panel">
+<h2>Set up your teams</h2>
+<p class="muted" id="setupNote">Name your teams and add players, separated by commas. Describers take turns in that order.</p>
+<div class="teams" id="teamForm"></div>
+<div class="row">
+<div><label for="target">Play to</label><input id="target" type="number" min="5" max="200" value="30" inputmode="numeric"></div>
+<button class="btn ghost" id="addTeam">Add a team</button>
+<button class="btn ghost" id="delTeam">Remove a team</button>
+<button class="btn" id="start">Start the game</button>
+</div>
+</section>
+
+<section id="play" hidden>
+<div class="turn">
+<p class="who" id="who"></p>
+<p class="big" id="teamNow"></p>
+</div>
+<div class="clockrow">
+<span class="clock" id="clock">0:30</span>
+<span class="got" id="got">0 guessed</span>
+</div>
+<div id="card" class="card back"></div>
+<div class="end" id="after" hidden>
+<button class="btn" id="bank">Add points, next team</button>
+</div>
+<div class="end">
+<button class="btn ghost" id="pass">Skip this turn</button>
+<button class="btn ghost" id="edit">Edit teams</button>
+<button class="btn ghost" id="newGame">New game</button>
+</div>
+</section>
+
+<section id="winner" class="panel win" hidden>
+<p class="muted">We have a winner</p>
+<p class="big" id="winName"></p>
+<p class="muted" id="winScore"></p>
+<button class="btn" id="again">Play again, same teams</button>
+</section>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+// ---- Room mode: optional play-together over the internet (PeerJS, no sign-up) ----
+// The host's phone runs the game; everyone else's phone mirrors it and sends taps to the host.
+const Room={peer:null,conns:[],host:false,code:null};
+function roomSay(t){const e=document.getElementById('roomStatus');if(e)e.textContent=t}
+function roomUI(){
+  const on=!!Room.code;
+  document.getElementById('roomStart').hidden=on;
+  document.getElementById('roomOn').hidden=!on;
+  const n=document.getElementById('roomBtn');if(n)n.textContent=on?'Room '+Room.code:'Play together';
+}
+function roomCount(){roomSay('Room '+Room.code+' · '+(Room.conns.length+1)+' phone'+(Room.conns.length?'s':'')+' connected. Share the code.')}
+function roomReady(){if(typeof Peer==='undefined'){roomSay('Room mode needs the internet and a normal web browser. It doesn’t run inside this preview.');return false}return true}
+function hostRoom(prefix){
+  if(!roomReady())return;
+  roomSay('Opening a room…');
+  const code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');
+  const peer=new Peer(prefix+code);Room.peer=peer;
+  peer.on('open',()=>{Room.host=true;Room.code=code;roomUI();roomCount();onRoomChange()});
+  peer.on('connection',c=>{
+    c.on('open',()=>{Room.conns.push(c);c.send({type:'state',s:snapshot()});roomCount()});
+    c.on('data',d=>{if(d&&d.type==='act')act(d.a,true)});
+    c.on('close',()=>{Room.conns=Room.conns.filter(x=>x!==c);roomCount()});
+  });
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom(prefix)}else roomSay('Couldn’t open a room ('+e.type+'). Check your internet and try again.')});
+}
+function joinRoom(prefix,code){
+  if(!roomReady())return;
+  code=(code||'').trim().toUpperCase();
+  if(code.length!==4){roomSay('Room codes have 4 letters.');return}
+  roomSay('Joining '+code+'…');
+  const peer=new Peer();Room.peer=peer;
+  peer.on('open',()=>{
+    const c=peer.connect(prefix+code,{reliable:true});
+    c.on('open',()=>{Room.conns=[c];Room.code=code;Room.host=false;roomUI();roomSay('Joined room '+code+'. The host’s phone runs the game.');onRoomChange()});
+    c.on('data',d=>{if(d&&d.type==='state')takeState(d.s)});
+    c.on('close',()=>{roomSay('The room closed.');leaveRoom(true)});
+  });
+  peer.on('error',e=>roomSay(e.type==='peer-unavailable'?'No room with that code. Check it with the host.':'Couldn’t join ('+e.type+'). Try Wi-Fi, or try again.'));
+}
+function leaveRoom(quiet){
+  try{Room.peer&&Room.peer.destroy()}catch(e){}
+  Room.peer=null;Room.conns=[];Room.host=false;Room.code=null;roomUI();
+  if(!quiet)roomSay('You left the room. You’re playing on your own phone again.');
+  onRoomChange();
+}
+function act(a,fromGuest){
+  if(Room.code&&!Room.host&&!fromGuest){const c=Room.conns[0];if(c&&c.open)c.send({type:'act',a});return}
+  apply(a);
+}
+function broadcast(){if(Room.host)Room.conns.forEach(c=>{if(c.open)c.send({type:'state',s:snapshot()})})}
+function wireRoom(prefix){
+  const $r=id=>document.getElementById(id);
+  $r('roomBtn').addEventListener('click',()=>{const p=$r('roomPanel');p.hidden=!p.hidden});
+  $r('roomHost').addEventListener('click',()=>hostRoom(prefix));
+  $r('roomJoin').addEventListener('click',()=>joinRoom(prefix,$r('roomCode').value));
+  $r('roomCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom(prefix,$r('roomCode').value)});
+  $r('roomLeave').addEventListener('click',()=>leaveRoom(false));
+  roomUI();
+}
+</script>
+
+<script>
+{
+const WORDS=["Nelson Mandela","Desmond Tutu","Trevor Noah","Tyla","Black Coffee","DBN Gogo","Kabza De Small","Uncle Waffles","Somizi","Bonang Matheba","Siya Kolisi","Caster Semenya","Cassper Nyovest","Nasty C","Brenda Fassie","Miriam Makeba","Master KG","Lira","Thuso Mbedu","Charlize Theron",
+"Table Mountain","Soweto","Vilakazi Street","Durban","Cape Town","Kruger Park","Robben Island","Gold Reef City","Sandton","Melville","Braamfontein","Hillbrow Tower","Apartheid Museum","Drakensberg","Sun City","Constitution Hill","Maboneng","Pretoria","Bloemfontein","Gqeberha",
+"Bunny chow","Boerewors","Chakalaka","Pap","Vetkoek","Koeksister","Biltong","Mageu","Mrs Ball's chutney","Nando's","Kota","Chappies","Simba chips","Ouma rusks","Amarula","Rooibos tea","Malva pudding","Walkie talkies","Mogodu","Sushi",
+"Taxi rank","Load shedding","Gautrain","Springboks","Bafana Bafana","Vuvuzela","Amapiano","Gqom","Kwaito","Jerusalema","Skeem Saam","Idols SA","Braai","Shebeen","Spaza shop","Stokvel","Robot (traffic light)","Heritage Day","Youth Day","Pride march",
+"Beyoncé","Rihanna","RuPaul","Lady Gaga","Madonna","Britney Spears","Taylor Swift","Billie Eilish","Drake","Oprah","Michelle Obama","Barack Obama","Serena Williams","Usain Bolt","Lionel Messi","Cristiano Ronaldo","Kim Kardashian","Lil Nas X","Elton John","Freddie Mercury",
+"Billy Porter","Burna Boy","Wizkid","Tems","Doja Cat","Nicki Minaj","Cardi B","Zendaya","Viola Davis","Lupita Nyong'o","Naomi Campbell","Whitney Houston","Michael Jackson","Prince","Celine Dion","Shakira","Bad Bunny","Dolly Parton","Cher","Janet Jackson",
+"Voguing","Death drop","Drag queen","Ballroom","Lip sync","Wig","Fake eyelashes","Instagram","TikTok","WhatsApp","Selfie","Emoji","Netflix","Big Brother","Love Island","The Lion King","Black Panther","Barbie","Harry Potter","Spider-Man",
+"Disco ball","Glitter","High heels","Handbag","Sunglasses","Umbrella","Pizza","Champagne","Karaoke","Birthday cake","Fireworks","Roller coaster","Hot air balloon","Lighthouse","Volcano","Eiffel Tower","Statue of Liberty","Pyramids","Paris","New York",
+"Lagos","Nairobi","Zanzibar","Mauritius","Las Vegas","Rio de Janeiro","Tokyo","London","Dubai","Kilimanjaro","Victoria Falls","Sahara","Penguin","Giraffe","Flamingo","Lion","Elephant","Snake","Butterfly","Unicorn",
+"Hairdryer","Lipstick","Perfume","Tattoo","Nail salon","Gym","Yoga","Dentist","Wedding","Funeral","Graduation","Job interview","First date","Hangover","Jet lag","Speed bump","Petrol station","Airport","Hospital","Library"];
+const COLORS=['#E8457A','#2F9E5F','#F2B33D','#4C7BE0'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fresh(){return{teams:[{name:'Team 1',players:'',score:0,i:0},{name:'Team 2',players:'',score:0,i:0}],target:30,turn:0,used:[],stage:'setup',words:[],ticks:[],secs:30,phase:'ready'}}
+let S,solo=null,timer=null,last='',me='';
+try{S=JSON.parse(localStorage.getItem('grablish-30'))}catch(e){}
+if(!S||!S.teams)S=fresh();
+S=Object.assign(fresh(),S);if(S.phase==='live')S.phase='done';
+try{me=localStorage.getItem('grablish-30-me')||''}catch(e){}
+const guest=()=>Room.code&&!Room.host;
+function save(){if(guest())return;try{localStorage.setItem('grablish-30',JSON.stringify(S))}catch(e){}}
+const players=t=>t.players.split(',').map(s=>s.trim()).filter(Boolean);
+const allPlayers=()=>S.teams.flatMap(players);
+function describer(){const t=S.teams[S.turn],p=players(t);return p.length?p[t.i%p.length]:''}
+// who may see the words: alone, everyone; in a room, only the describer's phone (or the host if no names)
+function canSee(){if(!Room.code)return true;const d=describer();return d?me===d:Room.host}
+
+window.snapshot=()=>S;
+window.takeState=s=>{S=s;render()};
+window.onRoomChange=()=>{if(guest()){solo=solo||S}else if(solo){S=solo;solo=null}stop();render()};
+
+function pick(){
+  let pool=WORDS.filter(w=>!S.used.includes(w));
+  if(pool.length<5){S.used=[];pool=WORDS.slice()}
+  const out=[];while(out.length<5)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  S.used.push(...out);return out;
+}
+function stop(){clearInterval(timer);timer=null}
+function run(){stop();timer=setInterval(()=>{S.secs--;if(S.secs<=0){S.secs=0;S.phase='done';stop()}save();render();broadcast()},1000)}
+function nextTurn(points){
+  const t=S.teams[S.turn];t.score+=points;t.i++;
+  S.words=[];S.ticks=[];S.secs=30;S.phase='ready';stop();
+  if(t.score>=S.target){S.stage='win';return}
+  S.turn=(S.turn+1)%S.teams.length;
+}
+window.apply=a=>{
+  if(a.t==='setup'){S.teams=a.teams.map((t,i)=>Object.assign({score:0,i:0},S.teams[i]||{},t));S.target=a.target}
+  else if(a.t==='start'){S.turn=Math.min(S.turn,S.teams.length-1);S.stage='play';S.phase='ready';S.secs=30}
+  else if(a.t==='flip'){if(S.phase==='ready'){S.words=pick();S.ticks=[0,0,0,0,0];S.phase='live';S.secs=30;run()}}
+  else if(a.t==='tick'){if(S.phase!=='ready')S.ticks[a.i]=S.ticks[a.i]?0:1}
+  else if(a.t==='bank'){nextTurn(S.ticks.reduce((x,y)=>x+y,0))}
+  else if(a.t==='skip'){nextTurn(0)}
+  else if(a.t==='edit'){stop();S.phase='ready';S.words=[];S.stage='setup'}
+  else if(a.t==='new'){stop();S.teams.forEach(t=>{t.score=0;t.i=0});S.turn=0;S.phase='ready';S.words=[];S.stage='setup'}
+  else if(a.t==='again'){S.teams.forEach(t=>{t.score=0;t.i=0});S.turn=0;S.phase='ready';S.words=[];S.stage='play'}
+  save();render();broadcast();
+};
+
+function readForm(){return{t:'setup',teams:S.teams.map((t,i)=>({name:$('tn'+i).value.trim()||('Team '+(i+1)),players:$('tp'+i).value})),target:Math.max(5,parseInt($('target').value)||30)}}
+function renderForm(){
+  const lock=guest();
+  $('teamForm').innerHTML=S.teams.map((t,i)=>`<div class="team" style="--c:${COLORS[i]}"><label for="tn${i}">Team ${i+1} name</label><input id="tn${i}" value="${esc(t.name)}" maxlength="30"${lock?' disabled':''}><label for="tp${i}">Players</label><input id="tp${i}" value="${esc(t.players)}"${lock?' disabled':''}></div>`).join('');
+  $('target').value=S.target;$('target').disabled=lock;
+  $('addTeam').disabled=lock||S.teams.length>=4;$('delTeam').disabled=lock||S.teams.length<=2;$('start').disabled=lock;
+  $('setupNote').textContent=lock?'The host is setting up the teams. Hang tight.':'Name your teams and add players, separated by commas. Describers take turns in that order.';
+}
+function render(){
+  $('setup').hidden=S.stage!=='setup';$('play').hidden=S.stage!=='play';$('winner').hidden=S.stage!=='win';
+  $('score').innerHTML=S.stage==='setup'?'':S.teams.map((t,i)=>`<div class="${i===S.turn&&S.stage==='play'?'now':''}" style="border-left:6px solid ${COLORS[i]}"><span>${esc(t.name)}</span><b>${t.score}</b></div>`).join('');
+  // player picker, room only
+  const names=allPlayers();$('meBox').hidden=!Room.code||!names.length;
+  if(Room.code){$('me').innerHTML='<option value="">Just watching</option>'+names.map(n=>`<option${n===me?' selected':''}>${esc(n)}</option>`).join('')}
+  if(S.stage==='setup'){if(!document.activeElement||!$('setup').contains(document.activeElement))renderForm();return}
+  if(S.stage==='win'){const w=S.teams[S.turn];$('winName').textContent=w.name;$('winName').style.color=COLORS[S.turn];$('winScore').textContent=S.teams.map(x=>x.name+': '+x.score).join(' · ');return}
+  const t=S.teams[S.turn],d=describer();
+  $('who').textContent=d?d+' describes for':'Next up';
+  $('teamNow').textContent=t.name;$('teamNow').style.color=COLORS[S.turn];
+  $('clock').textContent=S.phase==='done'?'Time!':'0:'+String(S.secs).padStart(2,'0');
+  $('clock').className='clock'+(S.phase==='live'&&S.secs<=5?' low':'');
+  const n=S.ticks.reduce((x,y)=>x+y,0);$('got').textContent=n+' guessed';
+  $('after').hidden=S.phase!=='done';$('bank').textContent='Add '+n+' point'+(n===1?'':'s')+', next team';
+  const c=$('card'),see=canSee(),key=S.phase+S.words.join()+see;
+  const anim=key!==last&&S.phase==='live'&&see;last=key;
+  if(S.phase==='ready'){
+    c.className='card back'+(see?' tap':'');
+    if(see){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','Face-down card. Tap to flip and start the 30 seconds.');c.innerHTML='<p>Describer only:<br>tap to flip and start</p>'}
+    else{c.removeAttribute('role');c.tabIndex=-1;c.innerHTML='<p>Waiting for '+esc(d||'the describer')+'<br>to flip the card</p>'}
+    return;
+  }
+  c.removeAttribute('role');c.tabIndex=-1;c.removeAttribute('aria-label');
+  if(!see){c.className='card back';c.innerHTML='<p>'+esc(d||'The describer')+' is describing.<br>Shout your guesses!</p>';return}
+  c.className='card';if(anim){void c.offsetWidth;c.className='card flip'}
+  c.innerHTML=S.words.map((w,i)=>`<button class="item" aria-pressed="${S.ticks[i]?'true':'false'}" data-i="${i}"><i>✓</i>${esc(w)}</button>`).join('');
+}
+$('card').addEventListener('click',e=>{
+  if(!canSee())return;
+  const b=e.target.closest('.item');
+  if(b){act({t:'tick',i:+b.dataset.i});return}
+  if(S.phase==='ready')countdown();
+});
+$('card').addEventListener('keydown',e=>{if(canSee()&&S.phase==='ready'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();countdown()}});
+let counting=false;
+function countdown(){if(counting)return;counting=true;const c=$('card');let n=3;const show=()=>{c.className='card back';c.innerHTML='<p style="font-size:96px;color:#F4F1E8">'+n+'</p><p>Get ready…</p>'};show();const iv=setInterval(()=>{n--;if(n>0)show();else{clearInterval(iv);counting=false;act({t:'flip'})}},800)}
+$('bank').addEventListener('click',()=>act({t:'bank'}));
+const armed={};
+function twice(k,b,label){if(armed[k]){armed[k]=0;b.textContent=label;return true}armed[k]=1;b.textContent='Tap again to confirm';setTimeout(()=>{armed[k]=0;b.textContent=label},3000);return false}
+$('pass').addEventListener('click',()=>{if(twice('p',$('pass'),'Skip this turn'))act({t:'skip'})});
+$('edit').addEventListener('click',()=>act({t:'edit'}));
+$('newGame').addEventListener('click',()=>{if(twice('n',$('newGame'),'New game'))act({t:'new'})});
+$('again').addEventListener('click',()=>act({t:'again'}));
+$('addTeam').addEventListener('click',()=>{const f=readForm();if(f.teams.length<4){f.teams.push({name:'Team '+(f.teams.length+1),players:''});S.teams.push({name:'',players:'',score:0,i:0})}act(f);renderForm()});
+$('delTeam').addEventListener('click',()=>{const f=readForm();if(f.teams.length>2){f.teams.pop();S.teams.pop()}act(f);renderForm()});
+$('start').addEventListener('click',()=>{act(readForm());act({t:'start'})});
+$('teamForm').addEventListener('change',()=>act(readForm()));
+$('target').addEventListener('change',()=>act(readForm()));
+$('me').addEventListener('change',()=>{me=$('me').value;try{localStorage.setItem('grablish-30-me',me)}catch(e){}render()});
+wireRoom('grablish-30s-');
+render();
+}
+</script>
+<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1,.brand h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}.score b{font-size:22px}#play{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:start}#play>.card{grid-column:1;grid-row:1/span 5;min-height:calc(100dvh - 170px);gap:6px;padding:14px}#play>:not(.card){grid-column:2;margin:0}.item{min-height:44px;padding:8px 12px;font-size:20px}.turn .big{font-size:28px;margin:0 0 6px}.clock{font-size:40px}}</style>
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
+.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">30 Seconds, lish!</h2><ol><li><span>Name your teams and add the players.</span></li><li><span>The describer flips the card: 5 things, 30 seconds.</span></li><li><span>Describe them without saying the word. Tap each one your team gets.</span></li><li><span>First team to the target score wins!</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-30-seconds',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+</body>
+</html>

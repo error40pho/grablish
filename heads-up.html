@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grab Lish! Heads Up</title>
+<meta name="claude:search" content="A party guessing game called Grab Lish Heads Up. Hold the phone on your forehead while friends describe the word on screen. Tap the right side when you get it and the left side to pass, against a one-minute timer, then see your score. Like the Heads Up app or charades.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--green:#2E7D4F;--amber:#F2B33D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,h2,.btn,.stage p{font-family:'Fredoka',Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.top h1{font-size:32px;line-height:1.05;margin:0;font-weight:600}
+.top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
+main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
+.panel{background:var(--panel);border-radius:24px;padding:20px}
+h2{font-size:28px;margin:0 0 6px;font-weight:600}
+.muted{color:var(--soft);margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
+input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.row>*{flex:1 1 160px}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:24px;font-weight:600;min-height:60px;background:var(--pink);color:#1E1A2E}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.res li{border-radius:12px;padding:8px 12px;font-weight:700}
+.res li.y{background:var(--green)}.res li.n{background:#3A3452;color:var(--soft);text-decoration:line-through}
+.score{font-family:'Fredoka',Arial,sans-serif;font-size:64px;line-height:1;margin:6px 0}
+/* full-screen play */
+.stage{position:fixed;inset:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;background:#2F5FB8;color:#F4F1E8;user-select:none}
+.stage .half{border:0;background:none;color:inherit;display:flex;align-items:flex-end;justify-content:center;padding:18px;font-family:'Nunito Sans',Arial,sans-serif;font-weight:700;font-size:18px;opacity:.8}
+.stage .half.l{justify-content:flex-start}.stage .half.r{justify-content:flex-end}
+.stage .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+.stage .word{font-size:clamp(44px,11vw,120px);font-weight:700;line-height:1.05;margin:0}
+.stage .clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:'Fredoka',Arial,sans-serif;font-size:28px;font-weight:600}
+.stage.got{background:var(--green)}.stage.pass{background:var(--amber);color:#2A1E0F}
+.stage .end{position:absolute;top:12px;right:12px;border:2px solid currentColor;background:none;color:inherit;border-radius:999px;padding:6px 14px;font-weight:700;min-height:44px;z-index:2}
+</style>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Grab Lish! home">
+<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
+<h1>Grab Lish! <small>Heads Up</small></h1>
+</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<main>
+<section class="panel" id="setup">
+<h2>Phone on your forehead, lish</h2>
+<p class="muted">Turn your phone sideways and hold it on your forehead, screen facing your friends. They describe the word. Tap the right side when you get it, the left side to pass.</p>
+<div class="row">
+<div><label for="secs">Round length (seconds)</label><input id="secs" type="number" min="20" max="180" value="60" inputmode="numeric"></div>
+<button class="btn" id="start">Start a round</button>
+</div>
+</section>
+<section class="panel" id="result" hidden style="margin-top:14px">
+<p class="muted">Round over</p>
+<p class="score" id="score"></p>
+<ul class="res" id="res"></ul>
+<div class="row"><button class="btn" id="again">Next player</button></div>
+</section>
+</main>
+
+<div id="stage" class="stage" hidden>
+<button class="half l" id="pass" aria-label="Pass">‹ Pass</button>
+<button class="half r" id="got" aria-label="Got it">Got it ›</button>
+<div class="mid"><p class="word" id="word"></p></div>
+<p class="clock" id="clock"></p>
+<button class="end" id="end">End</button>
+</div>
+
+<script>
+{
+const WORDS=["Airport", "Amapiano", "Amarula", "Apartheid Museum", "Awkward silence", "Bad Bunny", "Bafana Bafana", "Ballroom", "Barack Obama", "Barbie", "Beauty sleep", "Beyoncé", "Big Brother", "Billie Eilish", "Billy Porter", "Biltong", "Birthday cake", "Black Coffee", "Black Panther", "Bloemfontein", "Boerewors", "Bonang Matheba", "Braai", "Braamfontein", "Brain freeze", "Brenda Fassie", "Britney Spears", "Bunny chow", "Burna Boy", "Burnout", "Butterflies in your stomach", "Butterfly", "Cape Town", "Cardi B", "Cassper Nyovest", "Caster Semenya", "Celine Dion", "Chakalaka", "Champagne", "Chappies", "Charlize Theron", "Cher", "Cold shoulder", "Constitution Hill", "Cristiano Ronaldo", "Crown", "DBN Gogo", "Daydream", "Death drop", "Dentist", "Desmond Tutu", "Disco ball", "Doja Cat", "Dolly Parton", "Drag queen", "Drake", "Drakensberg", "Dramatic exit", "Dubai", "Durban", "Déjà vu", "Eiffel Tower", "Elephant", "Elton John", "Emoji", "FOMO", "Fake eyelashes", "Fire extinguisher", "Fireworks", "First date", "Flamingo", "Freddie Mercury", "Funeral", "Gaslighting", "Gautrain", "Ghosting", "Giraffe", "Glitter", "Gold Reef City", "Gossip", "Gqeberha", "Gqom", "Graduation", "Guilty pleasure", "Gut feeling", "Gym", "Hairdryer", "Handbag", "Hangover", "Harry Potter", "Heritage Day", "High heels", "Hillbrow Tower", "Hospital", "Hot air balloon", "Ice cream", "Idols SA", "Instagram", "Janet Jackson", "Jealousy", "Jerusalema", "Jet lag", "Job interview", "Kabza De Small", "Karaoke", "Karma", "Kilimanjaro", "Kim Kardashian", "Koeksister", "Kota", "Kruger Park", "Kwaito", "Lady Gaga", "Lagos", "Las Vegas", "Library", "Lighthouse", "Lil Nas X", "Lion", "Lionel Messi", "Lip sync", "Lipstick", "Lira", "Load shedding", "London", "Love Island", "Love at first sight", "Lupita Nyong'o", "Maboneng", "Madonna", "Mageu", "Main character energy", "Malva pudding", "Master KG", "Mauritius", "Melville", "Mermaid", "Michael Jackson", "Michelle Obama", "Miriam Makeba", "Mogodu", "Mrs Ball's chutney", "Nail salon", "Nairobi", "Nando's", "Naomi Campbell", "Nasty C", "Nelson Mandela", "Netflix", "New York", "Nicki Minaj", "Nostalgia", "Oprah", "Ouma rusks", "Overthinking", "Paintbrush", "Pap", "Paparazzi", "Parachute", "Paranoia", "Paris", "Parrot", "Party animal", "Passport", "Peacock", "Peer pressure", "Penguin", "Perfume", "Petrol station", "Photosynthesis", "Piano", "Pickpocket", "Pillow fight", "Pineapple", "Pirate", "Pizza", "Plot twist", "Pole dancer", "Popcorn", "Pregnant", "Pretoria", "Pride march", "Prince", "Procrastination", "Pumpkin", "Pyramid", "Pyramids", "Rainbow", "Red flag", "Rihanna", "Rio de Janeiro", "Robben Island", "Robot (traffic light)", "Roller coaster", "Rooibos tea", "RuPaul", "Runway walk", "Sahara", "Sandton", "Second-hand embarrassment", "Selfie", "Selfie stick", "Serena Williams", "Serendipity", "Shakira", "Shebeen", "Simba chips", "Situationship", "Siya Kolisi", "Skeem Saam", "Snake", "Somizi", "Soweto", "Spaza shop", "Speed bump", "Spider-Man", "Springboks", "Statue of Liberty", "Stokvel", "Sun City", "Sunday scaries", "Sunglasses", "Sushi", "Table Mountain", "Tattoo", "Taxi", "Taxi rank", "Taylor Swift", "Tems", "The Lion King", "Thuso Mbedu", "TikTok", "Time travel", "Tokyo", "Trevor Noah", "Tyla", "Umbrella", "Uncle Waffles", "Unicorn", "Usain Bolt", "Vending machine", "Vetkoek", "Victoria Falls", "Vilakazi Street", "Viola Davis", "Voguing", "Volcano", "Vuvuzela", "Walkie talkies", "Wedding", "Wedding cake", "WhatsApp", "Whitney Houston", "Wi-Fi password", "Wig", "Wizkid", "Writer’s block", "Yoga", "Youth Day", "Zanzibar", "Zendaya"];
+const $=id=>document.getElementById(id);
+let used=[],round=[],cur='',left=60,timer=null,live=false;
+try{used=JSON.parse(localStorage.getItem('grablish-hu')||'[]');const s=localStorage.getItem('grablish-hu-secs');if(s)$('secs').value=s}catch(e){}
+function nextWord(){let pool=WORDS.filter(w=>!used.includes(w));if(!pool.length){used=[];pool=WORDS.slice()}cur=pool[Math.floor(Math.random()*pool.length)];used.push(cur);try{localStorage.setItem('grablish-hu',JSON.stringify(used))}catch(e){}$('word').textContent=cur;$('stage').className='stage'}
+function tick(){$('clock').textContent=left>0?left:'';}
+function start(){
+  const s=Math.max(20,parseInt($('secs').value)||60);try{localStorage.setItem('grablish-hu-secs',s)}catch(e){}
+  try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}
+  try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+  round=[];left=s;live=false;$('stage').hidden=false;$('stage').className='stage';$('clock').textContent='';
+  let n=3;$('word').textContent='Phone up! '+n;
+  const iv=setInterval(()=>{n--;if(n>0)$('word').textContent='Phone up! '+n;else{clearInterval(iv);live=true;nextWord();tick();timer=setInterval(()=>{left--;tick();if(left<=0)finish()},1000)}},900);
+}
+function mark(ok){
+  if(!live)return;round.push([cur,ok]);live=false;
+  $('stage').className='stage '+(ok?'got':'pass');$('word').textContent=ok?'Got it!':'Pass';
+  try{navigator.vibrate&&navigator.vibrate(ok?80:[40,40,40])}catch(e){}
+  setTimeout(()=>{if(left>0){live=true;nextWord()}},700);
+}
+function finish(){
+  clearInterval(timer);live=false;$('stage').hidden=true;
+  try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+  const got=round.filter(r=>r[1]).length;
+  $('score').textContent=got+' got';
+  $('res').innerHTML=round.map(([w,ok])=>`<li class="${ok?'y':'n'}"></li>`).join('');
+  [...$('res').children].forEach((li,i)=>li.textContent=round[i][0]);
+  $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});
+}
+$('start').addEventListener('click',start);
+$('again').addEventListener('click',()=>{$('result').hidden=true;start()});
+$('got').addEventListener('click',()=>mark(true));
+$('pass').addEventListener('click',()=>mark(false));
+$('end').addEventListener('click',e=>{e.stopPropagation();left=0;finish()});
+addEventListener('keydown',e=>{if($('stage').hidden)return;if(e.key==='ArrowRight')mark(true);if(e.key==='ArrowLeft')mark(false);if(e.key==='Escape'){left=0;finish()}});
+}
+</script>
+<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}}</style>
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
+.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Heads Up, lish!</h2><ol><li><span>Turn the phone sideways and hold it on your forehead, screen out.</span></li><li><span>Your friends describe the word without saying it.</span></li><li><span>Tap the <b>right</b> side when you get it, the <b>left</b> side to pass.</span></li><li><span>Most words in a minute wins, lish.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-heads-up',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+</body>
+</html>

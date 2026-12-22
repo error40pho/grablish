@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grab Lish! Truth or dare</title>
+<meta name="claude:search" content="A party truth or dare game app called Grab Lish. Pick Truth, Dare or Surprise, flip a face-down card to reveal a colour-coded prompt from mild to wild, with drink rounds in the full game and a tame mode. Optional room code lets several phones play the same game together.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1E1A2E;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--mild:#2E7D4F;--spicy:#F2B33D;--wild:#B3164F;--drink:#2F5FB8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,.card p,.btn{font-family:'Fredoka',Arial,sans-serif}
+button,input{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand h1{font-size:34px;line-height:1.05;margin:0;font-weight:600}
+.modes{display:flex;background:#2B2640;border-radius:999px;padding:4px}
+.modes button{border:0;background:none;color:var(--soft);padding:10px 18px;border-radius:999px;font-weight:700;min-height:44px}
+.modes button[aria-pressed=true]{background:var(--pink);color:#1E1A2E}
+</style>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Grab Lish! home">
+<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
+<h1>Grab Lish!</h1>
+</a>
+<div class="modes" role="group" aria-label="Game mode">
+<button id="mFull" aria-pressed="true">Full game</button>
+<button id="mTame" aria-pressed="false">Tame</button>
+</div>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<style>
+.room{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.roomBtn{border:1px solid #4A4363;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#2B2640;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#C9C3DA;font-size:15px}
+.rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#E8457A;color:#1E1A2E}
+.rrow button.alt{background:#F4F1E8}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #4A4363;background:#16132A;color:#F4F1E8;min-height:44px}
+.rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
+</style>
+<div class="room">
+<button id="roomBtn" class="roomBtn">Play together</button>
+<div id="roomPanel" class="roompanel" hidden>
+<div id="roomStart">
+<p>Optional: play on several phones at once. One phone hosts, the others join with the host’s code.</p>
+<div class="rrow">
+<button id="roomHost">Host a room</button>
+<label for="roomCode" class="rs" style="margin:0!important">Code</label>
+<input id="roomCode" maxlength="4" autocomplete="off">
+<button id="roomJoin" class="alt">Join</button>
+</div>
+</div>
+<div id="roomOn" class="rrow" hidden><button id="roomLeave" class="alt">Leave room</button></div>
+<p id="roomStatus" class="rs" aria-live="polite"></p>
+</div>
+</div>
+
+<style>
+main{max-width:880px;margin:0 auto;padding:8px 16px 32px}
+.card{border-radius:28px;min-height:min(56dvh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;background:#2B2640;color:var(--ink)}
+.card.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.card.flip{animation:flip .4s ease-in-out}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.back .t{font-size:clamp(22px,4vw,32px);color:var(--soft)}
+.card .k{font-size:44px;font-weight:700;margin:0;line-height:1.1}
+.card .l{font-family:'Nunito Sans',Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;margin:6px 0 22px;opacity:.9}
+.card .t{font-size:clamp(26px,5.2vw,46px);font-weight:500;line-height:1.15;margin:0;max-width:720px}
+.card.mild{background:var(--mild)}.card.spicy{background:var(--spicy);color:#2A1E0F}.card.wild,.card.scandalous{background:var(--wild)}.card.drink{background:var(--drink)}
+.rule{color:var(--soft);text-align:center;margin:14px 0 0;font-size:15px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.btn{border:0;border-radius:20px;padding:18px 8px;font-size:24px;font-weight:600;min-height:64px;color:#1E1A2E;background:var(--ink)}
+.btn.tr{background:#8FD3FF}.btn.da{background:var(--pink)}.btn.su{background:var(--spicy)}
+.btn:active{transform:scale(.97)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:15px}
+.bar button{border:1px solid #4A4363;background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.key{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.key span{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+@media(max-width:480px){.btn{font-size:20px;padding:16px 4px}.brand h1{font-size:28px}}
+</style>
+<main>
+<section id="card" class="card" aria-live="polite"></section>
+<p id="rule" class="rule"></p>
+<div class="picks">
+<button class="btn tr" id="bTruth">Truth</button>
+<button class="btn da" id="bDare">Dare</button>
+<button class="btn su" id="bSurprise">Surprise</button>
+</div>
+<div class="bar">
+<span id="left"></span>
+<button id="bReset">Shuffle a fresh deck</button>
+</div>
+<div class="key" id="key"></div>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+// ---- Room mode: optional play-together over the internet (PeerJS, no sign-up) ----
+// The host's phone runs the game; everyone else's phone mirrors it and sends taps to the host.
+const Room={peer:null,conns:[],host:false,code:null};
+function roomSay(t){const e=document.getElementById('roomStatus');if(e)e.textContent=t}
+function roomUI(){
+  const on=!!Room.code;
+  document.getElementById('roomStart').hidden=on;
+  document.getElementById('roomOn').hidden=!on;
+  const n=document.getElementById('roomBtn');if(n)n.textContent=on?'Room '+Room.code:'Play together';
+}
+function roomCount(){roomSay('Room '+Room.code+' · '+(Room.conns.length+1)+' phone'+(Room.conns.length?'s':'')+' connected. Share the code.')}
+function roomReady(){if(typeof Peer==='undefined'){roomSay('Room mode needs the internet and a normal web browser. It doesn’t run inside this preview.');return false}return true}
+function hostRoom(prefix){
+  if(!roomReady())return;
+  roomSay('Opening a room…');
+  const code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');
+  const peer=new Peer(prefix+code);Room.peer=peer;
+  peer.on('open',()=>{Room.host=true;Room.code=code;roomUI();roomCount();onRoomChange()});
+  peer.on('connection',c=>{
+    c.on('open',()=>{Room.conns.push(c);c.send({type:'state',s:snapshot()});roomCount()});
+    c.on('data',d=>{if(d&&d.type==='act')act(d.a,true)});
+    c.on('close',()=>{Room.conns=Room.conns.filter(x=>x!==c);roomCount()});
+  });
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom(prefix)}else roomSay('Couldn’t open a room ('+e.type+'). Check your internet and try again.')});
+}
+function joinRoom(prefix,code){
+  if(!roomReady())return;
+  code=(code||'').trim().toUpperCase();
+  if(code.length!==4){roomSay('Room codes have 4 letters.');return}
+  roomSay('Joining '+code+'…');
+  const peer=new Peer();Room.peer=peer;
+  peer.on('open',()=>{
+    const c=peer.connect(prefix+code,{reliable:true});
+    c.on('open',()=>{Room.conns=[c];Room.code=code;Room.host=false;roomUI();roomSay('Joined room '+code+'. The host’s phone runs the game.');onRoomChange()});
+    c.on('data',d=>{if(d&&d.type==='state')takeState(d.s)});
+    c.on('close',()=>{roomSay('The room closed.');leaveRoom(true)});
+  });
+  peer.on('error',e=>roomSay(e.type==='peer-unavailable'?'No room with that code. Check it with the host.':'Couldn’t join ('+e.type+'). Try Wi-Fi, or try again.'));
+}
+function leaveRoom(quiet){
+  try{Room.peer&&Room.peer.destroy()}catch(e){}
+  Room.peer=null;Room.conns=[];Room.host=false;Room.code=null;roomUI();
+  if(!quiet)roomSay('You left the room. You’re playing on your own phone again.');
+  onRoomChange();
+}
+function act(a,fromGuest){
+  if(Room.code&&!Room.host&&!fromGuest){const c=Room.conns[0];if(c&&c.open)c.send({type:'act',a});return}
+  apply(a);
+}
+function broadcast(){if(Room.host)Room.conns.forEach(c=>{if(c.open)c.send({type:'state',s:snapshot()})})}
+function wireRoom(prefix){
+  const $r=id=>document.getElementById(id);
+  $r('roomBtn').addEventListener('click',()=>{const p=$r('roomPanel');p.hidden=!p.hidden});
+  $r('roomHost').addEventListener('click',()=>hostRoom(prefix));
+  $r('roomJoin').addEventListener('click',()=>joinRoom(prefix,$r('roomCode').value));
+  $r('roomCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom(prefix,$r('roomCode').value)});
+  $r('roomLeave').addEventListener('click',()=>leaveRoom(false));
+  roomUI();
+}
+</script>
+<script id="data" type="application/json">[{"id": "p1", "k": "Truth", "l": "wild", "t": "What’s the most scandalous thing you’ve done this year?"}, {"id": "p2", "k": "Dare", "l": "mild", "t": "Lip-sync a song the group picks."}, {"id": "p3", "k": "Truth", "l": "spicy", "t": "Who here is the biggest flirt?"}, {"id": "p4", "k": "Dare", "l": "mild", "t": "Let the group choose your next profile picture."}, {"id": "p5", "k": "Truth", "l": "mild", "t": "What’s the most embarrassing song on your playlist?"}, {"id": "p6", "k": "Dare", "l": "wild", "t": "Whisper a confession to the person on your left."}, {"id": "d1", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever ghosted someone."}, {"id": "p7", "k": "Dare", "l": "spicy", "t": "Read the last message you sent, in a dramatic voice."}, {"id": "p8", "k": "Truth", "l": "wild", "t": "What’s something you’ve never forgiven someone for?"}, {"id": "p9", "k": "Truth", "l": "spicy", "t": "What’s the last thing you searched on your phone?"}, {"id": "p10", "k": "Truth", "l": "mild", "t": "What’s the best compliment you’ve ever received?"}, {"id": "p11", "k": "Dare", "l": "spicy", "t": "Post a selfie with a caption the group chooses."}, {"id": "p12", "k": "Truth", "l": "wild", "t": "Who here would you kiss if you had to choose?"}, {"id": "p13", "k": "Truth", "l": "wild", "t": "What’s your biggest insecurity?"}, {"id": "p14", "k": "Dare", "l": "mild", "t": "Speak only in questions until your next turn."}, {"id": "p15", "k": "Dare", "l": "mild", "t": "Hum a song until someone guesses it."}, {"id": "p16", "k": "Dare", "l": "mild", "t": "Let someone draw on your hand with a pen."}, {"id": "d2", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever stalked an ex online."}, {"id": "p17", "k": "Dare", "l": "wild", "t": "Let the group pick your outfit for the next round."}, {"id": "p18", "k": "Truth", "l": "wild", "t": "Who here would you date if you had to?"}, {"id": "p19", "k": "Truth", "l": "spicy", "t": "What’s the juiciest rumour you’ve ever spread?"}, {"id": "p20", "k": "Truth", "l": "mild", "t": "Who here would you call first in an emergency?"}, {"id": "s1", "k": "Dare", "l": "scandalous", "t": "Show the group the last flirty text you sent."}, {"id": "p21", "k": "Dare", "l": "mild", "t": "Do your best impression of someone in this room."}, {"id": "d3", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever cried in a club bathroom."}, {"id": "p22", "k": "Truth", "l": "spicy", "t": "What’s the most unhinged message you’ve ever sent?"}, {"id": "p23", "k": "Dare", "l": "wild", "t": "Host this party for one minute and welcome everyone."}, {"id": "p24", "k": "Truth", "l": "mild", "t": "Who was your first crush?"}, {"id": "p25", "k": "Dare", "l": "wild", "t": "Let the group give you a new nickname for the night."}, {"id": "p26", "k": "Truth", "l": "wild", "t": "Rank everyone here by who you’d want on your side in a fight."}, {"id": "p27", "k": "Truth", "l": "mild", "t": "What’s something you pretend to like but secretly hate?"}, {"id": "p28", "k": "Truth", "l": "spicy", "t": "What’s a text you regret sending?"}, {"id": "p29", "k": "Truth", "l": "mild", "t": "What’s the worst outfit you’ve ever worn out?"}, {"id": "d4", "k": "Drink", "l": "drink", "t": "Drink if you’ve told a lie in this game tonight."}, {"id": "p30", "k": "Truth", "l": "spicy", "t": "What’s the most embarrassing thing in your camera roll?"}, {"id": "p31", "k": "Dare", "l": "wild", "t": "Worth getting up for: your sexiest walk across the room."}, {"id": "p32", "k": "Truth", "l": "wild", "t": "What’s something you’ve done that would shock your family?"}, {"id": "p33", "k": "Dare", "l": "mild", "t": "Hold your best runway face for 10 seconds without laughing."}, {"id": "d5", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever kissed someone in this room."}, {"id": "p34", "k": "Truth", "l": "spicy", "t": "Have you ever had a crush on someone in this room?"}, {"id": "p35", "k": "Dare", "l": "mild", "t": "Swap a piece of clothing with the person on your right."}, {"id": "p36", "k": "Dare", "l": "spicy", "t": "Text your last contact “I know what you did” and show the reply."}, {"id": "p37", "k": "Dare", "l": "spicy", "t": "Show us your best pole-show face and arms, seated."}, {"id": "p38", "k": "Truth", "l": "spicy", "t": "What’s your toxic trait?"}, {"id": "p39", "k": "Truth", "l": "wild", "t": "What’s the wildest night out you’ve ever had?"}, {"id": "p40", "k": "Dare", "l": "spicy", "t": "Give the person on your right a 20-second dramatic compliment."}, {"id": "s2", "k": "Dare", "l": "scandalous", "t": "Demo your last hookup, with a pillow as the stand-in."}, {"id": "p41", "k": "Dare", "l": "wild", "t": "Be the ballroom MC and call the next category."}, {"id": "p42", "k": "Dare", "l": "spicy", "t": "Let the group read your last three searches."}, {"id": "p43", "k": "Truth", "l": "spicy", "t": "What’s the worst date you’ve ever been on?"}, {"id": "p44", "k": "Dare", "l": "spicy", "t": "Let someone send one emoji to anyone in your contacts."}, {"id": "d6", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever been kicked out of a party."}, {"id": "p45", "k": "Dare", "l": "mild", "t": "Seat-dance with no music for 30 seconds."}, {"id": "p46", "k": "Dare", "l": "mild", "t": "Talk in an accent until your next turn."}, {"id": "p47", "k": "Dare", "l": "wild", "t": "Swap phones with someone for two turns."}, {"id": "d7", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever texted an ex after midnight."}, {"id": "p48", "k": "Dare", "l": "mild", "t": "Narrate the next minute like a nature documentary."}, {"id": "p49", "k": "Truth", "l": "spicy", "t": "Have you ever stalked an ex online? How deep did you go?"}, {"id": "p50", "k": "Dare", "l": "mild", "t": "Show off your best vogue hands."}, {"id": "p51", "k": "Dare", "l": "spicy", "t": "Act out a dramatic death scene, seat only."}, {"id": "p52", "k": "Dare", "l": "spicy", "t": "Let the group pose you for a photo."}, {"id": "p53", "k": "Truth", "l": "mild", "t": "What’s a secret talent nobody here knows about?"}, {"id": "p54", "k": "Dare", "l": "spicy", "t": "Give everyone here one compliment and one gentle roast."}, {"id": "p55", "k": "Dare", "l": "wild", "t": "Worth getting up for: a full one-minute vogue performance."}, {"id": "p56", "k": "Truth", "l": "spicy", "t": "What’s a red flag you keep ignoring?"}, {"id": "p57", "k": "Dare", "l": "mild", "t": "Give a 30-second motivational speech about cheese."}, {"id": "p58", "k": "Truth", "l": "wild", "t": "What’s a secret you’ve never told anyone in this room?"}, {"id": "d8", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever forgotten someone’s name mid-chat."}, {"id": "p59", "k": "Dare", "l": "wild", "t": "Call someone and tell them a made-up dramatic story."}, {"id": "p60", "k": "Dare", "l": "wild", "t": "Bow to the person across from you, royal style."}, {"id": "s3", "k": "Dare", "l": "scandalous", "t": "Take a nude selfie, for your eyes only. Or drink."}, {"id": "p61", "k": "Truth", "l": "spicy", "t": "What’s the most dramatic way you’ve left a party?"}, {"id": "p62", "k": "Dare", "l": "mild", "t": "Do your best evil laugh for 10 seconds."}, {"id": "p63", "k": "Dare", "l": "spicy", "t": "Talk like a reality-show confessional for one minute."}, {"id": "p64", "k": "Truth", "l": "mild", "t": "What’s a habit you’d hide on a first date?"}, {"id": "d9", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever faked being sick to skip plans."}, {"id": "p65", "k": "Dare", "l": "mild", "t": "Sing the chorus of a song the group picks."}, {"id": "p66", "k": "Dare", "l": "mild", "t": "Talk like a news anchor until your next turn."}, {"id": "p67", "k": "Truth", "l": "wild", "t": "Who here do you think has the biggest secret?"}, {"id": "p68", "k": "Truth", "l": "mild", "t": "What was your worst haircut ever?"}, {"id": "p69", "k": "Truth", "l": "wild", "t": "Show the last photo you took. No deleting first!"}, {"id": "p70", "k": "Dare", "l": "mild", "t": "Sell the nearest object like it’s an infomercial."}, {"id": "p71", "k": "Truth", "l": "mild", "t": "Who here would survive a zombie apocalypse?"}, {"id": "p72", "k": "Truth", "l": "mild", "t": "What’s the last lie you told?"}, {"id": "d10", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever had a crush on a friend’s ex."}, {"id": "p73", "k": "Truth", "l": "wild", "t": "Read your last three DMs out loud."}, {"id": "p74", "k": "Dare", "l": "wild", "t": "Perform a dramatic monologue to a houseplant."}, {"id": "p75", "k": "Dare", "l": "wild", "t": "Let everyone ask you one question. Answer honestly."}, {"id": "p76", "k": "Truth", "l": "wild", "t": "What’s the most rebellious thing you’ve ever done?"}, {"id": "p77", "k": "Dare", "l": "spicy", "t": "Do a dramatic fainting scene from your seat."}, {"id": "d11", "k": "Drink", "l": "drink", "t": "The person on your left picks someone to drink."}, {"id": "p78", "k": "Truth", "l": "wild", "t": "What’s your biggest regret from this year?"}, {"id": "p79", "k": "Dare", "l": "wild", "t": "Judge everyone’s outfit out of 10, ballroom style."}, {"id": "p80", "k": "Dare", "l": "mild", "t": "Strike three poses for a photo from your seat."}, {"id": "s4", "k": "Dare", "l": "scandalous", "t": "Whisper your biggest turn-on to the person on your left."}, {"id": "p81", "k": "Truth", "l": "mild", "t": "What’s your most-used emoji, and why?"}, {"id": "p82", "k": "Dare", "l": "spicy", "t": "Speak only in rhymes until your next turn."}, {"id": "p83", "k": "Dare", "l": "wild", "t": "Let the person on your right send a voice note from your phone."}, {"id": "d12", "k": "Drink", "l": "drink", "t": "Last person to touch the floor drinks."}, {"id": "p84", "k": "Truth", "l": "spicy", "t": "What’s the biggest lie on your social media?"}, {"id": "p85", "k": "Dare", "l": "spicy", "t": "Let the person on your left style your hair."}, {"id": "p86", "k": "Dare", "l": "wild", "t": "Let the group write your next Instagram story."}, {"id": "p87", "k": "Dare", "l": "mild", "t": "Tell a joke. If nobody laughs, tell another."}, {"id": "p88", "k": "Truth", "l": "mild", "t": "What’s the weirdest thing you’ve ever eaten?"}, {"id": "p89", "k": "Truth", "l": "spicy", "t": "Who here would you call for bail money?"}, {"id": "p90", "k": "Truth", "l": "spicy", "t": "Which ex still lives rent-free in your head?"}, {"id": "p91", "k": "Truth", "l": "mild", "t": "What’s the most childish thing you still do?"}, {"id": "p92", "k": "Truth", "l": "mild", "t": "What’s the pettiest thing you’ve ever done?"}, {"id": "p93", "k": "Dare", "l": "mild", "t": "Serenade the person to your left."}, {"id": "d13", "k": "Drink", "l": "drink", "t": "Make a rule. Anyone who breaks it drinks."}, {"id": "p94", "k": "Dare", "l": "spicy", "t": "Call a friend and sing them happy birthday."}, {"id": "p95", "k": "Truth", "l": "mild", "t": "Which celebrity would you swap lives with for a week?"}, {"id": "p96", "k": "Dare", "l": "spicy", "t": "Let the group scroll your camera roll for 10 seconds."}, {"id": "p97", "k": "Truth", "l": "spicy", "t": "Who in this room gives the best advice?"}, {"id": "p98", "k": "Truth", "l": "mild", "t": "What’s the longest you’ve gone without showering?"}, {"id": "p99", "k": "Dare", "l": "spicy", "t": "Show the group your screen time."}, {"id": "p100", "k": "Truth", "l": "mild", "t": "What’s your guilty-pleasure TV show?"}, {"id": "s5", "k": "Dare", "l": "scandalous", "t": "Rate your last three dates out of 10, with reasons."}, {"id": "d14", "k": "Drink", "l": "drink", "t": "Cheers! Everyone takes a sip."}, {"id": "p101", "k": "Truth", "l": "mild", "t": "What’s your most irrational fear?"}, {"id": "p102", "k": "Truth", "l": "wild", "t": "What’s the boldest move you’ve ever made on a crush?"}, {"id": "p103", "k": "Truth", "l": "spicy", "t": "What’s the shadiest thing you’ve done to win an argument?"}, {"id": "p104", "k": "Truth", "l": "mild", "t": "What’s the silliest thing you’ve wasted money on?"}, {"id": "d15", "k": "Drink", "l": "drink", "t": "Toast the last person who made you laugh."}, {"id": "p105", "k": "Truth", "l": "spicy", "t": "Who here would you trust with your unlocked phone?"}]</script>
+<script>
+{
+const ALL=JSON.parse(document.getElementById('data').textContent);
+const TAME=new Set(['mild','spicy']);
+const LEVEL={mild:'Mild',spicy:'Spicy',wild:'Wild',scandalous:'Scandalous',drink:'Everyone'};
+const LOGO='<svg width="96" height="106" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>';
+const $=id=>document.getElementById(id);
+let S={mode:'full',used:[],cur:null,up:false},solo=null,last='';
+try{const s=JSON.parse(localStorage.getItem('grablish'));if(s&&s.mode)S={mode:s.mode,used:s.used||[],cur:null,up:false}}catch(e){}
+const pool=()=>ALL.filter(c=>S.mode==='full'||(TAME.has(c.l)&&c.k!=='Drink'));
+function save(){if(Room.code&&!Room.host)return;try{localStorage.setItem('grablish',JSON.stringify({mode:S.mode,used:S.used}))}catch(e){}}
+window.snapshot=()=>S;
+window.takeState=s=>{S=s;render()};
+window.onRoomChange=()=>{if(Room.code&&!Room.host){solo=solo||S}else if(solo){S=solo;solo=null}render()};
+window.apply=a=>{
+  if(a.t==='draw'){
+    let p=pool().filter(c=>a.k==='any'||c.k===a.k);
+    let fresh=p.filter(c=>!S.used.includes(c.id));
+    if(!fresh.length){S.used=S.used.filter(id=>!p.some(c=>c.id===id));fresh=p}
+    if(S.mode==='full'&&a.k!=='any'&&Math.random()<0.12){const dr=pool().filter(c=>c.k==='Drink'&&!S.used.includes(c.id));if(dr.length)fresh=dr}
+    const c=fresh[Math.floor(Math.random()*fresh.length)];
+    S.used.push(c.id);S.cur=c;S.up=false;
+  }
+  else if(a.t==='flip'){if(S.cur)S.up=true}
+  else if(a.t==='mode'){S.mode=a.m}
+  else if(a.t==='reset'){S.used=[];S.cur=null;S.up=false}
+  save();render();broadcast();
+};
+function render(){
+  $('mFull').setAttribute('aria-pressed',S.mode==='full');
+  $('mTame').setAttribute('aria-pressed',S.mode==='tame');
+  $('rule').textContent=S.mode==='full'?'Pass? Take a sip instead. Sips, not shots, and water counts.':'Anyone can pass, no questions asked.';
+  const keys=S.mode==='full'?[['Mild','mild'],['Spicy','spicy'],['Wild','wild'],['Drink','drink']]:[['Mild','mild'],['Spicy','spicy']];
+  $('key').innerHTML=keys.map(([n,c])=>`<span style="background:var(--${c});color:${c==='spicy'?'#2A1E0F':'#F4F1E8'}">${n}</span>`).join('');
+  const p=pool();$('left').textContent=p.filter(c=>!S.used.includes(c.id)).length+' of '+p.length+' cards left';
+  const el=$('card'),key=(S.cur?S.cur.id:'none')+(S.up?'u':'d');
+  const anim=key===last?'':(S.up?'flip ':'pop ');last=key;
+  el.className='card';if(anim)void el.offsetWidth;
+  if(!S.cur){el.className='card '+anim;el.removeAttribute('role');el.tabIndex=-1;el.innerHTML='<p class="k">Ready?</p><p class="l">Pick one below</p><p class="t">Truth, dare, or let fate decide.</p>';return}
+  if(!S.up){el.className='card back '+anim;el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Face-down card. Tap to flip.');el.innerHTML=LOGO+'<p class="t">Tap to flip</p>';return}
+  el.className='card '+anim+S.cur.l;el.removeAttribute('role');el.removeAttribute('aria-label');el.tabIndex=-1;el.innerHTML='';
+  [['k',S.cur.k],['l',LEVEL[S.cur.l]],['t',S.cur.t]].forEach(([cl,tx])=>{const q=document.createElement('p');q.className=cl;q.textContent=tx;el.appendChild(q)});
+}
+$('bTruth').addEventListener('click',()=>act({t:'draw',k:'Truth'}));
+$('bDare').addEventListener('click',()=>act({t:'draw',k:'Dare'}));
+$('bSurprise').addEventListener('click',()=>act({t:'draw',k:'any'}));
+$('bReset').addEventListener('click',()=>act({t:'reset'}));
+$('mFull').addEventListener('click',()=>act({t:'mode',m:'full'}));
+$('mTame').addEventListener('click',()=>act({t:'mode',m:'tame'}));
+$('card').addEventListener('click',()=>{if(S.cur&&!S.up)act({t:'flip'})});
+$('card').addEventListener('keydown',e=>{if(S.cur&&!S.up&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act({t:'flip'})}});
+wireRoom('grablish-tod-');
+render();
+}
+</script>
+<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1,.brand h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:start}main>.card{grid-column:1;grid-row:1/span 5;min-height:calc(100dvh - 130px)}main>:not(.card){grid-column:2;margin-top:0}.picks{grid-template-columns:1fr}.btn{min-height:50px;padding:10px;font-size:20px}.card .t{font-size:clamp(22px,3.6vw,38px)}.card .k{font-size:34px}}</style>
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
+.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Truth or dare, lish!</h2><ol><li><span>Pick <b>Truth</b>, <b>Dare</b> or <b>Surprise</b>.</span></li><li><span>Tap the face-down card to flip it.</span></li><li><span>Do it, or take a sip instead. Sips, not shots, and water counts.</span></li><li><span><b>Full game</b> has the wild stuff. <b>Tame</b> keeps it sweet.</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-truth-or-dare',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+</body>
+</html>
