@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! Move, Bitch</title>
-<meta name="claude:search" content="A silent visual alarm for Freeze Dance called Grab Lish: Move, Bitch. Play your own music and dance while the screen stays white, then at a random moment the whole screen flashes red with FREEZE. Anyone still moving is out or takes a sip. Like musical statues.">
+<title>Ms. Minx Plays… Move, Bitch</title>
+<meta name="claude:search" content="A silent visual alarm for Freeze Dance called Ms. Minx Plays: Move, Bitch. Play your own music and dance while the screen stays white, then at a random moment the whole screen flashes red with FREEZE. Anyone still moving is out or takes a sip. Like musical statues.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--red:#D7142E}
+:root{color-scheme:dark;--bg:#2B0609;--panel:#420B12;--line:#7A2A33;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--red:#D7142E}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,h2,.btn,.stage p{font-family:'Fredoka',Arial,sans-serif}
+h1,h2,.btn,.stage p{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
 </head>
 <body>
 <style>
@@ -28,12 +37,12 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 h2{font-size:28px;margin:0 0 6px;font-weight:600}
 .muted{color:var(--soft);margin:0 0 14px}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
-input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1C0305;color:var(--ink);min-height:44px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
 .row>*{flex:1 1 160px}
-.btn{border:0;border-radius:18px;padding:14px 18px;font-size:24px;font-weight:600;min-height:60px;background:var(--pink);color:#1E1A2E;width:100%}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:24px;font-weight:600;min-height:60px;background:var(--pink);color:#2B0609;width:100%}
 /* the full-screen stage */
-.stage{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#FBFBF8;color:#1E1A2E;cursor:pointer;user-select:none}
+.stage{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#FBFBF8;color:#2B0609;cursor:pointer;user-select:none}
 .stage p{margin:0}
 .stage .big{font-size:clamp(64px,18vw,180px);font-weight:700;line-height:1}
 .stage .sub{font-family:'Nunito Sans',Arial,sans-serif;font-size:clamp(17px,3vw,24px);font-weight:700;margin-top:14px;opacity:.75}
@@ -46,11 +55,11 @@ input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid
 @media (prefers-reduced-motion:reduce){.stage.freeze,.stage.dance .big{animation:none!important}}
 </style>
 <header class="top">
-<a class="brand" href="index.html" aria-label="Grab Lish! home">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish! <small>Move, Bitch</small></h1>
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Move, Bitch</small></h1>
 </a>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
 <main>
 <section class="panel">
@@ -97,20 +106,20 @@ $('end').addEventListener('click',e=>{e.stopPropagation();end()});
 <style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Move, Bitch!</h2><ol><li><span>Put your own music on, loud.</span></li><li><span>Tap <b>Start dancing</b>. The screen stays white while you dance.</span></li><li><span>When it flashes red, pause the music and freeze!</span></li><li><span>Still moving? You’re out, or you take a sip.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Move, Bitch!</h2><ol><li><span>Put your own music on, loud.</span></li><li><span>Tap <b>Start dancing</b>. The screen stays white while you dance.</span></li><li><span>When it flashes red, pause the music and freeze!</span></li><li><span>Still moving? You’re out, or you take a sip.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -123,5 +132,6 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
 </body>
 </html>

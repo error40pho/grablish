@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ms. Minx Plays… Shut the Fuck Up</title>
+<meta name="claude:search" content="Shut the Fuck Up: a quiet game from Ms. Minx Plays. Last one silent wins. Tap Silence broken, pick who yapped, and track wins and longest silences.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2B0609;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--gold:#E9C46A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,.card p,.btn,.timer{font-family:'Contrail One','Fredoka',Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+</style>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
+</head>
+<body>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<style>
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:16px}
+.top h1{font-size:34px;line-height:1.05;margin:0;font-weight:600}
+.top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
+main{max-width:560px;margin:0 auto;padding:0 16px 90px}
+.panel{background:#420B12;border-radius:24px;padding:18px;margin-bottom:14px}
+.panel h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;margin:0 0 6px;font-size:26px}
+.muted{color:var(--soft);margin:0 0 12px;font-size:15px}
+.btn{border:0;border-radius:18px;padding:14px 18px;min-height:56px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:21px;font-weight:600;background:var(--pink);color:#2B0609;width:100%;cursor:pointer;margin-top:8px}
+.btn.ghost{background:none;border:1px solid #7A2A33;color:var(--ink);font-size:17px;min-height:48px}
+.btn.broke{background:#D3132B;color:#F4F1E8;font-size:26px;min-height:84px;border-radius:24px}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.quiet{background:#1C0305;border:3px solid #420B12;border-radius:28px;padding:28px 16px;text-align:center;margin-bottom:12px}
+.quiet .sh{font-size:64px;line-height:1;margin:0}
+.quiet .clock{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:72px;font-weight:600;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.quiet .sub{color:var(--soft);margin:6px 0 0}
+.left{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px}
+.left span{background:#420B12;border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.left span.out{background:none;border:1px dashed #7A2A33;color:#9C7F98;text-decoration:line-through}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pick button{border:0;border-radius:999px;padding:10px 16px;min-height:48px;font-weight:700;font-size:16px;background:var(--pink);color:#2B0609;cursor:pointer}
+.dlg{position:fixed;inset:0;z-index:45;background:rgba(30,4,6,.95);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlgBox{background:#420B12;border:3px solid #D3132B;border-radius:28px;padding:22px 20px;max-width:440px;width:100%}
+.dlgBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;margin:0 0 4px;font-size:30px}
+.res{list-style:none;margin:0 0 12px;padding:0}
+.res li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.res .r{width:2em;font-weight:700;color:#F07C8E;display:flex;align-items:center}
+.res .n{flex:1;font-weight:700}.res .n small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.res .t{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.win{text-align:center;margin:0 0 12px}.win h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:30px;margin:6px 0 0}.win p{color:var(--soft);margin:4px 0 0}
+@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}.quiet{padding:12px}.quiet .sh{font-size:40px}.quiet .clock{font-size:48px}.btn.broke{min-height:60px}}
+@media (max-width:520px){.top h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small{white-space:normal}}
+</style>
+<header class="top">
+<a href="index.html" aria-label="Ms. Minx Plays home" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Shut the Fuck Up</small></h1>
+</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<main>
+<section id="setup" class="panel">
+<h2>Shhh…</h2>
+<p class="muted">Last one quiet wins. Talk, laugh out loud, hum or make any noise with your mouth and you’re out.</p>
+<div id="rcPick"></div>
+<button class="btn" id="go">🤫 Start the silence</button>
+</section>
+<section id="play" hidden>
+<div class="quiet"><p class="sh" aria-hidden="true">🤫</p><p class="clock" id="clock">0:00</p><p class="sub" id="sub"></p></div>
+<div class="left" id="left"></div>
+<button class="btn broke" id="broke">Silence broken!</button>
+<div class="row"><button class="btn ghost" id="stop">End round</button></div>
+</section>
+<section id="done" class="panel" hidden>
+<div class="win" id="win"></div>
+<ol class="res" id="res"></ol>
+<div class="row"><button class="btn" id="again">Again!</button></div>
+<div class="row"><button class="btn ghost" id="edit">Change players</button></div>
+</section>
+</main>
+<div class="dlg" id="who" hidden role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="dlgBox">
+<h2 id="whoT">Who yapped? 🗣️</h2><p class="muted">Tap everyone who made a sound.</p>
+<div class="pick" id="whoPick"></div>
+<div class="row"><button class="btn ghost" id="whoCancel">False alarm, carry on</button></div>
+</div></div>
+<script>
+{
+const $=id=>document.getElementById(id),R=Roster,esc=R.esc,G='stfu';
+const TIARA='<span class="crownE" role="img" aria-label="Winner" style="font-size:21px;line-height:1;display:inline-block;">👑</span>';
+let S={stage:'setup',players:[],out:[],t0:0,end:0},iv=null,lock=null;
+let board={};try{board=JSON.parse(localStorage.getItem('grablish-stfu-board')||'{}')}catch(e){}
+const saveB=()=>{try{localStorage.setItem('grablish-stfu-board',JSON.stringify(board))}catch(e){}};
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const L=n=>esc(R.label(n));
+const still=()=>S.players.filter(n=>!S.out.some(o=>o.n===n));
+async function wake(on){try{if(on&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen')}else if(lock){lock.release();lock=null}}catch(e){}}
+function render(){
+  $('setup').hidden=S.stage!=='setup';$('play').hidden=S.stage!=='play';$('done').hidden=S.stage!=='done';
+  if(S.stage==='setup'){$('go').disabled=R.inGame(G).length<2;return}
+  if(S.stage==='play'){
+    $('clock').textContent=fmt(Date.now()-S.t0);
+    const s=still();$('sub').textContent=s.length+' still quiet';
+    $('left').innerHTML=S.players.map(n=>'<span'+(S.out.some(o=>o.n===n)?' class="out"':'')+'>'+L(n)+'</span>').join('');
+    return}
+  const w=still(),total=S.end-S.t0;
+  $('win').innerHTML=w.length===1?TIARA.replace('font-size:21px','font-size:56px')+'<h2>'+L(w[0])+' wins!</h2><p>Silent for '+fmt(total)+'. Now you may speak.</p>':'<h2>Round over</h2><p>'+fmt(total)+' of silence. '+(w.length?w.map(L).join(', ')+' never said a word.':'')+'</p>';
+  const rows=[...w.map(n=>[n,total,true]),...S.out.slice().reverse().map(o=>[o.n,o.t-S.t0,false])];
+  $('res').innerHTML=rows.map(([n,t,inn],i)=>'<li><span class="r">'+(i===0&&w.length===1?TIARA:(i+1))+'</span><span class="n">'+L(n)+'<small>'+(inn?'Never yapped':'Yapped')+'</small></span><span class="t">'+fmt(t)+'</span></li>').join('');
+}
+function finish(){
+  clearInterval(iv);iv=null;S.end=Date.now();S.stage='done';wake(false);
+  const w=still();
+  S.players.forEach(n=>{const b=board[n]||(board[n]={wins:0,yaps:0,games:0,best:0});b.games++;const o=S.out.find(x=>x.n===n),t=(o?o.t:S.end)-S.t0;b.best=Math.max(b.best,t);if(o)b.yaps++});
+  if(w.length===1)board[w[0]].wins++;
+  saveB();render();window.lbRefresh&&lbRefresh();
+}
+$('go').onclick=()=>{const p=R.inGame(G);if(p.length<2)return;S={stage:'play',players:p,out:[],t0:Date.now(),end:0};wake(true);render();clearInterval(iv);iv=setInterval(render,250)};
+$('broke').onclick=()=>{$('whoPick').innerHTML=still().map(n=>'<button type="button" data-n="'+esc(n)+'">'+L(n)+'</button>').join('');$('who').hidden=false;$('whoPick').querySelector('button')?.focus()};
+$('whoPick').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.out.push({n:b.dataset.n,t:Date.now()});b.remove();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+  if(still().length<=1){$('who').hidden=true;finish()}else render();
+  if(!$('whoPick').children.length)$('who').hidden=true};
+$('whoCancel').onclick=()=>{$('who').hidden=true};
+$('stop').onclick=()=>{const b=$('stop');if(b.dataset.a){delete b.dataset.a;b.textContent='End round';finish();return}b.dataset.a=1;b.textContent='Tap again to end';setTimeout(()=>{delete b.dataset.a;b.textContent='End round'},3000)};
+$('again').onclick=()=>$('go').click();
+$('edit').onclick=()=>{S.stage='setup';render()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.stage==='play')wake(true)});
+window.LB={get(){const rows=Object.entries(board).map(([k,v])=>[R.label(k),v.wins,v.yaps+' yap'+(v.yaps===1?'':'s')+' · longest '+fmt(v.best)]).sort((a,b)=>b[1]-a[1]);
+  return{sections:[{title:'Wins',rows,empty:'Finish a round to see who can actually shut up.'}],canReset:rows.length>0}},reset(){board={};saveB()}};
+R.chips($('rcPick'),{game:G,title:'Who’s playing?',onChange:render});
+R.on(render);render();
+}
+</script>
+
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><p style="font-size:56px;margin:0" aria-hidden="true">🤫</p><h2 id="introT">Shut the fuck up, lish!</h2><ol><li><span>Pick who’s playing and tap <b>Start the silence</b>.</span></li><li><span>Not a word. No laughing out loud, humming or mouth noises.</span></li><li><span>Someone yapped? Tap <b>Silence broken!</b> and pick who. They’re out.</span></li><li><span>Last one quiet wins the tiara.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-stfu',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
+</body>
+</html>

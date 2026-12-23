@@ -3,20 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! Heads Up</title>
-<meta name="claude:search" content="A party guessing game called Grab Lish Heads Up. Hold the phone on your forehead while friends describe the word on screen. Tap the right side when you get it and the left side to pass, against a one-minute timer, then see your score. Like the Heads Up app or charades.">
+<title>Ms. Minx Plays… Heads Up</title>
+<meta name="claude:search" content="A party guessing game called Ms. Minx Plays Heads Up. Hold the phone on your forehead while friends describe the word on screen. Tap the right side when you get it and the left side to pass, against a one-minute timer, then see your score. Like the Heads Up app or charades.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--green:#2E7D4F;--amber:#F2B33D}
+:root{color-scheme:dark;--bg:#2B0609;--panel:#420B12;--line:#7A2A33;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--green:#7B2D6B;--amber:#F07C8E}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,h2,.btn,.stage p{font-family:'Fredoka',Arial,sans-serif}
+h1,h2,.btn,.stage p{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.pp{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.ppRow{display:flex;gap:8px;flex-wrap:wrap}
+.ppBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;cursor:pointer}
+.ppPanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.ppPanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
+.ppPanel textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;font:16px 'Nunito Sans',Arial,sans-serif;padding:10px;box-sizing:border-box}
+.ppPanel .ppGo{margin-top:10px;border:0;border-radius:14px;padding:10px 18px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609;font-size:16px;cursor:pointer}
+.passTo{text-align:center;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:20px;font-weight:600;color:#F4F1E8;margin:14px 0 0}
+.passTo:empty{display:none}
+.passTo b{color:#F07C8E}
+</style>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script src="sub.js"></script>
+<script>window.SUB_ROT=true</script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
 </head>
 <body>
 <style>
@@ -29,35 +78,43 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 h2{font-size:28px;margin:0 0 6px;font-weight:600}
 .muted{color:var(--soft);margin:0 0 14px}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
-input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1C0305;color:var(--ink);min-height:44px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
 .row>*{flex:1 1 160px}
-.btn{border:0;border-radius:18px;padding:14px 18px;font-size:24px;font-weight:600;min-height:60px;background:var(--pink);color:#1E1A2E}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:24px;font-weight:600;min-height:60px;background:var(--pink);color:#2B0609}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
 .res li{border-radius:12px;padding:8px 12px;font-weight:700}
-.res li.y{background:var(--green)}.res li.n{background:#3A3452;color:var(--soft);text-decoration:line-through}
-.score{font-family:'Fredoka',Arial,sans-serif;font-size:64px;line-height:1;margin:6px 0}
+.res li.y{background:var(--green)}.res li.n{background:#5C1520;color:var(--soft);text-decoration:line-through}
+.score{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:64px;line-height:1;margin:6px 0}
 /* full-screen play */
-.stage{position:fixed;inset:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;background:#2F5FB8;color:#F4F1E8;user-select:none}
+.stage{position:fixed;inset:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;background:#5E2A8C;color:#F4F1E8;user-select:none}
 .stage .half{border:0;background:none;color:inherit;display:flex;align-items:flex-end;justify-content:center;padding:18px;font-family:'Nunito Sans',Arial,sans-serif;font-weight:700;font-size:18px;opacity:.8}
 .stage .half.l{justify-content:flex-start}.stage .half.r{justify-content:flex-end}
 .stage .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
 .stage .word{font-size:clamp(44px,11vw,120px);font-weight:700;line-height:1.05;margin:0}
-.stage .clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:'Fredoka',Arial,sans-serif;font-size:28px;font-weight:600}
-.stage.got{background:var(--green)}.stage.pass{background:var(--amber);color:#2A1E0F}
+.stage .clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:28px;font-weight:600}
+.stage.got{background:var(--green)}.stage.pass{background:var(--amber);color:#2A0A16}
 .stage .end{position:absolute;top:12px;right:12px;border:2px solid currentColor;background:none;color:inherit;border-radius:999px;padding:6px 14px;font-weight:700;min-height:44px;z-index:2}
 </style>
 <header class="top">
-<a class="brand" href="index.html" aria-label="Grab Lish! home">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish! <small>Heads Up</small></h1>
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Heads Up</small></h1>
 </a>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
+<div class="pp"><div class="ppRow"><button id="ppBtn" class="ppBtn" aria-controls="ppPanel">👥 Players</button></div>
+<div class="ppPanel" id="ppPanel" hidden>
+<p>Playing on one phone? Add everyone’s names, one per line, and we’ll tell you who to pass the phone to. Leave it empty to skip.</p>
+<label for="ppNames" class="sr" style="position:absolute;left:-9999px">Player names</label>
+<textarea id="ppNames" autocomplete="off"></textarea>
+<button class="ppGo" id="ppSave">Save players</button>
+</div></div>
 <main>
 <section class="panel" id="setup">
 <h2>Phone on your forehead, lish</h2>
+<p class="passTo" id="passTo" style="text-align:left;margin:0 0 10px"></p>
 <p class="muted">Turn your phone sideways and hold it on your forehead, screen facing your friends. They describe the word. Tap the right side when you get it, the left side to pass.</p>
 <div class="row">
 <div><label for="secs">Round length (seconds)</label><input id="secs" type="number" min="20" max="180" value="60" inputmode="numeric"></div>
@@ -81,20 +138,51 @@ input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid
 </div>
 
 <script>
+const PP=(()=>{const G=(location.pathname.split('/').pop()||'g').replace('.html','');let t=0,dir=1;
+try{t=+(localStorage.getItem('grablish-turn-'+G)||0);dir=+(localStorage.getItem('grablish-dir-'+G)||1)||1}catch(e){}
+const N=()=>{const n=Roster.inGame(G);return(window.SUB_ROT&&window.Sub&&Sub.cfg().turns&&n.length)?n.concat([Sub.NAME]):n},esc=Roster.esc;
+const lab=n=>(window.Sub&&Sub.is(n))?Sub.label():Roster.label(n);
+const sv=()=>{try{localStorage.setItem('grablish-turn-'+G,String(t));localStorage.setItem('grablish-dir-'+G,String(dir))}catch(e){}};
+const at=i=>{const n=N();return n.length?n[((i%n.length)+n.length)%n.length]:''};
+const P={raw:()=>at(t),all:()=>N(),on:()=>N().length>1&&!(typeof Room!=='undefined'&&Room.code),cur:()=>esc(lab(at(t))),nxt:()=>esc(lab(at(t+dir))),
+ next(){const l=N().length;if(l){t=(((t+dir)%l)+l)%l;sv()}},reverse(){dir=-dir;sv();P.changed()},skip(){P.next();P.changed()},changed:()=>{}};
+const btn=document.getElementById('ppBtn'),pan=document.getElementById('ppPanel');
+const label=()=>{const n=Roster.inGame(G).length;btn.textContent=n>1?'👥 '+n+' playing':'👥 Players';btn.setAttribute('aria-expanded',String(!pan.hidden))};
+btn.addEventListener('click',()=>{pan.hidden=!pan.hidden;label()});
+Roster.chips(pan,{game:G,title:'Who’s playing? (for pass the phone)',onChange:()=>{label();P.changed()}});
+Roster.on(()=>{label();P.changed()});
+label();return P})();
+</script>
+<script>
 {
-const WORDS=["Airport", "Amapiano", "Amarula", "Apartheid Museum", "Awkward silence", "Bad Bunny", "Bafana Bafana", "Ballroom", "Barack Obama", "Barbie", "Beauty sleep", "Beyoncé", "Big Brother", "Billie Eilish", "Billy Porter", "Biltong", "Birthday cake", "Black Coffee", "Black Panther", "Bloemfontein", "Boerewors", "Bonang Matheba", "Braai", "Braamfontein", "Brain freeze", "Brenda Fassie", "Britney Spears", "Bunny chow", "Burna Boy", "Burnout", "Butterflies in your stomach", "Butterfly", "Cape Town", "Cardi B", "Cassper Nyovest", "Caster Semenya", "Celine Dion", "Chakalaka", "Champagne", "Chappies", "Charlize Theron", "Cher", "Cold shoulder", "Constitution Hill", "Cristiano Ronaldo", "Crown", "DBN Gogo", "Daydream", "Death drop", "Dentist", "Desmond Tutu", "Disco ball", "Doja Cat", "Dolly Parton", "Drag queen", "Drake", "Drakensberg", "Dramatic exit", "Dubai", "Durban", "Déjà vu", "Eiffel Tower", "Elephant", "Elton John", "Emoji", "FOMO", "Fake eyelashes", "Fire extinguisher", "Fireworks", "First date", "Flamingo", "Freddie Mercury", "Funeral", "Gaslighting", "Gautrain", "Ghosting", "Giraffe", "Glitter", "Gold Reef City", "Gossip", "Gqeberha", "Gqom", "Graduation", "Guilty pleasure", "Gut feeling", "Gym", "Hairdryer", "Handbag", "Hangover", "Harry Potter", "Heritage Day", "High heels", "Hillbrow Tower", "Hospital", "Hot air balloon", "Ice cream", "Idols SA", "Instagram", "Janet Jackson", "Jealousy", "Jerusalema", "Jet lag", "Job interview", "Kabza De Small", "Karaoke", "Karma", "Kilimanjaro", "Kim Kardashian", "Koeksister", "Kota", "Kruger Park", "Kwaito", "Lady Gaga", "Lagos", "Las Vegas", "Library", "Lighthouse", "Lil Nas X", "Lion", "Lionel Messi", "Lip sync", "Lipstick", "Lira", "Load shedding", "London", "Love Island", "Love at first sight", "Lupita Nyong'o", "Maboneng", "Madonna", "Mageu", "Main character energy", "Malva pudding", "Master KG", "Mauritius", "Melville", "Mermaid", "Michael Jackson", "Michelle Obama", "Miriam Makeba", "Mogodu", "Mrs Ball's chutney", "Nail salon", "Nairobi", "Nando's", "Naomi Campbell", "Nasty C", "Nelson Mandela", "Netflix", "New York", "Nicki Minaj", "Nostalgia", "Oprah", "Ouma rusks", "Overthinking", "Paintbrush", "Pap", "Paparazzi", "Parachute", "Paranoia", "Paris", "Parrot", "Party animal", "Passport", "Peacock", "Peer pressure", "Penguin", "Perfume", "Petrol station", "Photosynthesis", "Piano", "Pickpocket", "Pillow fight", "Pineapple", "Pirate", "Pizza", "Plot twist", "Pole dancer", "Popcorn", "Pregnant", "Pretoria", "Pride march", "Prince", "Procrastination", "Pumpkin", "Pyramid", "Pyramids", "Rainbow", "Red flag", "Rihanna", "Rio de Janeiro", "Robben Island", "Robot (traffic light)", "Roller coaster", "Rooibos tea", "RuPaul", "Runway walk", "Sahara", "Sandton", "Second-hand embarrassment", "Selfie", "Selfie stick", "Serena Williams", "Serendipity", "Shakira", "Shebeen", "Simba chips", "Situationship", "Siya Kolisi", "Skeem Saam", "Snake", "Somizi", "Soweto", "Spaza shop", "Speed bump", "Spider-Man", "Springboks", "Statue of Liberty", "Stokvel", "Sun City", "Sunday scaries", "Sunglasses", "Sushi", "Table Mountain", "Tattoo", "Taxi", "Taxi rank", "Taylor Swift", "Tems", "The Lion King", "Thuso Mbedu", "TikTok", "Time travel", "Tokyo", "Trevor Noah", "Tyla", "Umbrella", "Uncle Waffles", "Unicorn", "Usain Bolt", "Vending machine", "Vetkoek", "Victoria Falls", "Vilakazi Street", "Viola Davis", "Voguing", "Volcano", "Vuvuzela", "Walkie talkies", "Wedding", "Wedding cake", "WhatsApp", "Whitney Houston", "Wi-Fi password", "Wig", "Wizkid", "Writer’s block", "Yoga", "Youth Day", "Zanzibar", "Zendaya"];
+const WORDS=["Airport", "Amapiano", "Amarula", "Apartheid Museum", "Awkward silence", "Bad Bunny", "Bafana Bafana", "Ballroom", "Barack Obama", "Barbie", "Beauty sleep", "Beyoncé", "Big Brother", "Billie Eilish", "Billy Porter", "Biltong", "Birthday cake", "Black Coffee", "Black Panther", "Bloemfontein", "Boerewors", "Bonang Matheba", "Braai", "Braamfontein", "Brain freeze", "Brenda Fassie", "Britney Spears", "Bunny chow", "Burna Boy", "Burnout", "Butterflies in your stomach", "Butterfly", "Cape Town", "Cardi B", "Cassper Nyovest", "Caster Semenya", "Celine Dion", "Chakalaka", "Champagne", "Chappies", "Charlize Theron", "Cher", "Cold shoulder", "Constitution Hill", "Cristiano Ronaldo", "Crown", "DBN Gogo", "Daydream", "Death drop", "Dentist", "Desmond Tutu", "Disco ball", "Doja Cat", "Dolly Parton", "Drag queen", "Drake", "Drakensberg", "Dramatic exit", "Dubai", "Durban", "Déjà vu", "Eiffel Tower", "Elephant", "Elton John", "Emoji", "FOMO", "Fake eyelashes", "Fire extinguisher", "Fireworks", "First date", "Flamingo", "Freddie Mercury", "Funeral", "Gaslighting", "Gautrain", "Ghosting", "Giraffe", "Glitter", "Gold Reef City", "Gossip", "Gqeberha", "Gqom", "Graduation", "Guilty pleasure", "Gut feeling", "Gym", "Hairdryer", "Handbag", "Hangover", "Harry Potter", "Heritage Day", "High heels", "Hillbrow Tower", "Hospital", "Hot air balloon", "Ice cream", "Idols SA", "Instagram", "Janet Jackson", "Jealousy", "Jerusalema", "Jet lag", "Job interview", "Kabza De Small", "Karaoke", "Karma", "Kilimanjaro", "Kim Kardashian", "Koeksister", "Kota", "Kruger Park", "Kwaito", "Lady Gaga", "Lagos", "Las Vegas", "Library", "Lighthouse", "Lil Nas X", "Lion", "Lionel Messi", "Lip sync", "Lipstick", "Lira", "Load shedding", "London", "Love Island", "Love at first sight", "Lupita Nyong'o", "Maboneng", "Madonna", "Mageu", "Main character energy", "Malva pudding", "Master KG", "Mauritius", "Melville", "Mermaid", "Michael Jackson", "Michelle Obama", "Miriam Makeba", "Mogodu", "Mrs Ball's chutney", "Nail salon", "Nairobi", "Nando's", "Naomi Campbell", "Nasty C", "Nelson Mandela", "Netflix", "New York", "Nicki Minaj", "Nostalgia", "Oprah", "Ouma rusks", "Overthinking", "Paintbrush", "Pap", "Paparazzi", "Parachute", "Paranoia", "Paris", "Parrot", "Party animal", "Passport", "Peacock", "Peer pressure", "Penguin", "Perfume", "Petrol station", "Photosynthesis", "Piano", "Pickpocket", "Pillow fight", "Pineapple", "Pirate", "Pizza", "Plot twist", "Pole dancer", "Popcorn", "Pregnant", "Pretoria", "Pride march", "Prince", "Procrastination", "Pumpkin", "Pyramid", "Pyramids", "Rainbow", "Red flag", "Rihanna", "Rio de Janeiro", "Robben Island", "Robot (traffic light)", "Roller coaster", "Rooibos tea", "RuPaul", "Runway walk", "Sahara", "Sandton", "Second-hand embarrassment", "Selfie", "Selfie stick", "Serena Williams", "Serendipity", "Shakira", "Shebeen", "Simba chips", "Situationship", "Siya Kolisi", "Skeem Saam", "Snake", "Somizi", "Soweto", "Spaza shop", "Speed bump", "Spider-Man", "Springboks", "Statue of Liberty", "Stokvel", "Sun City", "Sunday scaries", "Sunglasses", "Sushi", "Table Mountain", "Tattoo", "Taxi", "Taxi rank", "Taylor Swift", "Tems", "The Lion King", "Thuso Mbedu", "TikTok", "Time travel", "Tokyo", "Trevor Noah", "Tyla", "Umbrella", "Uncle Waffles", "Unicorn", "Usain Bolt", "Vending machine", "Vetkoek", "Victoria Falls", "Vilakazi Street", "Viola Davis", "Voguing", "Volcano", "Vuvuzela", "Walkie talkies", "Wedding", "Wedding cake", "WhatsApp", "Whitney Houston", "Wi-Fi password", "Wig", "Wizkid", "Writer’s block", "Yoga", "Youth Day", "Zanzibar", "Zendaya", "Malala Yousafzai", "Wangari Maathai", "Chimamanda Ngozi Adichie", "Rosalía", "Celia Cruz", "Selena Quintanilla", "Bruce Lee", "Jackie Chan", "Hayao Miyazaki", "David Bowie", "Grace Jones", "Josephine Baker", "Nina Simone", "Aretha Franklin", "Tina Turner", "Diana Ross", "Mariah Carey", "Kylie Minogue", "ABBA", "Björk", "Lizzo", "Missy Elliott", "Asake", "Rema", "Ayra Starr", "Davido", "Youssou N'Dour", "Cesária Évora", "Sade", "Idris Elba", "Michaela Coel", "Daniel Kaluuya", "Chadwick Boseman", "Toni Morrison", "Maya Angelou", "James Baldwin", "Audre Lorde", "Marsha P. Johnson", "Laverne Cox", "Pelé", "Diego Maradona", "Kylian Mbappé", "Didier Drogba", "Venus Williams", "Eliud Kipchoge", "Wayde van Niekerk", "Michael Phelps", "Coco Gauff", "LeBron James", "Michael Jordan", "Marie Curie", "Nikola Tesla", "Isaac Newton", "Charles Darwin", "Ada Lovelace", "Mahatma Gandhi", "Martin Luther King Jr.", "Rosa Parks", "Harriet Tubman", "Napoleon", "Julius Caesar", "Pablo Picasso", "Vincent van Gogh", "Beethoven", "Mozart", "Elvis Presley", "Charlie Chaplin", "Audrey Hepburn", "Paris Hilton", "Snoop Dogg", "Eminem", "Jay-Z", "Karol G", "J Balvin", "Mafikizolo", "Zakes Bantwini", "Lady Du", "Nomcebo Zikode", "Thandiswa Mazwai", "Sho Madjozi", "Moonchild Sanelly", "Pharrell Williams", "Bob Ross", "Gordon Ramsay", "Mr Bean", "Batman", "Wonder Woman", "Sherlock Holmes", "James Bond", "Cinderella", "Dracula", "Frankenstein", "Santa Claus", "Tooth Fairy", "Easter Bunny", "Petra", "Angkor Wat", "Stonehenge", "Easter Island", "Mount Fuji", "Kyoto", "Bangkok", "Hanoi", "Singapore", "Hong Kong", "Shanghai", "Beijing", "New Delhi", "Kathmandu", "Istanbul", "Athens", "Rome", "Barcelona", "Madrid", "Lisbon", "Ibiza", "Mykonos", "Prague", "Vienna", "Reykjavik", "Dublin", "Edinburgh", "Stockholm", "Copenhagen", "Toronto", "Los Angeles", "Miami", "New Orleans", "Chicago", "Golden Gate Bridge", "Grand Canyon", "Niagara Falls", "Hawaii", "Buenos Aires", "Lima", "Bogotá", "Cartagena", "Kingston", "Cancún", "Accra", "Dakar", "Kigali", "Addis Ababa", "Kampala", "Maputo", "Windhoek", "Gaborone", "Harare", "Lusaka", "Casablanca", "Timbuktu", "Serengeti", "Okavango Delta", "Sossusvlei", "Lake Victoria", "Seychelles", "Madagascar", "Maldives", "Bora Bora", "Fiji", "Melbourne", "Uluru", "Great Barrier Reef", "Auckland", "Antarctica", "Dead Sea", "Burj Khalifa", "Sphinx", "Leaning Tower of Pisa", "The Louvre", "Buckingham Palace", "Central Park", "Disneyland", "Amsterdam canals", "Venice Beach", "Rio Carnival", "Oktoberfest", "Glastonbury", "Afropunk", "Mardi Gras", "Holi festival", "Full moon party", "Pasta", "Lasagna", "Risotto", "Tiramisu", "Baguette", "Crêpes", "Macarons", "Fondue", "Pretzel", "Churros", "Tapas", "Feijoada", "Ceviche", "Empanadas", "Arepas", "Poutine", "Hot dog", "Cheeseburger", "Mac and cheese", "Fried chicken", "Waffles", "Pancakes", "Bagel", "Doughnut", "Brownies", "Cheesecake", "Nachos", "Guacamole", "Quesadilla", "Jerk chicken", "Plantain", "Fufu", "Injera", "Suya", "Egusi soup", "Bobotie", "Samosa", "Shakshuka", "Hummus", "Shawarma", "Kebab", "Baklava", "Biryani", "Naan", "Dosa", "Pho", "Banh mi", "Green curry", "Dumplings", "Peking duck", "Fried rice", "Spring rolls", "Bao buns", "Udon", "Tempura", "Mochi", "Matcha", "Bibimbap", "Korean barbecue", "Tteokbokki", "Full English breakfast", "Scones", "Haggis", "Pavlova", "Meat pie", "Espresso", "Cappuccino", "Margarita", "Mojito", "Piña colada", "Sangria", "Prosecco", "Sake", "Soju", "Coconut water", "Chocolate fondant", "Avocado toast", "Smoothie bowl", "Pap and wors", "Kangaroo", "Koala", "Panda", "Sloth", "Octopus", "Dolphin", "Shark", "Whale", "Jellyfish", "Seahorse", "Crocodile", "Hippo", "Rhino", "Zebra", "Cheetah", "Leopard", "Gorilla", "Chimpanzee", "Meerkat", "Warthog", "Ostrich", "Owl", "Eagle", "Bat", "Bee", "Ladybug", "Snail", "Frog", "Chameleon", "Camel", "Llama", "Alpaca", "Polar bear", "Wolf", "Fox", "Raccoon", "Hedgehog", "Platypus", "Honey badger", "Pangolin", "Lemur", "Axolotl", "Disco", "Roller skates", "Skateboard", "Surfing", "Bungee jumping", "Skydiving", "Scuba diving", "Hiking", "Camping", "Road trip", "Twerking", "Moonwalk", "Breakdancing", "Salsa dancing", "Tango", "Ballet", "Belly dancing", "Line dancing", "Limbo", "Conga line", "Hula hoop", "Piñata", "Fortune cookie", "Horoscope", "Tarot card", "Crystal ball", "Magic trick", "Rubik's Cube", "Chess", "Monopoly", "Jenga", "Uno", "Poker", "Bingo", "Sudoku", "Crossword", "Video game", "Fortnite", "Minecraft", "Mario Kart", "Tetris", "Pac-Man", "Tamagotchi", "Game Boy", "Walkman", "Cassette tape", "Vinyl record", "Polaroid", "Flip phone", "Meme", "Hashtag", "Podcast", "Livestream", "Influencer", "Red carpet", "Runway", "Photo booth", "Lava lamp", "Fidget spinner", "Bubble wrap", "Confetti", "Bouncy castle", "Water slide", "Ferris wheel", "Carousel", "Circus", "Clown", "Mime", "Magician", "Astronaut", "Ninja", "Cowboy", "Vampire", "Zombie", "Werewolf", "Ghost", "Witch", "Fairy", "Dragon", "Robot", "Alien", "Superhero", "Time machine", "Black hole", "Solar eclipse", "Shooting star", "Thunderstorm", "Snowman", "Sandcastle", "Sunburn", "Sunscreen", "Flip-flops", "Bikini", "Honeymoon", "Blind date", "Speed dating", "Dating app", "Love letter", "Mixtape", "Slow dance", "Prom", "Matric dance", "Money Heist", "Stranger Things", "Bridgerton", "Game of Thrones", "Breaking Bad", "The Office", "Grey's Anatomy", "Pose", "Euphoria", "Shrek", "Jurassic Park", "The Matrix", "Mamma Mia!", "Dirty Dancing", "Grease", "Mean Girls", "Clueless", "Legally Blonde", "The Devil Wears Prada", "Coming to America", "Spirited Away", "Parasite", "Nollywood", "K-drama", "Anime", "Sitcom", "Reality TV", "Drag brunch", "Ballroom battle", "Hair braiding", "Acrylic nails", "Lace front", "Edges", "Lash extensions", "Fake tan", "Spray tan", "Thrift shopping", "Vintage store", "Night market", "Street food", "Rooftop bar", "Pool party", "House party", "Afterparty", "Silent disco", "Boat party", "Festival wristband", "Glow sticks", "Group chat", "Voice note", "Read receipts", "Left on read", "Soft launch", "Hard launch", "Ick", "Rizz", "Delulu", "Slay", "Gatekeeping", "Plot armour"];
 const $=id=>document.getElementById(id);
-let used=[],round=[],cur='',left=60,timer=null,live=false;
+let used=[],round=[],cur='',left=60,timer=null,live=false,rp='',rpRaw='',board={},rounds=[];
+try{board=JSON.parse(localStorage.getItem('grablish-hu-board')||'{}');rounds=JSON.parse(localStorage.getItem('grablish-hu-rounds')||'[]')}catch(e){}
+function saveBoard(){try{localStorage.setItem('grablish-hu-board',JSON.stringify(board));localStorage.setItem('grablish-hu-rounds',JSON.stringify(rounds))}catch(e){}}
+function hu(){const subUp=window.Sub&&Sub.is(PP.raw())&&PP.on();if(subUp){$('passTo').innerHTML='⛓️ <b>Ms. Minx’s Sub</b> is up. It plays itself. Beat its score.';$('start').innerHTML='Let the Sub play';$('again').innerHTML='Let the Sub play';return}if(PP.on()){$('passTo').innerHTML='Pass the phone to <b>'+PP.cur()+'</b>';$('start').innerHTML='Start '+PP.cur()+'’s round';$('again').innerHTML='Start '+PP.cur()+'’s round'}else{$('passTo').innerHTML='';$('start').textContent='Start a round';$('again').textContent='Next player'}}
+PP.changed=hu;
 try{used=JSON.parse(localStorage.getItem('grablish-hu')||'[]');const s=localStorage.getItem('grablish-hu-secs');if(s)$('secs').value=s}catch(e){}
 function nextWord(){let pool=WORDS.filter(w=>!used.includes(w));if(!pool.length){used=[];pool=WORDS.slice()}cur=pool[Math.floor(Math.random()*pool.length)];used.push(cur);try{localStorage.setItem('grablish-hu',JSON.stringify(used))}catch(e){}$('word').textContent=cur;$('stage').className='stage'}
-function tick(){$('clock').textContent=left>0?left:'';}
+function tick(){$('clock').textContent=left>0?left:'';if(live&&left>0&&left<=3)tickBeep()}
+function subRound(){
+  const vals=Object.values(board).map(v=>v.best||0).filter(Boolean),avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:6;
+  const got=Math.max(1,Math.round(avg+(Math.random()*6-3)));
+  const n=Sub.NAME,b=board[n]||(board[n]={pts:0,rounds:0,best:0});b.pts+=got;b.rounds++;b.best=Math.max(b.best,got);saveBoard();
+  $('score').innerHTML='⛓️ The Sub got '+got;PP.next();hu();
+  $('res').innerHTML='<li class="y">No words needed. The Sub just knows. Beat that.</li>';
+  $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});window.lbRefresh&&lbRefresh();
+  if(window.Sub)Sub.tick({reverse:()=>PP.reverse(),skip:()=>PP.skip()});
+}
 function start(){
+  if(window.Sub&&PP.on()&&Sub.is(PP.raw())){subRound();return}
+  clearInterval(timer);timer=null;
   const s=Math.max(20,parseInt($('secs').value)||60);try{localStorage.setItem('grablish-hu-secs',s)}catch(e){}
   try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}
   try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
-  round=[];left=s;live=false;$('stage').hidden=false;$('stage').className='stage';$('clock').textContent='';
+  rp=PP.on()?PP.cur():'';rpRaw=PP.on()?PP.raw():'';round=[];left=s;live=false;$('stage').hidden=false;$('stage').className='stage';$('clock').textContent='';
   let n=3;$('word').textContent='Phone up! '+n;
-  const iv=setInterval(()=>{n--;if(n>0)$('word').textContent='Phone up! '+n;else{clearInterval(iv);live=true;nextWord();tick();timer=setInterval(()=>{left--;tick();if(left<=0)finish()},1000)}},900);
+  clearInterval(cdIv);cdIv=setInterval(()=>{n--;if(n>0)$('word').textContent='Phone up! '+n;else{clearInterval(cdIv);cdIv=null;live=true;nextWord();tick();timer=setInterval(()=>{left--;tick();if(left<=0){endBeep();finish()}},1000)}},900);
 }
 function mark(ok){
   if(!live)return;round.push([cur,ok]);live=false;
@@ -102,16 +190,24 @@ function mark(ok){
   try{navigator.vibrate&&navigator.vibrate(ok?80:[40,40,40])}catch(e){}
   setTimeout(()=>{if(left>0){live=true;nextWord()}},700);
 }
+let cdIv=null;
 function finish(){
-  clearInterval(timer);live=false;$('stage').hidden=true;
+  clearInterval(cdIv);cdIv=null;clearInterval(timer);timer=null;live=false;$('stage').hidden=true;
   try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
   const got=round.filter(r=>r[1]).length;
-  $('score').textContent=got+' got';
+  $('score').innerHTML=(rp?rp+' got ':'')+got+(rp?'':' got');if(round.length){if(rpRaw){const b=board[rpRaw]||(board[rpRaw]={pts:0,rounds:0,best:0});b.pts+=got;b.rounds++;b.best=Math.max(b.best,got)}else{rounds.push(got)}saveBoard()}
+  if(rp&&round.length)PP.next();hu();
+  if(round.length&&window.Sub)Sub.tick({reverse:PP.on()?()=>PP.reverse():null,skip:PP.on()?()=>PP.skip():null});
   $('res').innerHTML=round.map(([w,ok])=>`<li class="${ok?'y':'n'}"></li>`).join('');
   [...$('res').children].forEach((li,i)=>li.textContent=round[i][0]);
   $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});
 }
+hu();
 $('start').addEventListener('click',start);
+window.LB={get(){const rows=Object.entries(board).map(([k,v])=>[k===Sub.NAME?'⛓️ '+k:k,v.pts,v.rounds+' round'+(v.rounds===1?'':'s')+' · best '+v.best]).sort((a,b)=>b[1]-a[1]);
+  const secs=[{title:'Players',rows,empty:'Add names with 👥 Players and each person’s points add up here.'}];
+  if(rounds.length)secs.push({title:'Rounds without names',rows:rounds.map((g,i)=>['Round '+(i+1),g]).reverse(),noMedal:true});
+  return{sections:secs,canReset:rows.length||rounds.length}},reset(){board={};rounds=[];saveBoard()}};
 $('again').addEventListener('click',()=>{$('result').hidden=true;start()});
 $('got').addEventListener('click',()=>mark(true));
 $('pass').addEventListener('click',()=>mark(false));
@@ -122,20 +218,20 @@ addEventListener('keydown',e=>{if($('stage').hidden)return;if(e.key==='ArrowRigh
 <style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Heads Up, lish!</h2><ol><li><span>Turn the phone sideways and hold it on your forehead, screen out.</span></li><li><span>Your friends describe the word without saying it.</span></li><li><span>Tap the <b>right</b> side when you get it, the <b>left</b> side to pass.</span></li><li><span>Most words in a minute wins, lish.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Heads Up, lish!</h2><ol><li><span>Turn the phone sideways and hold it on your forehead, screen out.</span></li><li><span>Your friends describe the word without saying it.</span></li><li><span>Tap the <b>right</b> side when you get it, the <b>left</b> side to pass.</span></li><li><span>Most words in a minute wins, lish.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -148,5 +244,28 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
 </body>
 </html>

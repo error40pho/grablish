@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ms. Minx Plays… Pillow Talk</title>
+<meta name="claude:search" content="Pillow Talk, a getting-closer conversation game in Ms. Minx Plays for two or more people. 36 Questions mode asks questions in three sets that build closeness; Just chat mode mixes lighter prompts with deeper ones. Pass the phone and flip a card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2B0609;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--mild:#7B2D6B;--spicy:#F07C8E;--wild:#8C0F3C;--drink:#5E2A8C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
+h1,.card p,.btn{font-family:'Contrail One','Fredoka',Arial,sans-serif}
+button,input{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.pp{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.ppRow{display:flex;gap:8px;flex-wrap:wrap}
+.ppBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;cursor:pointer}
+.ppPanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.ppPanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
+.ppPanel textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;font:16px 'Nunito Sans',Arial,sans-serif;padding:10px;box-sizing:border-box}
+.ppPanel .ppGo{margin-top:10px;border:0;border-radius:14px;padding:10px 18px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609;font-size:16px;cursor:pointer}
+.passTo{text-align:center;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:20px;font-weight:600;color:#F4F1E8;margin:14px 0 0}
+.passTo:empty{display:none}
+.passTo b{color:#F07C8E}
+</style>
+<style>
+.gt{background:#420B12;border-radius:18px;padding:12px 14px;margin-top:14px;text-align:left}
+.gt[hidden]{display:none}
+.gtHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#EAD7CF;font-weight:700}
+.gtTime{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:30px;font-weight:600;color:#F4F1E8;font-variant-numeric:tabular-nums}
+.gtTime.low{color:#F07C8E}
+.gtRow{display:flex;gap:8px;flex-wrap:wrap}
+.gtRow button{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.gtRow button[aria-pressed=true]{background:#7A2A33}
+.gtRow .gtGo{background:#F4EBDC;border-color:#F4EBDC;color:#2B0609}
+</style>
+<script>
+function GT(el,presets,label){let total=presets[0],left=total,iv=null;
+const f=s=>s<60?s+'s':(s/60)+' min';
+el.innerHTML='<div class="gtHead"><span>⏱ '+label+'</span><b class="gtTime" aria-live="off"></b></div><div class="gtRow">'+presets.map(s=>'<button class="gtP" data-s="'+s+'">'+f(s)+'</button>').join('')+'<button class="gtGo">Start</button><button class="gtR">Reset</button></div>';
+const t=el.querySelector('.gtTime'),go=el.querySelector('.gtGo');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const draw=()=>{t.textContent=left>0?fmt(left):'Time!';t.classList.toggle('low',left<=10);el.querySelectorAll('.gtP').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===total)))};
+const stop=()=>{clearInterval(iv);iv=null;go.textContent='Start'};
+const ding=()=>{try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.2);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.22)})}catch(e){}};
+go.onclick=()=>{if(iv){stop();return}if(left<=0)left=total;go.textContent='Pause';iv=setInterval(()=>{left--;draw();if(left<=0){stop();endBeep()}else if(left<=3)tickBeep()},1000)};
+el.querySelector('.gtR').onclick=()=>{stop();left=total;draw()};
+el.querySelectorAll('.gtP').forEach(b=>b.onclick=()=>{stop();total=left=+b.dataset.s;draw()});
+draw();return{reset(){stop();left=total;draw()}}}
+</script>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+.tally{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 0}.tally button{border:1px solid #7A2A33;background:#420B12;color:#F4F1E8;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:16px;cursor:pointer}.tally p{margin:0;color:#EAD7CF;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand h1{font-size:34px;line-height:1.05;margin:0;font-weight:600}
+.modes{display:flex;background:#420B12;border-radius:999px;padding:4px}
+.modes button{border:0;background:none;color:var(--soft);padding:10px 18px;border-radius:999px;font-weight:700;min-height:44px}
+.modes button[aria-pressed=true]{background:var(--pink);color:#2B0609}
+body{padding-bottom:80px}
+.room{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.ppBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;cursor:pointer}
+.ppPanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+main{max-width:880px;margin:0 auto;padding:0 16px}
+.prog{text-align:center;color:var(--soft);font-weight:700;font-size:14px;letter-spacing:1px;margin:0 0 10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ghost{background:none;border:1px solid #7A2A33;color:#F4F1E8}
+.ptTimer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.ptTimer b{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:30px;font-variant-numeric:tabular-nums}
+.ptTimer button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609}
+.restart{display:block;margin:14px auto 0;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;font-size:15px}
+.card .t{font-size:clamp(22px,4.6vw,38px)!important}
+</style>
+<style>
+main{max-width:880px;margin:0 auto;padding:8px 16px 32px}
+.card{border-radius:28px;min-height:min(56dvh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;background:#420B12;color:var(--ink)}
+.card.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.card.flip{animation:flip .4s ease-in-out}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.card.back{background:#1C0305 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%231C0305%22%2F%3E%3Cpath%20d%3D%22M0%200%20L28%2028%20M28%200%20L0%2028%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%224%203%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%200%20L28%2014%20M0%2014%20L14%2028%20M14%200%20L0%2014%20M28%2014%20L14%2028%22%20stroke%3D%22%239B5BD6%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%222%202.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");cursor:pointer}
+.card.back .t{font-size:clamp(22px,4vw,32px);color:var(--soft)}
+.card .k{font-size:44px;font-weight:700;margin:0;line-height:1.1}
+.card .l{font-family:'Nunito Sans',Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;margin:6px 0 22px;opacity:.9}
+.card .t{font-size:clamp(26px,5.2vw,46px);font-weight:500;line-height:1.15;margin:0;max-width:720px}
+.card.mild{background:var(--mild)}.card.spicy{background:var(--spicy);color:#2A0A16}.card.wild,.card.scandalous{background:var(--wild)}.card.drink{background:var(--drink)}
+.rule{color:var(--soft);text-align:center;margin:14px 0 0;font-size:15px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.btn{border:0;border-radius:20px;padding:18px 8px;font-size:24px;font-weight:600;min-height:64px;color:#2B0609;background:var(--ink)}
+.btn.tr{background:#C98BD8}.btn.da{background:var(--pink)}.btn.su{background:var(--spicy)}.btn.dr{background:var(--drink);color:#F4F1E8}
+.btn:active{transform:scale(.97)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:15px}
+.bar button{border:1px solid #7A2A33;background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.key{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.key span{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+@media(max-width:480px){.btn{font-size:20px;padding:16px 4px}.brand h1{font-size:28px}}
+</style>
+<header class="top">
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Pillow Talk</small></h1>
+</a>
+<div class="modes" role="group" aria-label="Question set">
+<button id="m36" aria-pressed="true">36 Questions</button>
+<button id="mChat" aria-pressed="false">Just chat</button>
+</div>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+</header>
+<div class="room"><button id="ppBtn" class="ppBtn" aria-controls="ppPanel">👥 Players</button><div class="ppPanel" id="ppPanel" hidden></div></div>
+<main>
+<p class="prog" id="prog"></p>
+<div class="card back" id="card" role="button" tabindex="0" aria-live="polite"></div>
+<div class="ptTimer" id="timer" hidden><b id="tLeft">4:00</b><button id="tGo" type="button">Start 4 minutes</button></div>
+<p class="passTo" id="passTo"></p>
+<div class="row2"><button class="btn ghost" id="skip" type="button">Skip this one</button><button class="btn" id="next" type="button">Next question</button></div>
+<button class="restart" id="restart" type="button">Start the 36 again</button>
+</main>
+<script id="data" type="application/json">{"deep": ["If you could have anyone in the world over for dinner, who would it be?", "Would you want to be famous? Famous for what?", "Before you phone someone, do you practise what you'll say? Why?", "Walk us through your perfect day, from waking up to falling asleep.", "When did you last sing to yourself? And to someone else?", "You'll live to 90. For the last 60 years you can keep either the mind or the body of a 30-year-old. Which one?", "Do you have a secret hunch about how you'll die?", "Find three things you and {P} seem to have in common.", "What in your life are you most grateful for?", "If you could change one thing about how you were raised, what would it be?", "TIMER4 Four minutes on the clock: tell {P} your life story like it's the trailer for a movie. The plot twists, the villains, the soundtrack.", "If you could wake up tomorrow with one new quality or ability, what would it be?", "A crystal ball will tell you the truth about one thing: yourself, your life, the future, anything. What do you ask?", "Is there something you've dreamed of doing for a long time? What's stopped you?", "What's the greatest thing you've achieved in your life?", "What do you value most in a friendship?", "What's your most treasured memory?", "What's your most painful memory?", "If you knew you'd die suddenly in a year, would you change anything about how you live now? Why?", "What does friendship mean to you?", "What part do love and affection play in your life?", "Take turns sharing something you consider a good quality in {P}. Five each.", "How close and warm is your family? Do you think your childhood was happier than most people's?", "How do you feel about your relationship with your mother?", "Make three true “we” statements each, like “We're both in this room feeling…”", "Finish this sentence: “I wish I had someone I could share…”", "If you and {P} were going to become close friends, what would be important for them to know about you?", "Tell {P} what you like about them. Be more honest than you'd be with someone you just met.", "Tell {P} about an embarrassing moment in your life.", "When did you last cry in front of someone? And on your own?", "Tell {P} something you already like about them.", "What, if anything, is too serious to joke about?", "If you died tonight with no chance to speak to anyone, what would you most regret not having told someone? Why haven't you told them yet?", "Your home catches fire. Everyone you love and every pet is safe, and you have time for one last dash to save a single thing. What is it, and why?", "Of everyone in your family, whose death would hurt you the most? Why?", "Share something you're struggling with and ask {P} how they'd handle it. Then ask them how you seem to feel about it."], "light": ["When was the last time your life was genuinely in danger?", "What's the last thing you did for the first time?", "When did you last realise you were the one in the wrong?", "What's the most unhinged thing you've ever done for love?", "What's a secret you kept for years that you can laugh about now?", "What's a rumour about you that was actually true?", "Walk us through the worst date you've ever been on, start to finish.", "Tell us about a night out that went completely off the rails.", "What's the most money you've ever wasted on one thing? Was it worth it?", "What's the biggest risk you've taken that paid off?", "Who's someone you lost touch with that you still think about?", "When did you first feel like you knew who you really were?", "When did a stranger change your day, or your life?", "What's the last thing that gave you pure, childlike joy?", "What did you do as a kid that your family still brings up?", "What's the most main-character moment of your life so far?", "What's the best thing you've ever overheard?", "What's a text you regret sending? And one you wish you'd sent?", "Who was your first heartbreak, and what did they teach you?", "What's something you pretend to like?", "What's the strangest job or gig you've ever had?", "What did you get in trouble for most as a kid?", "What's a lie you told that got completely out of hand?", "What's the boldest thing you've ever said to someone's face?", "You walk into your kitchen and there's a goat on the counter eating your bread. What's your first move?", "One song plays every time you walk into a room, for the rest of your life. Which one?", "You're the villain in a movie. What's your evil plan, and what's your fatal flaw?", "You can swap lives with anyone in this room for a week. Who, and what's the first thing you do?", "You get a warning label. What does yours say?", "Your life becomes a reality show. What's it called, and who's the fan favourite?", "Someone writes your biography. What's the shocking chapter everyone talks about?", "You get to un-invent one thing. What goes?", "If your ex wrote a review of you, how many stars, and what's the headline?", "You've got R1 million and 24 hours to spend it in Joburg. Go.", "You can master any skill overnight, but you have to perform it at a party tomorrow. What is it?", "Who in this room would survive longest in a zombie apocalypse, and who's going first?", "If this group were a girl group, what's our name and who's the lead singer?", "What's a compliment that changed how you see yourself?", "What's your most controversial food opinion?", "What's a small thing that makes you instantly like someone?", "What's a small thing that instantly puts you off someone?", "What's something you're secretly proud of that nobody knows about?", "What do you hope people say about you after you leave a room?", "What's a belief you held strongly five years ago that you've completely dropped?", "What's the most romantic thing anyone has ever done for you?", "What's a song you can't listen to anymore, and why?", "Which friend would you call at 3am, and why them?", "What's the most “you” thing you own, and what's the story behind it?", "What part of your personality took you the longest to love?", "What's something everyone else loves that you just don't get?", "What's the best advice you got from someone older, and did you take it?", "What's a fear you've never said out loud?", "If you could relive one night exactly as it happened, which one?", "What do you want to be brave enough to do this year?", "Who in this room are you most alike, and why?", "Who here would you trust with your unlocked phone for an hour?", "What was your first impression of the person on your left? Be honest.", "What do people misunderstand about you most?", "When did you last feel completely free?", "What's the most beautiful thing you've seen this year?", "Which family tradition will you keep forever, and which one ends with you?", "What's a guilty pleasure you refuse to feel guilty about?", "What's a red flag you've definitely ignored before?", "What's the most iconic outfit you've ever worn, and where did you wear it?", "When did you last laugh so hard you couldn't breathe? What happened?", "What would you tell your 16-year-old self that would horrify them?", "Who do you owe a thank-you you never gave?", "What's the most spontaneous decision that changed your life?", "What's the best party you've ever been to, and what made it legendary?", "What's your drag name, and what's your signature number?", "What's a smell that takes you straight back to a specific person?", "What's the best and the worst thing about dating in Joburg?", "What's one question you're scared someone here will ask you?", "What's a hill you'll die on that nobody else cares about?", "What's the pettiest thing you've ever done, and do you regret it?", "What's a moment you felt truly seen by someone?", "If we went on a trip together tomorrow, where are we going and who's planning it?", "What's your karaoke song, and are you actually any good?"]}</script>
+<script>
+(()=>{
+const G='pillow-talk',K='grablish-pt2',$=id=>document.getElementById(id),D=JSON.parse($('data').textContent),esc=Roster.esc;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const r=(a,b)=>Array.from({length:b-a},(_,i)=>a+i);
+const make36=()=>[...shuf(r(0,12)),...shuf(r(12,24)),...shuf(r(24,36))];
+const makeChat=()=>{const deep=shuf(r(0,36).filter(i=>i!==10)).slice(0,14).map(i=>'d'+i);return shuf([...D.light.map((_,i)=>'l'+i),...deep])};
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.o36)S={mode:'36',o36:make36(),i36:0,oc:makeChat(),ic:0,up:false,turn:0};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const P=()=>Roster.inGame(G),lab=n=>Roster.label(n);
+const who=()=>{const p=P();return p.length?p[S.turn%p.length]:''};
+const partner=()=>{const p=P();if(p.length<2)return 'your partner';return lab(p[(S.turn+1)%p.length])};
+const curText=()=>{if(S.mode==='36'){if(S.i36>=36)return null;return D.deep[S.o36[S.i36]]}const id=S.oc[S.ic%S.oc.length];return id[0]==='d'?D.deep[+id.slice(1)]:D.light[+id.slice(1)]};
+const setName=['Set I','Set II','Set III'];
+let tIv=null,tLeft=240;
+const stopT=()=>{clearInterval(tIv);tIv=null;$('tGo').textContent='Start 4 minutes'};
+const drawT=()=>{$('tLeft').textContent=Math.floor(tLeft/60)+':'+String(tLeft%60).padStart(2,'0')};
+$('tGo').onclick=()=>{if(tIv){stopT();return}if(tLeft<=0)tLeft=240;$('tGo').textContent='Pause';tIv=setInterval(()=>{tLeft--;drawT();if(tLeft<=0){stopT();$('tLeft').textContent='Time!';try{endBeep()}catch(e){}}else if(tLeft<=3){try{tickBeep()}catch(e){}}},1000)};
+function render(){
+ $('m36').setAttribute('aria-pressed',String(S.mode==='36'));$('mChat').setAttribute('aria-pressed',String(S.mode!=='36'));
+ $('restart').hidden=S.mode!=='36';
+ const c=$('card'),t=curText(),w=who();
+ if(S.mode==='36'){const n=Math.min(S.i36,35);$('prog').textContent=S.i36>=36?'All 36 done':setName[Math.floor(n/12)]+' · '+(S.i36+1)+' of 36'}else $('prog').textContent='Just chat';
+ let timer=false;
+ if(S.mode==='36'&&t===null){c.className='card';c.removeAttribute('role');c.innerHTML='<p class="l">THE FINALE</p><p class="t">That’s all 36. Now look into each other’s eyes for four minutes, no talking. If you dare. 👀</p>';timer=true;$('skip').hidden=true;$('next').hidden=true}
+ else if(!S.up){c.className='card back';c.setAttribute('role','button');c.setAttribute('aria-label','Face-down question. Tap to flip.');c.innerHTML=(w?'<p class="t">'+esc(lab(w))+', this one’s for you</p>':'<p class="t">Your question</p>')+'<p class="l">Tap to flip</p>';$('skip').hidden=true;$('next').hidden=true}
+ else{let q=t;if(q.startsWith('TIMER4 ')){q=q.slice(7);timer=true}q=q.split('{P}').join(partner());c.className='card';c.removeAttribute('role');c.innerHTML='<p class="l">'+(S.mode==='36'?setName[Math.floor(S.i36/12)].toUpperCase():'JUST CHAT')+'</p><p class="t"></p>';c.querySelector('.t').textContent=q;$('skip').hidden=false;$('next').hidden=false}
+ $('timer').hidden=!timer;if(!timer){stopT();tLeft=240;drawT()}
+ const p=P();$('passTo').innerHTML=S.up&&p.length>1?'Next: pass the phone to <b>'+esc(lab(p[(S.turn+1)%p.length]))+'</b>':'';
+ save();
+}
+const flip=()=>{if(S.up||(S.mode==='36'&&S.i36>=36))return;S.up=true;render()};
+$('card').addEventListener('click',flip);$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+const advance=()=>{if(S.mode==='36')S.i36++;else{S.ic++;if(S.ic>=S.oc.length){S.oc=makeChat();S.ic=0}}};
+$('next').onclick=()=>{advance();S.turn++;S.up=false;render()};
+$('skip').onclick=()=>{if(S.mode==='36'){const rest=S.o36.splice(S.i36,1)[0];const end=Math.min(36,(Math.floor(S.i36/12)+1)*12)-1;S.o36.splice(end,0,rest);}else advance();S.up=true;render()};
+$('m36').onclick=()=>{S.mode='36';S.up=false;render()};
+$('mChat').onclick=()=>{S.mode='chat';S.up=false;render()};
+let sure=0;$('restart').onclick=e=>{if(!sure){sure=1;e.target.textContent='Tap again to start over';setTimeout(()=>{sure=0;e.target.textContent='Start the 36 again'},3000);return}sure=0;e.target.textContent='Start the 36 again';S.o36=make36();S.i36=0;S.up=false;render()};
+const btn=$('ppBtn'),pan=$('ppPanel');
+const label=()=>{const n=P().length;btn.textContent=n>1?'👥 '+n+' playing':'👥 Players';btn.setAttribute('aria-expanded',String(!pan.hidden))};
+btn.onclick=()=>{pan.hidden=!pan.hidden;label()};
+Roster.chips(pan,{game:G,title:'Who’s playing?',onChange:()=>{label();render()}});
+label();render();
+})();
+</script>
+<style>
+.intro[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
+</style>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Pillow Talk</h2><ol><li><span>Two or more of you. Pass the phone, flip the card, answer honestly.</span></li><li><span><b>36 Questions</b> gets deeper in three sets. It’s built to bring you closer.</span></li><li><span><b>Just chat</b> mixes lighter prompts with the odd deep one, to get people talking.</span></li><li><span>Skip anything you’re not ready for.</span></li></ol><button class="introGo" id="introGo" type="button">Let’s talk</button></div>
+</div>
+<button class="howBtn" id="howBtn" aria-label="How to play">?</button>
+<script>
+{const k='grablish-intro-pillow-talk',i=document.getElementById('intro');
+let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+const open=()=>{i.hidden=false;document.getElementById('introGo').focus()};
+const close=()=>{i.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('howBtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
+if(!seen)open();}
+</script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<style>@media (max-width:520px){header.top{flex-wrap:wrap;row-gap:10px}header.top .brand{flex:1 1 0;min-width:0}header.top .back{order:2}header.top .modes{order:3;width:100%}header.top .modes button{flex:1}}@media (max-width:360px){header.top .brand h1{font-size:16px!important}header.top .brand svg{width:30px;height:34px}}</style>
+<style>.brand h1 small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px;line-height:1.2}</style>
+<style id="cardRatio">/* real playing-card shape: 5:7 portrait (63 x 88 mm) */
+.card{aspect-ratio:5/7;min-height:0!important;height:auto!important;width:min(100%,calc((100dvh - 480px) * 5 / 7),440px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:560px){.card{width:min(100%,calc((100dvh - 40px) * 5 / 7))!important}}
+</style>
+</body>
+</html>

@@ -3,20 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! 30 Seconds</title>
-<meta name="claude:search" content="A team party game app called Grab Lish 30 Seconds. Set up teams with names and players, then each describer flips a card of five people, places and things and has 30 seconds to get their team to guess them, tapping each one guessed to score points. A live scoreboard tracks teams to a target score, and an optional room code lets several phones share the game. Like the 30 Seconds board game or Heads Up.">
+<title>Ms. Minx Plays… 30 Seconds</title>
+<meta name="claude:search" content="A team party game app called Ms. Minx Plays 30 Seconds. Set up teams with names and players, then each describer flips a card of five people, places and things and has 30 seconds to get their team to guess them, tapping each one guessed to score points. A live scoreboard tracks teams to a target score, and an optional room code lets several phones share the game. Like the 30 Seconds board game or Heads Up.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--green:#2E7D4F}
+:root{color-scheme:dark;--bg:#2B0609;--panel:#420B12;--line:#7A2A33;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--green:#7B2D6B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,h2,.big,.btn,.clock{font-family:'Fredoka',Arial,sans-serif}
+h1,h2,.big,.btn,.clock{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+.more{grid-column:1/-1;border:0;border-radius:16px;min-height:56px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:20px;font-weight:600;background:#F4F1E8;color:#2B0609;margin-top:6px;cursor:pointer;animation:pop .35s ease-out;width:100%}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script src="sub.js"></script>
+<script>try{const m=Roster.me();if(m&&!localStorage.getItem("grablish-30-me"))localStorage.setItem("grablish-30-me",m)}catch(e){}</script>
+<style>.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tchip{border:0;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px;color:#2B0609;cursor:pointer}</style>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
 </head>
 <body>
 <style>
@@ -28,24 +67,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visibl
 .score div{flex:1 1 120px;border-radius:16px;padding:8px 12px;background:var(--panel);border:2px solid transparent}
 .score div.now{border-color:var(--pink)}
 .score span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.score b{font-family:'Fredoka',Arial,sans-serif;font-size:30px;line-height:1.1}
+.score b{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:30px;line-height:1.1}
 </style>
 <header class="top">
-<a class="brand" href="index.html" aria-label="Grab Lish! home">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish! <small>30 Seconds</small></h1>
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>30 Seconds</small></h1>
 </a>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
 <style>
 .room{max-width:880px;margin:0 auto;padding:0 16px 8px}
-.roomBtn{border:1px solid #4A4363;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
-.roompanel{background:#2B2640;border-radius:18px;padding:14px 16px;margin-top:10px}
-.roompanel p{margin:0 0 10px;color:#C9C3DA;font-size:15px}
+.roomBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
 .rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#E8457A;color:#1E1A2E}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609}
 .rrow button.alt{background:#F4F1E8}
-.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #4A4363;background:#16132A;color:#F4F1E8;min-height:44px}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;min-height:44px}
 .rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
 </style>
 <div class="room">
@@ -73,12 +112,12 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 h2{font-size:28px;margin:0 0 6px;font-weight:600}
 .muted{color:var(--soft);margin:0 0 16px}
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.team{border-radius:18px;padding:14px;background:#211D33;border-top:6px solid var(--c)}
+.team{border-radius:18px;padding:14px;background:#33080D;border-top:6px solid var(--c)}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:8px 0 4px}
-input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1C0305;color:var(--ink);min-height:44px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:16px}
 .row>*{flex:1 1 160px}
-.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#1E1A2E}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#2B0609}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:active{transform:scale(.97)}
@@ -87,12 +126,12 @@ input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1p
 .turn .who{font-size:18px;color:var(--soft);margin:0}
 .turn .big{font-size:clamp(30px,6vw,48px);font-weight:600;line-height:1.1;margin:4px 0 14px}
 .card{border-radius:26px;min-height:340px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--panel)}
-.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);align-items:center;text-align:center}
+.card.back{background:#1C0305 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%231C0305%22%2F%3E%3Cpath%20d%3D%22M0%200%20L28%2028%20M28%200%20L0%2028%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%224%203%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%200%20L28%2014%20M0%2014%20L14%2028%20M14%200%20L0%2014%20M28%2014%20L14%2028%22%20stroke%3D%22%239B5BD6%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%222%202.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");align-items:center;text-align:center}
 .card.back.tap{cursor:pointer}
-.card.back p{font-family:'Fredoka',Arial,sans-serif;font-size:26px;color:var(--soft);margin:0}
+.card.back p{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:26px;color:var(--soft);margin:0}
 .card.flip{animation:flip .4s ease-in-out}
 @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-.item{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:16px;padding:12px 16px;min-height:56px;background:#211D33;color:var(--ink);font-family:'Fredoka',Arial,sans-serif;font-size:clamp(20px,4vw,28px);font-weight:500}
+.item{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:16px;padding:12px 16px;min-height:56px;background:#33080D;color:var(--ink);font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:clamp(20px,4vw,28px);font-weight:500}
 .item i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--line);font-style:normal;display:grid;place-items:center;font-size:18px}
 .item[aria-pressed=true]{background:var(--green)}
 .item[aria-pressed=true] i{border-color:var(--ink);background:var(--ink);color:var(--green)}
@@ -114,6 +153,8 @@ input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1p
 <section id="setup" class="panel">
 <h2>Set up your teams</h2>
 <p class="muted" id="setupNote">Name your teams and add players, separated by commas. Describers take turns in that order.</p>
+<div id="rc30"></div>
+<button class="btn ghost" id="shuffle" type="button" hidden style="width:100%;margin:0 0 10px">🔀 Shuffle into teams</button>
 <div class="teams" id="teamForm"></div>
 <div class="row">
 <div><label for="target">Play to</label><input id="target" type="number" min="5" max="200" value="30" inputmode="numeric"></div>
@@ -138,6 +179,7 @@ input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1p
 </div>
 <div class="end">
 <button class="btn ghost" id="pass">Skip this turn</button>
+<button class="btn ghost" id="restart">Restart, same teams</button>
 <button class="btn ghost" id="edit">Edit teams</button>
 <button class="btn ghost" id="newGame">New game</button>
 </div>
@@ -216,20 +258,11 @@ function wireRoom(prefix){
 
 <script>
 {
-const WORDS=["Nelson Mandela","Desmond Tutu","Trevor Noah","Tyla","Black Coffee","DBN Gogo","Kabza De Small","Uncle Waffles","Somizi","Bonang Matheba","Siya Kolisi","Caster Semenya","Cassper Nyovest","Nasty C","Brenda Fassie","Miriam Makeba","Master KG","Lira","Thuso Mbedu","Charlize Theron",
-"Table Mountain","Soweto","Vilakazi Street","Durban","Cape Town","Kruger Park","Robben Island","Gold Reef City","Sandton","Melville","Braamfontein","Hillbrow Tower","Apartheid Museum","Drakensberg","Sun City","Constitution Hill","Maboneng","Pretoria","Bloemfontein","Gqeberha",
-"Bunny chow","Boerewors","Chakalaka","Pap","Vetkoek","Koeksister","Biltong","Mageu","Mrs Ball's chutney","Nando's","Kota","Chappies","Simba chips","Ouma rusks","Amarula","Rooibos tea","Malva pudding","Walkie talkies","Mogodu","Sushi",
-"Taxi rank","Load shedding","Gautrain","Springboks","Bafana Bafana","Vuvuzela","Amapiano","Gqom","Kwaito","Jerusalema","Skeem Saam","Idols SA","Braai","Shebeen","Spaza shop","Stokvel","Robot (traffic light)","Heritage Day","Youth Day","Pride march",
-"Beyoncé","Rihanna","RuPaul","Lady Gaga","Madonna","Britney Spears","Taylor Swift","Billie Eilish","Drake","Oprah","Michelle Obama","Barack Obama","Serena Williams","Usain Bolt","Lionel Messi","Cristiano Ronaldo","Kim Kardashian","Lil Nas X","Elton John","Freddie Mercury",
-"Billy Porter","Burna Boy","Wizkid","Tems","Doja Cat","Nicki Minaj","Cardi B","Zendaya","Viola Davis","Lupita Nyong'o","Naomi Campbell","Whitney Houston","Michael Jackson","Prince","Celine Dion","Shakira","Bad Bunny","Dolly Parton","Cher","Janet Jackson",
-"Voguing","Death drop","Drag queen","Ballroom","Lip sync","Wig","Fake eyelashes","Instagram","TikTok","WhatsApp","Selfie","Emoji","Netflix","Big Brother","Love Island","The Lion King","Black Panther","Barbie","Harry Potter","Spider-Man",
-"Disco ball","Glitter","High heels","Handbag","Sunglasses","Umbrella","Pizza","Champagne","Karaoke","Birthday cake","Fireworks","Roller coaster","Hot air balloon","Lighthouse","Volcano","Eiffel Tower","Statue of Liberty","Pyramids","Paris","New York",
-"Lagos","Nairobi","Zanzibar","Mauritius","Las Vegas","Rio de Janeiro","Tokyo","London","Dubai","Kilimanjaro","Victoria Falls","Sahara","Penguin","Giraffe","Flamingo","Lion","Elephant","Snake","Butterfly","Unicorn",
-"Hairdryer","Lipstick","Perfume","Tattoo","Nail salon","Gym","Yoga","Dentist","Wedding","Funeral","Graduation","Job interview","First date","Hangover","Jet lag","Speed bump","Petrol station","Airport","Hospital","Library"];
-const COLORS=['#E8457A','#2F9E5F','#F2B33D','#4C7BE0'];
+const WORDS=["Nelson Mandela", "Desmond Tutu", "Trevor Noah", "Tyla", "Black Coffee", "Uncle Waffles", "Somizi", "Bonang Matheba", "Siya Kolisi", "Brenda Fassie", "Miriam Makeba", "Master KG", "Charlize Theron", "Table Mountain", "Soweto", "Durban", "Cape Town", "Kruger Park", "Robben Island", "Bunny chow", "Boerewors", "Vetkoek", "Koeksister", "Biltong", "Nando's", "Amarula", "Rooibos tea", "Sushi", "Taxi rank", "Load shedding", "Springboks", "Vuvuzela", "Amapiano", "Jerusalema", "Braai", "Pride march", "Beyoncé", "Rihanna", "RuPaul", "Lady Gaga", "Madonna", "Britney Spears", "Taylor Swift", "Billie Eilish", "Drake", "Oprah", "Michelle Obama", "Barack Obama", "Serena Williams", "Usain Bolt", "Lionel Messi", "Cristiano Ronaldo", "Kim Kardashian", "Lil Nas X", "Elton John", "Freddie Mercury", "Billy Porter", "Burna Boy", "Wizkid", "Tems", "Doja Cat", "Nicki Minaj", "Cardi B", "Zendaya", "Viola Davis", "Lupita Nyong'o", "Naomi Campbell", "Whitney Houston", "Michael Jackson", "Prince", "Celine Dion", "Shakira", "Bad Bunny", "Dolly Parton", "Cher", "Janet Jackson", "Voguing", "Death drop", "Drag queen", "Ballroom", "Lip sync", "Wig", "Fake eyelashes", "Instagram", "TikTok", "WhatsApp", "Selfie", "Emoji", "Netflix", "Big Brother", "Love Island", "The Lion King", "Black Panther", "Barbie", "Harry Potter", "Spider-Man", "Disco ball", "Glitter", "High heels", "Handbag", "Sunglasses", "Umbrella", "Pizza", "Champagne", "Karaoke", "Birthday cake", "Fireworks", "Roller coaster", "Hot air balloon", "Lighthouse", "Volcano", "Eiffel Tower", "Statue of Liberty", "Pyramids", "Paris", "New York", "Lagos", "Nairobi", "Zanzibar", "Mauritius", "Las Vegas", "Rio de Janeiro", "Tokyo", "London", "Dubai", "Kilimanjaro", "Victoria Falls", "Sahara", "Penguin", "Giraffe", "Flamingo", "Lion", "Elephant", "Snake", "Butterfly", "Unicorn", "Hairdryer", "Lipstick", "Perfume", "Tattoo", "Nail salon", "Gym", "Yoga", "Dentist", "Wedding", "Funeral", "Graduation", "Job interview", "First date", "Hangover", "Jet lag", "Speed bump", "Petrol station", "Airport", "Hospital", "Library", "Frida Kahlo", "Albert Einstein", "Marilyn Monroe", "Bob Marley", "Fela Kuti", "Angélique Kidjo", "BTS", "Blackpink", "Ariana Grande", "Harry Styles", "Adele", "Dua Lipa", "Sabrina Carpenter", "Chappell Roan", "Kendrick Lamar", "SZA", "Pedro Pascal", "Princess Diana", "Leonardo da Vinci", "Shakespeare", "Cleopatra", "Mona Lisa", "Muhammad Ali", "Simone Biles", "Naomi Osaka", "Mo Salah", "Great Wall of China", "Taj Mahal", "Colosseum", "Big Ben", "Machu Picchu", "Santorini", "Bali", "Havana", "Marrakech", "Cairo", "Mumbai", "Seoul", "Mexico City", "Berlin", "Amsterdam", "Sydney Opera House", "Hollywood", "Times Square", "Venice", "Amazon rainforest", "Mount Everest", "Northern Lights", "Tacos", "Croissant", "Ramen", "Paella", "Jollof rice", "Kimchi", "Dim sum", "Bubble tea", "Burrito", "Pad Thai", "Gelato", "Falafel", "Fish and chips", "Butter chicken", "Olympics", "World Cup", "Eurovision", "Met Gala", "Oscars", "Coachella", "Carnival", "Diwali", "Chinese New Year", "Halloween", "Squid Game", "Friends (TV show)", "Star Wars", "Titanic", "Pokémon", "Super Mario", "Lego", "K-pop", "Bollywood", "Telenovela", "Malala Yousafzai", "Wangari Maathai", "Chimamanda Ngozi Adichie", "Rosalía", "Celia Cruz", "Selena Quintanilla", "Bruce Lee", "Jackie Chan", "Hayao Miyazaki", "David Bowie", "Grace Jones", "Josephine Baker", "Nina Simone", "Aretha Franklin", "Tina Turner", "Diana Ross", "Mariah Carey", "Kylie Minogue", "ABBA", "Björk", "Lizzo", "Missy Elliott", "Asake", "Rema", "Ayra Starr", "Davido", "Youssou N'Dour", "Cesária Évora", "Sade", "Idris Elba", "Michaela Coel", "Daniel Kaluuya", "Chadwick Boseman", "Toni Morrison", "Maya Angelou", "James Baldwin", "Audre Lorde", "Marsha P. Johnson", "Laverne Cox", "Pelé", "Diego Maradona", "Kylian Mbappé", "Didier Drogba", "Venus Williams", "Eliud Kipchoge", "Wayde van Niekerk", "Michael Phelps", "Coco Gauff", "LeBron James", "Michael Jordan", "Marie Curie", "Nikola Tesla", "Isaac Newton", "Charles Darwin", "Ada Lovelace", "Mahatma Gandhi", "Martin Luther King Jr.", "Rosa Parks", "Harriet Tubman", "Napoleon", "Julius Caesar", "Pablo Picasso", "Vincent van Gogh", "Beethoven", "Mozart", "Elvis Presley", "Charlie Chaplin", "Audrey Hepburn", "Paris Hilton", "Snoop Dogg", "Eminem", "Jay-Z", "Karol G", "J Balvin", "Mafikizolo", "Zakes Bantwini", "Lady Du", "Nomcebo Zikode", "Thandiswa Mazwai", "Sho Madjozi", "Moonchild Sanelly", "Pharrell Williams", "Bob Ross", "Gordon Ramsay", "Mr Bean", "Batman", "Wonder Woman", "Sherlock Holmes", "James Bond", "Cinderella", "Dracula", "Frankenstein", "Santa Claus", "Tooth Fairy", "Easter Bunny", "Petra", "Angkor Wat", "Stonehenge", "Easter Island", "Mount Fuji", "Kyoto", "Bangkok", "Hanoi", "Singapore", "Hong Kong", "Shanghai", "Beijing", "New Delhi", "Kathmandu", "Istanbul", "Athens", "Rome", "Barcelona", "Madrid", "Lisbon", "Ibiza", "Mykonos", "Prague", "Vienna", "Reykjavik", "Dublin", "Edinburgh", "Stockholm", "Copenhagen", "Toronto", "Los Angeles", "Miami", "New Orleans", "Chicago", "Golden Gate Bridge", "Grand Canyon", "Niagara Falls", "Hawaii", "Buenos Aires", "Lima", "Bogotá", "Cartagena", "Kingston", "Cancún", "Accra", "Dakar", "Kigali", "Addis Ababa", "Kampala", "Maputo", "Windhoek", "Gaborone", "Harare", "Lusaka", "Casablanca", "Timbuktu", "Serengeti", "Okavango Delta", "Sossusvlei", "Lake Victoria", "Seychelles", "Madagascar", "Maldives", "Bora Bora", "Fiji", "Melbourne", "Uluru", "Great Barrier Reef", "Auckland", "Antarctica", "Dead Sea", "Burj Khalifa", "Sphinx", "Leaning Tower of Pisa", "The Louvre", "Buckingham Palace", "Central Park", "Disneyland", "Amsterdam canals", "Venice Beach", "Rio Carnival", "Oktoberfest", "Glastonbury", "Afropunk", "Mardi Gras", "Holi festival", "Full moon party", "Pasta", "Lasagna", "Risotto", "Tiramisu", "Baguette", "Crêpes", "Macarons", "Fondue", "Pretzel", "Churros", "Tapas", "Feijoada", "Ceviche", "Empanadas", "Arepas", "Poutine", "Hot dog", "Cheeseburger", "Mac and cheese", "Fried chicken", "Waffles", "Pancakes", "Bagel", "Doughnut", "Brownies", "Cheesecake", "Popcorn", "Nachos", "Guacamole", "Quesadilla", "Jerk chicken", "Plantain", "Fufu", "Injera", "Suya", "Egusi soup", "Bobotie", "Samosa", "Shakshuka", "Hummus", "Shawarma", "Kebab", "Baklava", "Biryani", "Naan", "Dosa", "Pho", "Banh mi", "Green curry", "Dumplings", "Peking duck", "Fried rice", "Spring rolls", "Bao buns", "Udon", "Tempura", "Mochi", "Matcha", "Bibimbap", "Korean barbecue", "Tteokbokki", "Full English breakfast", "Scones", "Haggis", "Pavlova", "Meat pie", "Espresso", "Cappuccino", "Margarita", "Mojito", "Piña colada", "Sangria", "Prosecco", "Sake", "Soju", "Coconut water", "Chocolate fondant", "Avocado toast", "Smoothie bowl", "Pap and wors", "Chakalaka", "Malva pudding", "Kangaroo", "Koala", "Panda", "Sloth", "Octopus", "Dolphin", "Shark", "Whale", "Jellyfish", "Seahorse", "Crocodile", "Hippo", "Rhino", "Zebra", "Cheetah", "Leopard", "Gorilla", "Chimpanzee", "Meerkat", "Warthog", "Ostrich", "Peacock", "Parrot", "Owl", "Eagle", "Bat", "Bee", "Ladybug", "Snail", "Frog", "Chameleon", "Camel", "Llama", "Alpaca", "Polar bear", "Wolf", "Fox", "Raccoon", "Hedgehog", "Platypus", "Honey badger", "Pangolin", "Lemur", "Axolotl", "Disco", "Roller skates", "Skateboard", "Surfing", "Bungee jumping", "Skydiving", "Scuba diving", "Hiking", "Camping", "Road trip", "Twerking", "Moonwalk", "Breakdancing", "Salsa dancing", "Tango", "Ballet", "Belly dancing", "Line dancing", "Limbo", "Conga line", "Hula hoop", "Piñata", "Fortune cookie", "Horoscope", "Tarot card", "Crystal ball", "Magic trick", "Rubik's Cube", "Chess", "Monopoly", "Jenga", "Uno", "Poker", "Bingo", "Sudoku", "Crossword", "Video game", "Fortnite", "Minecraft", "Mario Kart", "Tetris", "Pac-Man", "Tamagotchi", "Game Boy", "Walkman", "Cassette tape", "Vinyl record", "Polaroid", "Flip phone", "Meme", "Hashtag", "Podcast", "Livestream", "Influencer", "Paparazzi", "Red carpet", "Runway", "Photo booth", "Lava lamp", "Fidget spinner", "Bubble wrap", "Confetti", "Bouncy castle", "Water slide", "Ferris wheel", "Carousel", "Circus", "Clown", "Mime", "Magician", "Astronaut", "Pirate", "Ninja", "Cowboy", "Mermaid", "Vampire", "Zombie", "Werewolf", "Ghost", "Witch", "Fairy", "Dragon", "Robot", "Alien", "Superhero", "Time machine", "Black hole", "Solar eclipse", "Shooting star", "Rainbow", "Thunderstorm", "Snowman", "Sandcastle", "Sunburn", "Sunscreen", "Flip-flops", "Bikini", "Honeymoon", "Blind date", "Speed dating", "Dating app", "Love letter", "Mixtape", "Slow dance", "Prom", "Matric dance", "Money Heist", "Stranger Things", "Bridgerton", "Game of Thrones", "Breaking Bad", "The Office", "Grey's Anatomy", "Pose", "Euphoria", "Shrek", "Jurassic Park", "The Matrix", "Mamma Mia!", "Dirty Dancing", "Grease", "Mean Girls", "Clueless", "Legally Blonde", "The Devil Wears Prada", "Coming to America", "Spirited Away", "Parasite", "Nollywood", "K-drama", "Anime", "Sitcom", "Reality TV", "Drag brunch", "Ballroom battle", "Hair braiding", "Acrylic nails", "Lace front", "Edges", "Lash extensions", "Fake tan", "Spray tan", "Thrift shopping", "Vintage store", "Night market", "Street food", "Rooftop bar", "Pool party", "House party", "Afterparty", "Silent disco", "Boat party", "Festival wristband", "Glow sticks", "Group chat", "Voice note", "Read receipts", "Left on read", "Situationship", "Soft launch", "Hard launch", "Ick", "Rizz", "Delulu", "Slay", "Gatekeeping", "Plot armour"];
+const COLORS=['#F4EBDC','#9E3A86','#F07C8E','#7A44B0'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fresh(){return{teams:[{name:'Team 1',players:'',score:0,i:0},{name:'Team 2',players:'',score:0,i:0}],target:30,turn:0,used:[],stage:'setup',words:[],ticks:[],secs:30,phase:'ready'}}
+function fresh(){return{teams:[{name:'Team 1',players:'',score:0,i:0},{name:'Team 2',players:'',score:0,i:0}],target:30,turn:0,used:[],stage:'setup',words:[],ticks:[],secs:30,phase:'ready',extra:0,cards:1,pts:{}}}
 let S,solo=null,timer=null,last='',me='';
 try{S=JSON.parse(localStorage.getItem('grablish-30'))}catch(e){}
 if(!S||!S.teams)S=fresh();
@@ -256,31 +289,55 @@ function pick(){
 function stop(){clearInterval(timer);timer=null}
 function run(){stop();timer=setInterval(()=>{S.secs--;if(S.secs<=0){S.secs=0;S.phase='done';stop()}save();render();broadcast()},1000)}
 function nextTurn(points){
-  const t=S.teams[S.turn];t.score+=points;t.i++;
-  S.words=[];S.ticks=[];S.secs=30;S.phase='ready';stop();
+  const t=S.teams[S.turn],d=describer();t.score+=points;t.i++;
+  if(d&&points){S.pts[d]=(S.pts[d]||0)+points}
+  S.words=[];S.ticks=[];S.secs=30;S.phase='ready';S.extra=0;S.cards=1;stop();
   if(t.score>=S.target){S.stage='win';return}
   S.turn=(S.turn+1)%S.teams.length;
 }
 window.apply=a=>{
   if(a.t==='setup'){S.teams=a.teams.map((t,i)=>Object.assign({score:0,i:0},S.teams[i]||{},t));S.target=a.target}
   else if(a.t==='start'){S.turn=Math.min(S.turn,S.teams.length-1);S.stage='play';S.phase='ready';S.secs=30}
-  else if(a.t==='flip'){if(S.phase==='ready'){S.words=pick();S.ticks=[0,0,0,0,0];S.phase='live';S.secs=30;run()}}
+  else if(a.t==='flip'){if(S.phase==='ready'&&S.stage==='play'){S.subLast=null;S.words=pick();S.ticks=[0,0,0,0,0];S.phase='live';S.secs=30;run()}}
   else if(a.t==='tick'){if(S.phase!=='ready')S.ticks[a.i]=S.ticks[a.i]?0:1}
-  else if(a.t==='bank'){nextTurn(S.ticks.reduce((x,y)=>x+y,0))}
+  else if(a.t==='bank'){nextTurn(S.extra+S.ticks.reduce((x,y)=>x+y,0))}
+  else if(a.t==='more'){if(S.phase==='live'&&S.ticks.length===5&&S.ticks.every(Boolean)){S.extra+=5;S.cards++;S.words=pick();S.ticks=[0,0,0,0,0]}}
   else if(a.t==='skip'){nextTurn(0)}
-  else if(a.t==='edit'){stop();S.phase='ready';S.words=[];S.stage='setup'}
-  else if(a.t==='new'){stop();S.teams.forEach(t=>{t.score=0;t.i=0});S.turn=0;S.phase='ready';S.words=[];S.stage='setup'}
-  else if(a.t==='again'){S.teams.forEach(t=>{t.score=0;t.i=0});S.turn=0;S.phase='ready';S.words=[];S.stage='play'}
+  else if(a.t==='subplay'){if(S.phase==='ready'&&S.teams[S.turn]&&S.teams[S.turn].sub){const p=1+Math.floor(Math.random()*5);S.subLast=p;nextTurn(p)}}
+  else if(a.t==='edit'){stop();S.extra=0;S.cards=1;S.phase='ready';S.words=[];S.ticks=[];S.secs=30;S.stage='setup'}
+  else if(a.t==='new'){stop();S.extra=0;S.cards=1;S.pts={};S.teams.forEach(t=>{t.score=0;t.i=0});S.turn=0;S.phase='ready';S.words=[];S.ticks=[];S.secs=30;S.stage='setup'}
+  else if(a.t==='again'){stop();S.extra=0;S.cards=1;S.pts={};S.teams.forEach(t=>{t.score=0;t.i=0});S.turn=0;S.phase='ready';S.words=[];S.ticks=[];S.secs=30;S.stage='play'}
   save();render();broadcast();
 };
 
-function readForm(){return{t:'setup',teams:S.teams.map((t,i)=>({name:$('tn'+i).value.trim()||('Team '+(i+1)),players:$('tp'+i).value})),target:Math.max(5,parseInt($('target').value)||30)}}
+function readForm(){return{t:'setup',teams:S.teams.map((t,i)=>({sub:!!t.sub,name:($('tn'+i)?$('tn'+i).value.trim():t.name)||('Team '+(i+1)),players:($('tp'+i)?$('tp'+i).value:t.players).split(',').map(x=>typeof Roster!=='undefined'?Roster.alias(x):x.trim()).filter(Boolean).join(', ')})),target:Math.max(5,parseInt($('target').value)||S.target||30)}}
+function rosterTeams(){return typeof Roster!=='undefined'&&Roster.names().length>0}
+function syncTeams(){
+  if(!rosterTeams()||guest())return false;
+  const inn=Roster.inGame('30-seconds');let ch=false;
+  const teams=S.teams.map(t=>players(t).filter(n=>{const k=inn.includes(n);if(!k)ch=true;return k}));
+  let m0=S.teams.findIndex(t=>!t.sub);if(m0<0)m0=0;
+  inn.forEach(n=>{if(!teams.some(tp=>tp.includes(n))){let m=m0;teams.forEach((tp,i)=>{if(!S.teams[i].sub&&tp.length<teams[m].length)m=i});teams[m].push(n);ch=true}});
+  if(ch)act({t:'setup',teams:S.teams.map((t,i)=>({sub:!!t.sub,name:t.name,players:t.sub?'':teams[i].join(', ')})),target:S.target});
+  return ch;
+}
+function ensureSub(){
+  if(guest())return false;const want=!!(window.Sub&&Sub.cfg().turns),has=S.teams.some(t=>t.sub);
+  if(want&&!has&&S.teams.length<4){const f=readForm();f.teams.push({sub:true,name:'⛓️ Ms. Minx’s Sub',players:''});S.teams.push({name:'',players:'',score:0,i:0,sub:true});act(f);return true}
+  if(!want&&has){const f=readForm();const keep=S.teams.map((t,i)=>!t.sub);f.teams=f.teams.filter((t,i)=>keep[i]);S.teams=S.teams.filter(t=>!t.sub);act(f);return true}
+  return false;
+}
 function renderForm(){
-  const lock=guest();
-  $('teamForm').innerHTML=S.teams.map((t,i)=>`<div class="team" style="--c:${COLORS[i]}"><label for="tn${i}">Team ${i+1} name</label><input id="tn${i}" value="${esc(t.name)}" maxlength="30"${lock?' disabled':''}><label for="tp${i}">Players</label><input id="tp${i}" value="${esc(t.players)}"${lock?' disabled':''}></div>`).join('');
+  const lock=guest(),ro=rosterTeams();
+  if(ensureSub())return;
+  if(ro&&!lock&&syncTeams())return;
+  $('shuffle').hidden=!ro||lock;
+  $('teamForm').innerHTML=S.teams.map((t,i)=>t.sub?`<div class="team" style="--c:${COLORS[i]}"><label for="tn${i}">Team ${i+1}</label><input id="tn${i}" value="${esc(t.name)}" disabled><input type="hidden" id="tp${i}" value=""><p class="muted" style="margin:8px 0 0">Plays itself, with random points. Beat it.</p></div>`:`<div class="team" style="--c:${COLORS[i]}"><label for="tn${i}">Team ${i+1} name</label><input id="tn${i}" value="${esc(t.name)}" maxlength="30"${lock?' disabled':''}>`+
+    (ro?`<input type="hidden" id="tp${i}" value="${esc(t.players)}"><div class="tchips">${players(t).map(n=>`<button type="button" class="tchip" data-t="${i}" data-n="${esc(n)}" style="background:${COLORS[i]}"${lock?' disabled':''}>${esc(Roster.label(n))}</button>`).join('')||'<span class="muted">No one yet</span>'}</div>`
+       :`<label for="tp${i}">Players</label><input id="tp${i}" value="${esc(t.players)}"${lock?' disabled':''}>`)+`</div>`).join('');
   $('target').value=S.target;$('target').disabled=lock;
   $('addTeam').disabled=lock||S.teams.length>=4;$('delTeam').disabled=lock||S.teams.length<=2;$('start').disabled=lock;
-  $('setupNote').textContent=lock?'The host is setting up the teams. Hang tight.':'Name your teams and add players, separated by commas. Describers take turns in that order.';
+  $('setupNote').textContent=lock?'The host is setting up the teams. Hang tight.':ro?'Tap a person to move them to the next team. Describers take turns in that order.':'Name your teams and add players, separated by commas. Describers take turns in that order.';
 }
 function render(){
   $('setup').hidden=S.stage!=='setup';$('play').hidden=S.stage!=='play';$('winner').hidden=S.stage!=='win';
@@ -290,69 +347,85 @@ function render(){
   if(Room.code){$('me').innerHTML='<option value="">Just watching</option>'+names.map(n=>`<option${n===me?' selected':''}>${esc(n)}</option>`).join('')}
   if(S.stage==='setup'){if(!document.activeElement||!$('setup').contains(document.activeElement))renderForm();return}
   if(S.stage==='win'){const w=S.teams[S.turn];$('winName').textContent=w.name;$('winName').style.color=COLORS[S.turn];$('winScore').textContent=S.teams.map(x=>x.name+': '+x.score).join(' · ');return}
+  if(S.phase==='live'&&S.secs<=3&&S.secs>0&&S.secs!==window._bs){window._bs=S.secs;tickBeep()}
+  if(window._bp==='live'&&S.phase==='done')endBeep();window._bp=S.phase;if(S.phase!=='live')window._bs=0;
   const t=S.teams[S.turn],d=describer();
   $('who').textContent=d?d+' describes for':'Next up';
   $('teamNow').textContent=t.name;$('teamNow').style.color=COLORS[S.turn];
   $('clock').textContent=S.phase==='done'?'Time!':'0:'+String(S.secs).padStart(2,'0');
   $('clock').className='clock'+(S.phase==='live'&&S.secs<=5?' low':'');
-  const n=S.ticks.reduce((x,y)=>x+y,0);$('got').textContent=n+' guessed';
+  const n=S.extra+S.ticks.reduce((x,y)=>x+y,0);$('got').textContent=n+' guessed'+(S.cards>1?' · card '+S.cards:'');
   $('after').hidden=S.phase!=='done';$('bank').textContent='Add '+n+' point'+(n===1?'':'s')+', next team';
   const c=$('card'),see=canSee(),key=S.phase+S.words.join()+see;
   const anim=key!==last&&S.phase==='live'&&see;last=key;
+  if(S.phase==='ready'&&S.teams[S.turn]&&S.teams[S.turn].sub){c.className='card back tap';c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','Let Ms. Minx’s Sub play');c.innerHTML='<p style="font-size:44px;margin:0">⛓️</p><p><b>Ms. Minx’s Sub</b> is up.<br>Tap and it plays itself.</p>';return}
   if(S.phase==='ready'){
     c.className='card back'+(see?' tap':'');
-    if(see){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','Face-down card. Tap to flip and start the 30 seconds.');c.innerHTML='<p>Describer only:<br>tap to flip and start</p>'}
+    if(see){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','Face-down card. Tap to flip and start the 30 seconds.');c.innerHTML=(S.subLast!=null&&S.subLast!==undefined?'<p>⛓️ The Sub got '+S.subLast+'. Beat that.</p>':'')+((!Room.code&&d)?'<p>📱 Pass the phone to<br><b style="font-size:1.4em;color:#F07C8E">'+esc(d)+'</b></p><p>'+esc(d)+', tap to flip and start</p>':'<p>Describer only:<br>tap to flip and start</p>')}
     else{c.removeAttribute('role');c.tabIndex=-1;c.innerHTML='<p>Waiting for '+esc(d||'the describer')+'<br>to flip the card</p>'}
     return;
   }
   c.removeAttribute('role');c.tabIndex=-1;c.removeAttribute('aria-label');
   if(!see){c.className='card back';c.innerHTML='<p>'+esc(d||'The describer')+' is describing.<br>Shout your guesses!</p>';return}
   c.className='card';if(anim){void c.offsetWidth;c.className='card flip'}
-  c.innerHTML=S.words.map((w,i)=>`<button class="item" aria-pressed="${S.ticks[i]?'true':'false'}" data-i="${i}"><i>✓</i>${esc(w)}</button>`).join('');
+  c.innerHTML=S.words.map((w,i)=>`<button class="item" aria-pressed="${S.ticks[i]?'true':'false'}" data-i="${i}"><i>✓</i>${esc(w)}</button>`).join('')+(S.phase==='live'&&S.ticks.length===5&&S.ticks.every(Boolean)?'<button class="more" id="more">🔥 All 5! Flip another card</button>':'');
 }
 $('card').addEventListener('click',e=>{
   if(!canSee())return;
   const b=e.target.closest('.item');
   if(b){act({t:'tick',i:+b.dataset.i});return}
-  if(S.phase==='ready')countdown();
+  if(e.target.closest('#more')){act({t:'more'});return}
+  if(S.phase==='ready'){if(S.teams[S.turn]&&S.teams[S.turn].sub){act({t:'subplay'});if(window.Sub)Sub.tick({});return}countdown()}
 });
 $('card').addEventListener('keydown',e=>{if(canSee()&&S.phase==='ready'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();countdown()}});
 let counting=false;
-function countdown(){if(counting)return;counting=true;const c=$('card');let n=3;const show=()=>{c.className='card back';c.innerHTML='<p style="font-size:96px;color:#F4F1E8">'+n+'</p><p>Get ready…</p>'};show();const iv=setInterval(()=>{n--;if(n>0)show();else{clearInterval(iv);counting=false;act({t:'flip'})}},800)}
-$('bank').addEventListener('click',()=>act({t:'bank'}));
+function countdown(){if(counting)return;counting=true;const c=$('card');let n=3;const show=()=>{c.className='card back';c.innerHTML='<p style="font-size:96px;color:#F4F1E8">'+n+'</p><p>Get ready…</p>'};show();cdIv=setInterval(()=>{n--;if(n>0)show();else{clearInterval(cdIv);counting=false;act({t:'flip'})}},800)}
+let cdIv=null;function cancelCd(){clearInterval(cdIv);cdIv=null;counting=false;last=''}
+$('bank').addEventListener('click',()=>{act({t:'bank'});if(window.Sub)Sub.tick({})});
 const armed={};
 function twice(k,b,label){if(armed[k]){armed[k]=0;b.textContent=label;return true}armed[k]=1;b.textContent='Tap again to confirm';setTimeout(()=>{armed[k]=0;b.textContent=label},3000);return false}
-$('pass').addEventListener('click',()=>{if(twice('p',$('pass'),'Skip this turn'))act({t:'skip'})});
-$('edit').addEventListener('click',()=>act({t:'edit'}));
-$('newGame').addEventListener('click',()=>{if(twice('n',$('newGame'),'New game'))act({t:'new'})});
-$('again').addEventListener('click',()=>act({t:'again'}));
+$('pass').addEventListener('click',()=>{if(twice('p',$('pass'),'Skip this turn')){cancelCd();act({t:'skip'})}});
+$('edit').addEventListener('click',()=>{cancelCd();act({t:'edit'})});
+$('newGame').addEventListener('click',()=>{if(twice('n',$('newGame'),'New game')){cancelCd();act({t:'new'})}});
+$('again').addEventListener('click',()=>{cancelCd();act({t:'again'})});
+$('restart').addEventListener('click',()=>{if(twice('r',$('restart'),'Restart, same teams')){cancelCd();act({t:'again'})}});
 $('addTeam').addEventListener('click',()=>{const f=readForm();if(f.teams.length<4){f.teams.push({name:'Team '+(f.teams.length+1),players:''});S.teams.push({name:'',players:'',score:0,i:0})}act(f);renderForm()});
 $('delTeam').addEventListener('click',()=>{const f=readForm();if(f.teams.length>2){f.teams.pop();S.teams.pop()}act(f);renderForm()});
 $('start').addEventListener('click',()=>{act(readForm());act({t:'start'})});
 $('teamForm').addEventListener('change',()=>act(readForm()));
+$('teamForm').addEventListener('click',ev=>{const b=ev.target.closest('.tchip');if(!b||guest())return;const i=+b.dataset.t,n=b.dataset.n,f=readForm();
+  const tp=f.teams.map(t=>t.players.split(',').map(x=>x.trim()).filter(Boolean));tp[i]=tp[i].filter(x=>x!==n);let j=(i+1)%tp.length;while(f.teams[j].sub&&j!==i)j=(j+1)%tp.length;tp[j].push(n);f.teams.forEach((t,k)=>t.players=tp[k].join(', '));act(f);renderForm()});
+$('shuffle').addEventListener('click',()=>{const f=readForm(),inn=Roster.inGame('30-seconds').slice().sort(()=>Math.random()-.5),tp=f.teams.map(()=>[]),idx=f.teams.map((t,i)=>i).filter(i=>!f.teams[i].sub);inn.forEach((n,k)=>tp[idx[k%idx.length]].push(n));f.teams.forEach((t,k)=>t.players=tp[k].join(', '));act(f);renderForm()});
+if(typeof Roster!=='undefined'){Roster.chips($('rc30'),{game:'30-seconds',onChange:()=>{if(S.stage==='setup')renderForm()}})}
 $('target').addEventListener('change',()=>act(readForm()));
 $('me').addEventListener('change',()=>{me=$('me').value;try{localStorage.setItem('grablish-30-me',me)}catch(e){}render()});
 wireRoom('grablish-30s-');
+window.LB={get(){const live=S.stage==='play'?S.extra+S.ticks.reduce((x,y)=>x+y,0):0;
+  const teams=S.teams.map((t,i)=>[t.name,t.score,(i===S.turn&&live?'+'+live+' this turn · ':'')+players(t).join(', ')]).sort((a,b)=>b[1]-a[1]);
+  const mvp=Object.entries(S.pts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,'points described']);
+  return{sections:[{title:'Teams · playing to '+S.target,rows:teams},{title:'Best describers',rows:mvp,empty:'Bank some points to see who describes best.'}],canReset:!guest()&&S.stage!=='setup'}},
+  reset(){cancelCd();act({t:'again'})}};
+const _r=render;render=function(){_r.apply(this,arguments);window.lbRefresh&&lbRefresh()};
 render();
 }
 </script>
 <style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1,.brand h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}.score b{font-size:22px}#play{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:start}#play>.card{grid-column:1;grid-row:1/span 5;min-height:calc(100dvh - 170px);gap:6px;padding:14px}#play>:not(.card){grid-column:2;margin:0}.item{min-height:44px;padding:8px 12px;font-size:20px}.turn .big{font-size:28px;margin:0 0 6px}.clock{font-size:40px}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">30 Seconds, lish!</h2><ol><li><span>Name your teams and add the players.</span></li><li><span>The describer flips the card: 5 things, 30 seconds.</span></li><li><span>Describe them without saying the word. Tap each one your team gets.</span></li><li><span>First team to the target score wins!</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">30 Seconds, lish!</h2><ol><li><span>Name your teams and add the players.</span></li><li><span>The describer flips the card: 5 things, 30 seconds.</span></li><li><span>Describe them without saying the word. Tap each one your team gets.</span></li><li><span>First team to the target score wins!</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -365,5 +438,33 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<script>(()=>{const me=document.getElementById("me");if(me)me.addEventListener("change",()=>{if(me.value)Roster.setMe(me.value)})})()</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
+<style id="cardRatio">/* real playing-card shape: 5:7 portrait (63 x 88 mm) */
+.card{aspect-ratio:5/7;min-height:0!important;height:auto!important;width:min(100%,calc((100dvh - 420px) * 5 / 7),440px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:560px){.card{width:min(100%,calc((100dvh - 40px) * 5 / 7))!important}}
+</style>
 </body>
 </html>

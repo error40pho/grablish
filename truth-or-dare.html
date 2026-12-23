@@ -3,53 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! Truth or dare</title>
-<meta name="claude:search" content="A party truth or dare game app called Grab Lish. Pick Truth, Dare or Surprise, flip a face-down card to reveal a colour-coded prompt from mild to wild, with drink rounds in the full game and a tame mode. Optional room code lets several phones play the same game together.">
+<title>Ms. Minx Plays… Truth, Dare or Drink</title>
+<meta name="claude:search" content="A party truth or dare game app called Ms. Minx Plays Pick Truth, Dare, Drink or Surprise, flip a face-down card to reveal a colour-coded prompt from mild to wild, with drink rounds in the full game and a tame mode. Optional room code lets several phones play the same game together.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--mild:#2E7D4F;--spicy:#F2B33D;--wild:#B3164F;--drink:#2F5FB8}
+:root{color-scheme:dark;--bg:#2B0609;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--mild:#7B2D6B;--spicy:#F07C8E;--wild:#8C0F3C;--drink:#5E2A8C}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,.card p,.btn{font-family:'Fredoka',Arial,sans-serif}
+h1,.card p,.btn{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button,input{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.pp{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.ppRow{display:flex;gap:8px;flex-wrap:wrap}
+.ppBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;cursor:pointer}
+.ppPanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.ppPanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
+.ppPanel textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;font:16px 'Nunito Sans',Arial,sans-serif;padding:10px;box-sizing:border-box}
+.ppPanel .ppGo{margin-top:10px;border:0;border-radius:14px;padding:10px 18px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609;font-size:16px;cursor:pointer}
+.passTo{text-align:center;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:20px;font-weight:600;color:#F4F1E8;margin:14px 0 0}
+.passTo:empty{display:none}
+.passTo b{color:#F07C8E}
+</style>
+<style>
+.gt{background:#420B12;border-radius:18px;padding:12px 14px;margin-top:14px;text-align:left}
+.gt[hidden]{display:none}
+.gtHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#EAD7CF;font-weight:700}
+.gtTime{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:30px;font-weight:600;color:#F4F1E8;font-variant-numeric:tabular-nums}
+.gtTime.low{color:#F07C8E}
+.gtRow{display:flex;gap:8px;flex-wrap:wrap}
+.gtRow button{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.gtRow button[aria-pressed=true]{background:#7A2A33}
+.gtRow .gtGo{background:#F4EBDC;border-color:#F4EBDC;color:#2B0609}
+</style>
+<script>
+function GT(el,presets,label){let total=presets[0],left=total,iv=null;
+const f=s=>s<60?s+'s':(s/60)+' min';
+el.innerHTML='<div class="gtHead"><span>⏱ '+label+'</span><b class="gtTime" aria-live="off"></b></div><div class="gtRow">'+presets.map(s=>'<button class="gtP" data-s="'+s+'">'+f(s)+'</button>').join('')+'<button class="gtGo">Start</button><button class="gtR">Reset</button></div>';
+const t=el.querySelector('.gtTime'),go=el.querySelector('.gtGo');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const draw=()=>{t.textContent=left>0?fmt(left):'Time!';t.classList.toggle('low',left<=10);el.querySelectorAll('.gtP').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===total)))};
+const stop=()=>{clearInterval(iv);iv=null;go.textContent='Start'};
+const ding=()=>{try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.2);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.22)})}catch(e){}};
+go.onclick=()=>{if(iv){stop();return}if(left<=0)left=total;go.textContent='Pause';iv=setInterval(()=>{left--;draw();if(left<=0){stop();endBeep()}else if(left<=3)tickBeep()},1000)};
+el.querySelector('.gtR').onclick=()=>{stop();left=total;draw()};
+el.querySelectorAll('.gtP').forEach(b=>b.onclick=()=>{stop();total=left=+b.dataset.s;draw()});
+draw();return{reset(){stop();left=total;draw()}}}
+</script>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+.tally{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 0}.tally button{border:1px solid #7A2A33;background:#420B12;color:#F4F1E8;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:16px;cursor:pointer}.tally p{margin:0;color:#EAD7CF;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script src="sub.js"></script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
 </head>
 <body>
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .brand h1{font-size:34px;line-height:1.05;margin:0;font-weight:600}
-.modes{display:flex;background:#2B2640;border-radius:999px;padding:4px}
+.modes{display:flex;background:#420B12;border-radius:999px;padding:4px}
 .modes button{border:0;background:none;color:var(--soft);padding:10px 18px;border-radius:999px;font-weight:700;min-height:44px}
-.modes button[aria-pressed=true]{background:var(--pink);color:#1E1A2E}
+.modes button[aria-pressed=true]{background:var(--pink);color:#2B0609}
+.btn[hidden]{display:none}body{padding-bottom:72px}@media (min-width:600px){.picks{grid-template-columns:repeat(4,minmax(0,1fr))}}.picks.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 <header class="top">
-<a class="brand" href="index.html" aria-label="Grab Lish! home">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish!</h1>
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Truth, Dare or Drink</small></h1>
 </a>
 <div class="modes" role="group" aria-label="Game mode">
 <button id="mFull" aria-pressed="true">Full game</button>
 <button id="mTame" aria-pressed="false">Tame</button>
 </div>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
 <style>
 .room{max-width:880px;margin:0 auto;padding:0 16px 8px}
-.roomBtn{border:1px solid #4A4363;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
-.roompanel{background:#2B2640;border-radius:18px;padding:14px 16px;margin-top:10px}
-.roompanel p{margin:0 0 10px;color:#C9C3DA;font-size:15px}
+.roomBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
 .rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#E8457A;color:#1E1A2E}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609}
 .rrow button.alt{background:#F4F1E8}
-.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #4A4363;background:#16132A;color:#F4F1E8;min-height:44px}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;min-height:44px}
 .rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
 </style>
 <div class="room">
-<button id="roomBtn" class="roomBtn">Play together</button>
+<div class="ppRow"><button id="roomBtn" class="roomBtn">Play together</button><button id="ppBtn" class="ppBtn" aria-controls="ppPanel">👥 Players</button></div>
+<div class="ppPanel" id="ppPanel" hidden>
+<p>Playing on one phone? Add everyone’s names, one per line, and we’ll tell you who to pass the phone to. Leave it empty to skip.</p>
+<label for="ppNames" class="sr" style="position:absolute;left:-9999px">Player names</label>
+<textarea id="ppNames" autocomplete="off"></textarea>
+<button class="ppGo" id="ppSave">Save players</button>
+</div>
 <div id="roomPanel" class="roompanel" hidden>
 <div id="roomStart">
 <p>Optional: play on several phones at once. One phone hosts, the others join with the host’s code.</p>
@@ -67,38 +148,44 @@ button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid v
 
 <style>
 main{max-width:880px;margin:0 auto;padding:8px 16px 32px}
-.card{border-radius:28px;min-height:min(56dvh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;background:#2B2640;color:var(--ink)}
+.card{border-radius:28px;min-height:min(56dvh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;background:#420B12;color:var(--ink)}
 .card.pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
 .card.flip{animation:flip .4s ease-in-out}
 @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.back{background:#1C0305 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%231C0305%22%2F%3E%3Cpath%20d%3D%22M0%200%20L28%2028%20M28%200%20L0%2028%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%224%203%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%200%20L28%2014%20M0%2014%20L14%2028%20M14%200%20L0%2014%20M28%2014%20L14%2028%22%20stroke%3D%22%239B5BD6%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%222%202.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");cursor:pointer}
 .card.back .t{font-size:clamp(22px,4vw,32px);color:var(--soft)}
 .card .k{font-size:44px;font-weight:700;margin:0;line-height:1.1}
 .card .l{font-family:'Nunito Sans',Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;margin:6px 0 22px;opacity:.9}
 .card .t{font-size:clamp(26px,5.2vw,46px);font-weight:500;line-height:1.15;margin:0;max-width:720px}
-.card.mild{background:var(--mild)}.card.spicy{background:var(--spicy);color:#2A1E0F}.card.wild,.card.scandalous{background:var(--wild)}.card.drink{background:var(--drink)}
+.card.mild{background:var(--mild)}.card.spicy{background:var(--spicy);color:#2A0A16}.card.wild,.card.scandalous{background:var(--wild)}.card.drink{background:var(--drink)}
 .rule{color:var(--soft);text-align:center;margin:14px 0 0;font-size:15px}
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
-.btn{border:0;border-radius:20px;padding:18px 8px;font-size:24px;font-weight:600;min-height:64px;color:#1E1A2E;background:var(--ink)}
-.btn.tr{background:#8FD3FF}.btn.da{background:var(--pink)}.btn.su{background:var(--spicy)}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.btn{border:0;border-radius:20px;padding:18px 8px;font-size:24px;font-weight:600;min-height:64px;color:#2B0609;background:var(--ink)}
+.btn.tr{background:#C98BD8}.btn.da{background:var(--pink)}.btn.su{background:var(--spicy)}.btn.dr{background:var(--drink);color:#F4F1E8}
 .btn:active{transform:scale(.97)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:15px}
-.bar button{border:1px solid #4A4363;background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.bar button{border:1px solid #7A2A33;background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
 .key{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;justify-content:center}
 .key span{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 @media(max-width:480px){.btn{font-size:20px;padding:16px 4px}.brand h1{font-size:28px}}
 </style>
 <main>
 <section id="card" class="card" aria-live="polite"></section>
+<p class="passTo" id="passTo" aria-live="polite"></p>
+<p class="passTo" id="whoOut" aria-live="polite"></p>
+<div class="tally" id="tally" hidden></div>
+<div class="gt" id="dareTimer" hidden></div>
 <p id="rule" class="rule"></p>
 <div class="picks">
 <button class="btn tr" id="bTruth">Truth</button>
 <button class="btn da" id="bDare">Dare</button>
+<button class="btn dr" id="bDrink">Drink</button>
 <button class="btn su" id="bSurprise">Surprise</button>
 </div>
 <div class="bar">
 <span id="left"></span>
+<button id="bWho" hidden>🎲 Pick someone</button>
 <button id="bReset">Shuffle a fresh deck</button>
 </div>
 <div class="key" id="key"></div>
@@ -166,13 +253,29 @@ function wireRoom(prefix){
   roomUI();
 }
 </script>
-<script id="data" type="application/json">[{"id": "p1", "k": "Truth", "l": "wild", "t": "What’s the most scandalous thing you’ve done this year?"}, {"id": "p2", "k": "Dare", "l": "mild", "t": "Lip-sync a song the group picks."}, {"id": "p3", "k": "Truth", "l": "spicy", "t": "Who here is the biggest flirt?"}, {"id": "p4", "k": "Dare", "l": "mild", "t": "Let the group choose your next profile picture."}, {"id": "p5", "k": "Truth", "l": "mild", "t": "What’s the most embarrassing song on your playlist?"}, {"id": "p6", "k": "Dare", "l": "wild", "t": "Whisper a confession to the person on your left."}, {"id": "d1", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever ghosted someone."}, {"id": "p7", "k": "Dare", "l": "spicy", "t": "Read the last message you sent, in a dramatic voice."}, {"id": "p8", "k": "Truth", "l": "wild", "t": "What’s something you’ve never forgiven someone for?"}, {"id": "p9", "k": "Truth", "l": "spicy", "t": "What’s the last thing you searched on your phone?"}, {"id": "p10", "k": "Truth", "l": "mild", "t": "What’s the best compliment you’ve ever received?"}, {"id": "p11", "k": "Dare", "l": "spicy", "t": "Post a selfie with a caption the group chooses."}, {"id": "p12", "k": "Truth", "l": "wild", "t": "Who here would you kiss if you had to choose?"}, {"id": "p13", "k": "Truth", "l": "wild", "t": "What’s your biggest insecurity?"}, {"id": "p14", "k": "Dare", "l": "mild", "t": "Speak only in questions until your next turn."}, {"id": "p15", "k": "Dare", "l": "mild", "t": "Hum a song until someone guesses it."}, {"id": "p16", "k": "Dare", "l": "mild", "t": "Let someone draw on your hand with a pen."}, {"id": "d2", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever stalked an ex online."}, {"id": "p17", "k": "Dare", "l": "wild", "t": "Let the group pick your outfit for the next round."}, {"id": "p18", "k": "Truth", "l": "wild", "t": "Who here would you date if you had to?"}, {"id": "p19", "k": "Truth", "l": "spicy", "t": "What’s the juiciest rumour you’ve ever spread?"}, {"id": "p20", "k": "Truth", "l": "mild", "t": "Who here would you call first in an emergency?"}, {"id": "s1", "k": "Dare", "l": "scandalous", "t": "Show the group the last flirty text you sent."}, {"id": "p21", "k": "Dare", "l": "mild", "t": "Do your best impression of someone in this room."}, {"id": "d3", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever cried in a club bathroom."}, {"id": "p22", "k": "Truth", "l": "spicy", "t": "What’s the most unhinged message you’ve ever sent?"}, {"id": "p23", "k": "Dare", "l": "wild", "t": "Host this party for one minute and welcome everyone."}, {"id": "p24", "k": "Truth", "l": "mild", "t": "Who was your first crush?"}, {"id": "p25", "k": "Dare", "l": "wild", "t": "Let the group give you a new nickname for the night."}, {"id": "p26", "k": "Truth", "l": "wild", "t": "Rank everyone here by who you’d want on your side in a fight."}, {"id": "p27", "k": "Truth", "l": "mild", "t": "What’s something you pretend to like but secretly hate?"}, {"id": "p28", "k": "Truth", "l": "spicy", "t": "What’s a text you regret sending?"}, {"id": "p29", "k": "Truth", "l": "mild", "t": "What’s the worst outfit you’ve ever worn out?"}, {"id": "d4", "k": "Drink", "l": "drink", "t": "Drink if you’ve told a lie in this game tonight."}, {"id": "p30", "k": "Truth", "l": "spicy", "t": "What’s the most embarrassing thing in your camera roll?"}, {"id": "p31", "k": "Dare", "l": "wild", "t": "Worth getting up for: your sexiest walk across the room."}, {"id": "p32", "k": "Truth", "l": "wild", "t": "What’s something you’ve done that would shock your family?"}, {"id": "p33", "k": "Dare", "l": "mild", "t": "Hold your best runway face for 10 seconds without laughing."}, {"id": "d5", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever kissed someone in this room."}, {"id": "p34", "k": "Truth", "l": "spicy", "t": "Have you ever had a crush on someone in this room?"}, {"id": "p35", "k": "Dare", "l": "mild", "t": "Swap a piece of clothing with the person on your right."}, {"id": "p36", "k": "Dare", "l": "spicy", "t": "Text your last contact “I know what you did” and show the reply."}, {"id": "p37", "k": "Dare", "l": "spicy", "t": "Show us your best pole-show face and arms, seated."}, {"id": "p38", "k": "Truth", "l": "spicy", "t": "What’s your toxic trait?"}, {"id": "p39", "k": "Truth", "l": "wild", "t": "What’s the wildest night out you’ve ever had?"}, {"id": "p40", "k": "Dare", "l": "spicy", "t": "Give the person on your right a 20-second dramatic compliment."}, {"id": "s2", "k": "Dare", "l": "scandalous", "t": "Demo your last hookup, with a pillow as the stand-in."}, {"id": "p41", "k": "Dare", "l": "wild", "t": "Be the ballroom MC and call the next category."}, {"id": "p42", "k": "Dare", "l": "spicy", "t": "Let the group read your last three searches."}, {"id": "p43", "k": "Truth", "l": "spicy", "t": "What’s the worst date you’ve ever been on?"}, {"id": "p44", "k": "Dare", "l": "spicy", "t": "Let someone send one emoji to anyone in your contacts."}, {"id": "d6", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever been kicked out of a party."}, {"id": "p45", "k": "Dare", "l": "mild", "t": "Seat-dance with no music for 30 seconds."}, {"id": "p46", "k": "Dare", "l": "mild", "t": "Talk in an accent until your next turn."}, {"id": "p47", "k": "Dare", "l": "wild", "t": "Swap phones with someone for two turns."}, {"id": "d7", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever texted an ex after midnight."}, {"id": "p48", "k": "Dare", "l": "mild", "t": "Narrate the next minute like a nature documentary."}, {"id": "p49", "k": "Truth", "l": "spicy", "t": "Have you ever stalked an ex online? How deep did you go?"}, {"id": "p50", "k": "Dare", "l": "mild", "t": "Show off your best vogue hands."}, {"id": "p51", "k": "Dare", "l": "spicy", "t": "Act out a dramatic death scene, seat only."}, {"id": "p52", "k": "Dare", "l": "spicy", "t": "Let the group pose you for a photo."}, {"id": "p53", "k": "Truth", "l": "mild", "t": "What’s a secret talent nobody here knows about?"}, {"id": "p54", "k": "Dare", "l": "spicy", "t": "Give everyone here one compliment and one gentle roast."}, {"id": "p55", "k": "Dare", "l": "wild", "t": "Worth getting up for: a full one-minute vogue performance."}, {"id": "p56", "k": "Truth", "l": "spicy", "t": "What’s a red flag you keep ignoring?"}, {"id": "p57", "k": "Dare", "l": "mild", "t": "Give a 30-second motivational speech about cheese."}, {"id": "p58", "k": "Truth", "l": "wild", "t": "What’s a secret you’ve never told anyone in this room?"}, {"id": "d8", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever forgotten someone’s name mid-chat."}, {"id": "p59", "k": "Dare", "l": "wild", "t": "Call someone and tell them a made-up dramatic story."}, {"id": "p60", "k": "Dare", "l": "wild", "t": "Bow to the person across from you, royal style."}, {"id": "s3", "k": "Dare", "l": "scandalous", "t": "Take a nude selfie, for your eyes only. Or drink."}, {"id": "p61", "k": "Truth", "l": "spicy", "t": "What’s the most dramatic way you’ve left a party?"}, {"id": "p62", "k": "Dare", "l": "mild", "t": "Do your best evil laugh for 10 seconds."}, {"id": "p63", "k": "Dare", "l": "spicy", "t": "Talk like a reality-show confessional for one minute."}, {"id": "p64", "k": "Truth", "l": "mild", "t": "What’s a habit you’d hide on a first date?"}, {"id": "d9", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever faked being sick to skip plans."}, {"id": "p65", "k": "Dare", "l": "mild", "t": "Sing the chorus of a song the group picks."}, {"id": "p66", "k": "Dare", "l": "mild", "t": "Talk like a news anchor until your next turn."}, {"id": "p67", "k": "Truth", "l": "wild", "t": "Who here do you think has the biggest secret?"}, {"id": "p68", "k": "Truth", "l": "mild", "t": "What was your worst haircut ever?"}, {"id": "p69", "k": "Truth", "l": "wild", "t": "Show the last photo you took. No deleting first!"}, {"id": "p70", "k": "Dare", "l": "mild", "t": "Sell the nearest object like it’s an infomercial."}, {"id": "p71", "k": "Truth", "l": "mild", "t": "Who here would survive a zombie apocalypse?"}, {"id": "p72", "k": "Truth", "l": "mild", "t": "What’s the last lie you told?"}, {"id": "d10", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever had a crush on a friend’s ex."}, {"id": "p73", "k": "Truth", "l": "wild", "t": "Read your last three DMs out loud."}, {"id": "p74", "k": "Dare", "l": "wild", "t": "Perform a dramatic monologue to a houseplant."}, {"id": "p75", "k": "Dare", "l": "wild", "t": "Let everyone ask you one question. Answer honestly."}, {"id": "p76", "k": "Truth", "l": "wild", "t": "What’s the most rebellious thing you’ve ever done?"}, {"id": "p77", "k": "Dare", "l": "spicy", "t": "Do a dramatic fainting scene from your seat."}, {"id": "d11", "k": "Drink", "l": "drink", "t": "The person on your left picks someone to drink."}, {"id": "p78", "k": "Truth", "l": "wild", "t": "What’s your biggest regret from this year?"}, {"id": "p79", "k": "Dare", "l": "wild", "t": "Judge everyone’s outfit out of 10, ballroom style."}, {"id": "p80", "k": "Dare", "l": "mild", "t": "Strike three poses for a photo from your seat."}, {"id": "s4", "k": "Dare", "l": "scandalous", "t": "Whisper your biggest turn-on to the person on your left."}, {"id": "p81", "k": "Truth", "l": "mild", "t": "What’s your most-used emoji, and why?"}, {"id": "p82", "k": "Dare", "l": "spicy", "t": "Speak only in rhymes until your next turn."}, {"id": "p83", "k": "Dare", "l": "wild", "t": "Let the person on your right send a voice note from your phone."}, {"id": "d12", "k": "Drink", "l": "drink", "t": "Last person to touch the floor drinks."}, {"id": "p84", "k": "Truth", "l": "spicy", "t": "What’s the biggest lie on your social media?"}, {"id": "p85", "k": "Dare", "l": "spicy", "t": "Let the person on your left style your hair."}, {"id": "p86", "k": "Dare", "l": "wild", "t": "Let the group write your next Instagram story."}, {"id": "p87", "k": "Dare", "l": "mild", "t": "Tell a joke. If nobody laughs, tell another."}, {"id": "p88", "k": "Truth", "l": "mild", "t": "What’s the weirdest thing you’ve ever eaten?"}, {"id": "p89", "k": "Truth", "l": "spicy", "t": "Who here would you call for bail money?"}, {"id": "p90", "k": "Truth", "l": "spicy", "t": "Which ex still lives rent-free in your head?"}, {"id": "p91", "k": "Truth", "l": "mild", "t": "What’s the most childish thing you still do?"}, {"id": "p92", "k": "Truth", "l": "mild", "t": "What’s the pettiest thing you’ve ever done?"}, {"id": "p93", "k": "Dare", "l": "mild", "t": "Serenade the person to your left."}, {"id": "d13", "k": "Drink", "l": "drink", "t": "Make a rule. Anyone who breaks it drinks."}, {"id": "p94", "k": "Dare", "l": "spicy", "t": "Call a friend and sing them happy birthday."}, {"id": "p95", "k": "Truth", "l": "mild", "t": "Which celebrity would you swap lives with for a week?"}, {"id": "p96", "k": "Dare", "l": "spicy", "t": "Let the group scroll your camera roll for 10 seconds."}, {"id": "p97", "k": "Truth", "l": "spicy", "t": "Who in this room gives the best advice?"}, {"id": "p98", "k": "Truth", "l": "mild", "t": "What’s the longest you’ve gone without showering?"}, {"id": "p99", "k": "Dare", "l": "spicy", "t": "Show the group your screen time."}, {"id": "p100", "k": "Truth", "l": "mild", "t": "What’s your guilty-pleasure TV show?"}, {"id": "s5", "k": "Dare", "l": "scandalous", "t": "Rate your last three dates out of 10, with reasons."}, {"id": "d14", "k": "Drink", "l": "drink", "t": "Cheers! Everyone takes a sip."}, {"id": "p101", "k": "Truth", "l": "mild", "t": "What’s your most irrational fear?"}, {"id": "p102", "k": "Truth", "l": "wild", "t": "What’s the boldest move you’ve ever made on a crush?"}, {"id": "p103", "k": "Truth", "l": "spicy", "t": "What’s the shadiest thing you’ve done to win an argument?"}, {"id": "p104", "k": "Truth", "l": "mild", "t": "What’s the silliest thing you’ve wasted money on?"}, {"id": "d15", "k": "Drink", "l": "drink", "t": "Toast the last person who made you laugh."}, {"id": "p105", "k": "Truth", "l": "spicy", "t": "Who here would you trust with your unlocked phone?"}]</script>
+<script id="data" type="application/json">[{"id": "p1", "k": "Truth", "l": "wild", "t": "What’s the most scandalous thing you’ve done this year?"}, {"id": "p2", "k": "Dare", "l": "mild", "t": "Lip-sync a song the group picks."}, {"id": "p3", "k": "Truth", "l": "spicy", "t": "Who here is the biggest flirt?"}, {"id": "p4", "k": "Dare", "l": "mild", "t": "Let the group choose your next profile picture."}, {"id": "p5", "k": "Truth", "l": "mild", "t": "What’s the most embarrassing song on your playlist?"}, {"id": "p6", "k": "Dare", "l": "wild", "t": "Whisper a confession to the person on your left."}, {"id": "d1", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever ghosted someone."}, {"id": "p7", "k": "Dare", "l": "spicy", "t": "Read the last message you sent, in a dramatic voice."}, {"id": "p8", "k": "Truth", "l": "wild", "t": "What’s something you’ve never forgiven someone for?"}, {"id": "p9", "k": "Truth", "l": "spicy", "t": "What’s the last thing you searched on your phone?"}, {"id": "p10", "k": "Truth", "l": "mild", "t": "What’s the best compliment you’ve ever received?"}, {"id": "p11", "k": "Dare", "l": "spicy", "t": "Post a selfie with a caption the group chooses."}, {"id": "p12", "k": "Truth", "l": "wild", "t": "Who here would you kiss if you had to choose?"}, {"id": "p13", "k": "Truth", "l": "wild", "t": "What’s your biggest insecurity?"}, {"id": "p14", "k": "Dare", "l": "mild", "t": "Speak only in questions until your next turn."}, {"id": "p15", "k": "Dare", "l": "mild", "t": "Hum a song until someone guesses it."}, {"id": "p16", "k": "Dare", "l": "mild", "t": "Let someone draw on your hand with a pen."}, {"id": "d2", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever stalked an ex online."}, {"id": "p17", "k": "Dare", "l": "wild", "t": "Let the group pick your outfit for the next round."}, {"id": "p18", "k": "Truth", "l": "wild", "t": "Who here would you date if you had to?"}, {"id": "p19", "k": "Truth", "l": "spicy", "t": "What’s the juiciest rumour you’ve ever spread?"}, {"id": "p20", "k": "Truth", "l": "mild", "t": "Who here would you call first in an emergency?"}, {"id": "s1", "k": "Dare", "l": "scandalous", "t": "Show the group the last flirty text you sent."}, {"id": "p21", "k": "Dare", "l": "mild", "t": "Do your best impression of someone in this room."}, {"id": "d3", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever cried in a club bathroom."}, {"id": "p22", "k": "Truth", "l": "spicy", "t": "What’s the most unhinged message you’ve ever sent?"}, {"id": "p23", "k": "Dare", "l": "wild", "t": "Host this party for one minute and welcome everyone."}, {"id": "p24", "k": "Truth", "l": "mild", "t": "Who was your first crush?"}, {"id": "p25", "k": "Dare", "l": "wild", "t": "Let the group give you a new nickname for the night."}, {"id": "p26", "k": "Truth", "l": "wild", "t": "Rank everyone here by who you’d want on your side in a fight."}, {"id": "p27", "k": "Truth", "l": "mild", "t": "What’s something you pretend to like but secretly hate?"}, {"id": "p28", "k": "Truth", "l": "spicy", "t": "What’s a text you regret sending?"}, {"id": "p29", "k": "Truth", "l": "mild", "t": "What’s the worst outfit you’ve ever worn out?"}, {"id": "d4", "k": "Drink", "l": "drink", "t": "Drink if you’ve told a lie in this game tonight."}, {"id": "p30", "k": "Truth", "l": "spicy", "t": "What’s the most embarrassing thing in your camera roll?"}, {"id": "p31", "k": "Dare", "l": "wild", "t": "Worth getting up for: strut across the room like you own the place."}, {"id": "p32", "k": "Truth", "l": "wild", "t": "What’s something you’ve done that would shock your family?"}, {"id": "p33", "k": "Dare", "l": "mild", "t": "Do your best “I’m not jealous” face for 10 seconds without laughing."}, {"id": "d5", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever kissed someone in this room."}, {"id": "p34", "k": "Truth", "l": "spicy", "t": "Have you ever had a crush on someone in this room?"}, {"id": "p35", "k": "Dare", "l": "mild", "t": "Swap a piece of clothing with the person on your right."}, {"id": "p36", "k": "Dare", "l": "spicy", "t": "Text your last contact “I know what you did” and show the reply."}, {"id": "p37", "k": "Dare", "l": "spicy", "t": "Show us your best pole-show face and arms, seated."}, {"id": "p38", "k": "Truth", "l": "spicy", "t": "What’s your toxic trait?"}, {"id": "p39", "k": "Truth", "l": "wild", "t": "What’s the wildest night out you’ve ever had?"}, {"id": "p40", "k": "Dare", "l": "spicy", "t": "Give the person on your right a 20-second dramatic compliment."}, {"id": "s2", "k": "Dare", "l": "scandalous", "t": "Demo your last hookup, with a pillow as the stand-in."}, {"id": "p41", "k": "Dare", "l": "wild", "t": "Let the group pick one contact. Text them “thinking about you 😏” and show the reply."}, {"id": "p42", "k": "Dare", "l": "spicy", "t": "Let the group read your last three searches."}, {"id": "p43", "k": "Truth", "l": "spicy", "t": "What’s the worst date you’ve ever been on?"}, {"id": "p44", "k": "Dare", "l": "spicy", "t": "Let someone send one emoji to anyone in your contacts."}, {"id": "d6", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever been kicked out of a party."}, {"id": "p45", "k": "Dare", "l": "mild", "t": "Seat-dance with no music for 30 seconds."}, {"id": "p46", "k": "Dare", "l": "mild", "t": "Talk in an accent until your next turn."}, {"id": "p47", "k": "Dare", "l": "wild", "t": "Swap phones with someone for two turns."}, {"id": "d7", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever texted an ex after midnight."}, {"id": "p48", "k": "Dare", "l": "mild", "t": "Narrate the next minute like a nature documentary."}, {"id": "p49", "k": "Truth", "l": "spicy", "t": "Have you ever stalked an ex online? How deep did you go?"}, {"id": "p50", "k": "Dare", "l": "mild", "t": "Show the group your most-used emoji and explain yourself."}, {"id": "p51", "k": "Dare", "l": "spicy", "t": "Act out a dramatic death scene, seat only."}, {"id": "p52", "k": "Dare", "l": "spicy", "t": "Let the group pose you for a photo."}, {"id": "p53", "k": "Truth", "l": "mild", "t": "What’s a secret talent nobody here knows about?"}, {"id": "p54", "k": "Dare", "l": "spicy", "t": "Give everyone here one compliment and one gentle roast."}, {"id": "p55", "k": "Dare", "l": "wild", "t": "Worth getting up for: a full one-minute vogue performance."}, {"id": "p56", "k": "Truth", "l": "spicy", "t": "What’s a red flag you keep ignoring?"}, {"id": "p57", "k": "Dare", "l": "mild", "t": "Give a 30-second motivational speech about cheese."}, {"id": "p58", "k": "Truth", "l": "wild", "t": "What’s a secret you’ve never told anyone in this room?"}, {"id": "d8", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever forgotten someone’s name mid-chat."}, {"id": "p59", "k": "Dare", "l": "wild", "t": "Call someone and tell them a made-up dramatic story."}, {"id": "p60", "k": "Dare", "l": "wild", "t": "Bow to the person across from you, royal style."}, {"id": "s3", "k": "Dare", "l": "scandalous", "t": "Take a nude selfie, for your eyes only. Or drink."}, {"id": "p61", "k": "Truth", "l": "spicy", "t": "What’s the most dramatic way you’ve left a party?"}, {"id": "p62", "k": "Dare", "l": "mild", "t": "Do your best evil laugh for 10 seconds."}, {"id": "p63", "k": "Dare", "l": "spicy", "t": "Talk like a reality-show confessional for one minute."}, {"id": "p64", "k": "Truth", "l": "mild", "t": "What’s a habit you’d hide on a first date?"}, {"id": "d9", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever faked being sick to skip plans."}, {"id": "p65", "k": "Dare", "l": "mild", "t": "Sing the chorus of a song the group picks."}, {"id": "p66", "k": "Dare", "l": "mild", "t": "Talk like a news anchor until your next turn."}, {"id": "p67", "k": "Truth", "l": "wild", "t": "Who here do you think has the biggest secret?"}, {"id": "p68", "k": "Truth", "l": "mild", "t": "What was your worst haircut ever?"}, {"id": "p69", "k": "Truth", "l": "wild", "t": "Show the last photo you took. No deleting first!"}, {"id": "p70", "k": "Dare", "l": "mild", "t": "Sell the nearest object like it’s an infomercial."}, {"id": "p71", "k": "Truth", "l": "mild", "t": "Who here would survive a zombie apocalypse?"}, {"id": "p72", "k": "Truth", "l": "mild", "t": "What’s the last lie you told?"}, {"id": "d10", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever had a crush on a friend’s ex."}, {"id": "p73", "k": "Truth", "l": "wild", "t": "Read your last three DMs out loud."}, {"id": "p74", "k": "Dare", "l": "wild", "t": "Perform a dramatic monologue to a houseplant."}, {"id": "p75", "k": "Dare", "l": "wild", "t": "Let everyone ask you one question. Answer honestly."}, {"id": "p76", "k": "Truth", "l": "wild", "t": "What’s the most rebellious thing you’ve ever done?"}, {"id": "p77", "k": "Dare", "l": "spicy", "t": "Do a dramatic fainting scene from your seat."}, {"id": "d11", "k": "Drink", "l": "drink", "t": "The person on your left picks someone to drink."}, {"id": "p78", "k": "Truth", "l": "wild", "t": "What’s your biggest regret from this year?"}, {"id": "p79", "k": "Dare", "l": "wild", "t": "Rate everyone’s outfit out of 10. Out loud. No mercy."}, {"id": "p80", "k": "Dare", "l": "mild", "t": "Strike three poses for a photo from your seat."}, {"id": "s4", "k": "Dare", "l": "scandalous", "t": "Whisper your biggest turn-on to the person on your left."}, {"id": "p81", "k": "Truth", "l": "mild", "t": "What’s your most-used emoji, and why?"}, {"id": "p82", "k": "Dare", "l": "spicy", "t": "Speak only in rhymes until your next turn."}, {"id": "p83", "k": "Dare", "l": "wild", "t": "Let the person on your right send a voice note from your phone."}, {"id": "d12", "k": "Drink", "l": "drink", "t": "Last person to touch the floor drinks."}, {"id": "p84", "k": "Truth", "l": "spicy", "t": "What’s the biggest lie on your social media?"}, {"id": "p85", "k": "Dare", "l": "spicy", "t": "Let the person on your left style your hair."}, {"id": "p86", "k": "Dare", "l": "wild", "t": "Let the group write your next Instagram story."}, {"id": "p87", "k": "Dare", "l": "mild", "t": "Tell a joke. If nobody laughs, tell another."}, {"id": "p88", "k": "Truth", "l": "mild", "t": "What’s the weirdest thing you’ve ever eaten?"}, {"id": "p89", "k": "Truth", "l": "spicy", "t": "Who here would you call for bail money?"}, {"id": "p90", "k": "Truth", "l": "spicy", "t": "Which ex still lives rent-free in your head?"}, {"id": "p91", "k": "Truth", "l": "mild", "t": "What’s the most childish thing you still do?"}, {"id": "p92", "k": "Truth", "l": "mild", "t": "What’s the pettiest thing you’ve ever done?"}, {"id": "p93", "k": "Dare", "l": "mild", "t": "Serenade the person to your left."}, {"id": "d13", "k": "Drink", "l": "drink", "t": "Make a rule. Anyone who breaks it drinks."}, {"id": "p94", "k": "Dare", "l": "spicy", "t": "Call a friend and sing them happy birthday."}, {"id": "p95", "k": "Truth", "l": "mild", "t": "Which celebrity would you swap lives with for a week?"}, {"id": "p96", "k": "Dare", "l": "spicy", "t": "Let the group scroll your camera roll for 10 seconds."}, {"id": "p97", "k": "Truth", "l": "spicy", "t": "Who in this room gives the best advice?"}, {"id": "p98", "k": "Truth", "l": "mild", "t": "What’s the longest you’ve gone without showering?"}, {"id": "p99", "k": "Dare", "l": "spicy", "t": "Show the group your screen time."}, {"id": "p100", "k": "Truth", "l": "mild", "t": "What’s your guilty-pleasure TV show?"}, {"id": "s5", "k": "Dare", "l": "scandalous", "t": "Rate your last three dates out of 10, with reasons."}, {"id": "d14", "k": "Drink", "l": "drink", "t": "Cheers! Everyone takes a sip."}, {"id": "p101", "k": "Truth", "l": "mild", "t": "What’s your most irrational fear?"}, {"id": "p102", "k": "Truth", "l": "wild", "t": "What’s the boldest move you’ve ever made on a crush?"}, {"id": "p103", "k": "Truth", "l": "spicy", "t": "What’s the shadiest thing you’ve done to win an argument?"}, {"id": "p104", "k": "Truth", "l": "mild", "t": "What’s the silliest thing you’ve wasted money on?"}, {"id": "d15", "k": "Drink", "l": "drink", "t": "Toast the last person who made you laugh."}, {"id": "p105", "k": "Truth", "l": "spicy", "t": "Who here would you trust with your unlocked phone?"}, {"id": "q200", "k": "Truth", "l": "wild", "t": "Who in this room have you had a dream about?"}, {"id": "q201", "k": "Truth", "l": "spicy", "t": "What’s the boldest move you’ve ever made to get someone’s attention?"}, {"id": "q202", "k": "Truth", "l": "wild", "t": "What’s your body count? Round it however you like, we’ll know."}, {"id": "q203", "k": "Truth", "l": "spicy", "t": "Who was your worst kiss, and what went wrong?"}, {"id": "q204", "k": "Truth", "l": "spicy", "t": "What’s the most unhinged thing you’ve done after a breakup?"}, {"id": "q205", "k": "Truth", "l": "spicy", "t": "What did you last search in incognito mode?"}, {"id": "q206", "k": "Truth", "l": "spicy", "t": "What red flag did you ignore because they were hot?"}, {"id": "q207", "k": "Truth", "l": "spicy", "t": "Who here is your “last two people on Earth” pick?"}, {"id": "q208", "k": "Truth", "l": "spicy", "t": "Rate your last situationship out of 10 and defend the score."}, {"id": "q209", "k": "Truth", "l": "spicy", "t": "What’s the most expensive thing someone bought to get your attention?"}, {"id": "q210", "k": "Truth", "l": "wild", "t": "Have you ever been caught in the act? Tell the story."}, {"id": "q211", "k": "Truth", "l": "wild", "t": "What’s a fantasy you’ve never said out loud?"}, {"id": "q212", "k": "Truth", "l": "wild", "t": "Who was the best you’ve ever had, and what made it so good?"}, {"id": "q213", "k": "Truth", "l": "wild", "t": "What’s the dirtiest text you’ve ever sent? Paraphrase if you must."}, {"id": "q214", "k": "Truth", "l": "wild", "t": "Have you ever hooked up with someone your friend was into?"}, {"id": "q215", "k": "Truth", "l": "wild", "t": "What’s your most embarrassing moment in bed?"}, {"id": "q216", "k": "Truth", "l": "wild", "t": "What’s the weirdest place you’ve hooked up?"}, {"id": "q217", "k": "Truth", "l": "wild", "t": "What’s something you’ve done in bed you’d never tell your mother?"}, {"id": "q218", "k": "Dare", "l": "spicy", "t": "Read the last flirty message you sent, out loud, with feeling."}, {"id": "q219", "k": "Dare", "l": "spicy", "t": "Read the ingredients on anything nearby in your most seductive voice."}, {"id": "q220", "k": "Dare", "l": "wild", "t": "Give the person on your left a compliment so filthy it makes them blush."}, {"id": "q221", "k": "Dare", "l": "spicy", "t": "Let someone scroll your camera roll for 10 seconds. No snatching it back."}, {"id": "q222", "k": "Dare", "l": "spicy", "t": "Describe your type using only people in this room."}, {"id": "q223", "k": "Dare", "l": "spicy", "t": "Let the group write your new dating app bio, and read it out."}, {"id": "q224", "k": "Dare", "l": "wild", "t": "Whisper your biggest turn-on to the person on your right."}, {"id": "q225", "k": "Dare", "l": "wild", "t": "Slow-dance with an invisible lover for 20 seconds, seated."}, {"id": "q226", "k": "Dare", "l": "spicy", "t": "Post “I miss you” on your story with no context for 10 minutes."}, {"id": "q227", "k": "Dare", "l": "wild", "t": "Send your ex a voice note that just says “hi”. Or drink twice."}, {"id": "q228", "k": "Dare", "l": "wild", "t": "Do your best fake moan. Commit to it. Or drink."}, {"id": "q229", "k": "Dare", "l": "wild", "t": "Call a random contact and flirt for 30 seconds."}, {"id": "q230", "k": "Dare", "l": "wild", "t": "Read out your search history from the last two days."}, {"id": "q231", "k": "Dare", "l": "wild", "t": "Show your last five photos. No skipping."}, {"id": "q232", "k": "Dare", "l": "wild", "t": "Let the group send one message from your phone to anyone they choose."}, {"id": "q233", "k": "Dare", "l": "wild", "t": "Take off one item of clothing and leave it off until your next turn."}, {"id": "q234", "k": "Dare", "l": "wild", "t": "Lick your own wrist as seductively as you can while holding eye contact with someone."}, {"id": "q235", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever slid into someone’s DMs first."}, {"id": "q236", "k": "Drink", "l": "drink", "t": "Drink if you’ve hooked up with someone whose surname you didn’t know."}, {"id": "q237", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever been someone’s secret."}, {"id": "q238", "k": "Drink", "l": "drink", "t": "Drink if you’ve ever sent a risky pic to the wrong person."}, {"id": "q239", "k": "Drink", "l": "drink", "t": "Drink if your last hookup was this month."}]</script>
+<script>
+const PP=(()=>{const G=(location.pathname.split('/').pop()||'g').replace('.html','');let t=0,dir=1;
+try{t=+(localStorage.getItem('grablish-turn-'+G)||0);dir=+(localStorage.getItem('grablish-dir-'+G)||1)||1}catch(e){}
+const N=()=>{const n=Roster.inGame(G);return(window.SUB_ROT&&window.Sub&&Sub.cfg().turns&&n.length)?n.concat([Sub.NAME]):n},esc=Roster.esc;
+const lab=n=>(window.Sub&&Sub.is(n))?Sub.label():Roster.label(n);
+const sv=()=>{try{localStorage.setItem('grablish-turn-'+G,String(t));localStorage.setItem('grablish-dir-'+G,String(dir))}catch(e){}};
+const at=i=>{const n=N();return n.length?n[((i%n.length)+n.length)%n.length]:''};
+const P={raw:()=>at(t),all:()=>N(),on:()=>N().length>1&&!(typeof Room!=='undefined'&&Room.code),cur:()=>esc(lab(at(t))),nxt:()=>esc(lab(at(t+dir))),
+ next(){const l=N().length;if(l){t=(((t+dir)%l)+l)%l;sv()}},reverse(){dir=-dir;sv();P.changed()},skip(){P.next();P.changed()},changed:()=>{}};
+const btn=document.getElementById('ppBtn'),pan=document.getElementById('ppPanel');
+const label=()=>{const n=Roster.inGame(G).length;btn.textContent=n>1?'👥 '+n+' playing':'👥 Players';btn.setAttribute('aria-expanded',String(!pan.hidden))};
+btn.addEventListener('click',()=>{pan.hidden=!pan.hidden;label()});
+Roster.chips(pan,{game:G,title:'Who’s playing? (for pass the phone)',onChange:()=>{label();P.changed()}});
+Roster.on(()=>{label();P.changed()});
+label();return P})();
+</script>
 <script>
 {
 const ALL=JSON.parse(document.getElementById('data').textContent);
 const TAME=new Set(['mild','spicy']);
 const LEVEL={mild:'Mild',spicy:'Spicy',wild:'Wild',scandalous:'Scandalous',drink:'Everyone'};
-const LOGO='<svg width="96" height="106" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>';
+const LOGO='<svg width="96" height="96"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>';
 const $=id=>document.getElementById(id);
 let S={mode:'full',used:[],cur:null,up:false},solo=null,last='';
 try{const s=JSON.parse(localStorage.getItem('grablish'));if(s&&s.mode)S={mode:s.mode,used:s.used||[],cur:null,up:false}}catch(e){}
@@ -196,23 +299,39 @@ window.apply=a=>{
   save();render();broadcast();
 };
 function render(){
-  $('mFull').setAttribute('aria-pressed',S.mode==='full');
+  $('mFull').setAttribute('aria-pressed',S.mode==='full');$('bDrink').hidden=S.mode!=='full';document.querySelector('.picks').classList.toggle('three',S.mode!=='full');
   $('mTame').setAttribute('aria-pressed',S.mode==='tame');
   $('rule').textContent=S.mode==='full'?'Pass? Take a sip instead. Sips, not shots, and water counts.':'Anyone can pass, no questions asked.';
   const keys=S.mode==='full'?[['Mild','mild'],['Spicy','spicy'],['Wild','wild'],['Drink','drink']]:[['Mild','mild'],['Spicy','spicy']];
-  $('key').innerHTML=keys.map(([n,c])=>`<span style="background:var(--${c});color:${c==='spicy'?'#2A1E0F':'#F4F1E8'}">${n}</span>`).join('');
+  $('key').innerHTML=keys.map(([n,c])=>`<span style="background:var(--${c});color:${c==='spicy'?'#2A0A16':'#F4F1E8'}">${n}</span>`).join('');
   const p=pool();$('left').textContent=p.filter(c=>!S.used.includes(c.id)).length+' of '+p.length+' cards left';
   const el=$('card'),key=(S.cur?S.cur.id:'none')+(S.up?'u':'d');
   const anim=key===last?'':(S.up?'flip ':'pop ');last=key;
   el.className='card';if(anim)void el.offsetWidth;
-  if(!S.cur){el.className='card '+anim;el.removeAttribute('role');el.tabIndex=-1;el.innerHTML='<p class="k">Ready?</p><p class="l">Pick one below</p><p class="t">Truth, dare, or let fate decide.</p>';return}
-  if(!S.up){el.className='card back '+anim;el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Face-down card. Tap to flip.');el.innerHTML=LOGO+'<p class="t">Tap to flip</p>';return}
+  if(window.DT){const tk=S.cur&&S.up?S.cur.id:'';if(tk!==DT.k){DT.k=tk;DT.t.reset();$('whoOut').innerHTML=''}$('dareTimer').hidden=!tk}
+  $('bWho').hidden=!PP.on();if(window.tallyUI)tallyUI();
+  $('passTo').innerHTML=PP.on()&&S.cur&&S.up?'Done? Pass the phone to <b>'+PP.nxt()+'</b>':'';
+  if(!S.cur){el.className='card '+anim;el.removeAttribute('role');el.tabIndex=-1;el.innerHTML=PP.on()?'<p class="k">'+PP.cur()+'’s turn</p><p class="l">Pass them the phone</p><p class="t">'+PP.cur()+', pick one below.</p>':'<p class="k">Ready?</p><p class="l">Pick one below</p><p class="t">Truth, dare, or let fate decide.</p>';return}
+  if(!S.up){el.className='card back '+anim;el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Face-down card. Tap to flip.');el.innerHTML=LOGO+'<p class="t">'+(PP.on()?PP.cur()+', tap to flip':'Tap to flip')+'</p>';return}
   el.className='card '+anim+S.cur.l;el.removeAttribute('role');el.removeAttribute('aria-label');el.tabIndex=-1;el.innerHTML='';
   [['k',S.cur.k],['l',LEVEL[S.cur.l]],['t',S.cur.t]].forEach(([cl,tx])=>{const q=document.createElement('p');q.className=cl;q.textContent=tx;el.appendChild(q)});
 }
-$('bTruth').addEventListener('click',()=>act({t:'draw',k:'Truth'}));
-$('bDare').addEventListener('click',()=>act({t:'draw',k:'Dare'}));
-$('bSurprise').addEventListener('click',()=>act({t:'draw',k:'any'}));
+window.DT={t:GT($('dareTimer'),[30,60,120],'Timer'),k:''};
+$('bWho').addEventListener('click',()=>{const n=PP.all();if(n.length){const x=document.createElement('b');x.textContent=Roster.label(n[Math.floor(Math.random()*n.length)]);$('whoOut').innerHTML='🎲 The phone picked ';$('whoOut').appendChild(x);$('whoOut').append('!')}});
+window.tallyUI=()=>{};let tb={},marked='';try{tb=JSON.parse(localStorage.getItem('grablish-tod-board')||'{}')}catch(e){}
+function tbSave(){try{localStorage.setItem('grablish-tod-board',JSON.stringify(tb))}catch(e){}}
+window.tallyUI=function(){const t=$('tally');if(!PP.on()||!S.cur||!S.up){t.hidden=true;return}t.hidden=false;
+  if(marked===S.cur.id){return}
+  const who=PP.raw(),e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  t.innerHTML=S.cur.k==='Drink'?'<button data-k="sips">🍷 '+e(who)+' drank</button>':'<button data-k="done">✓ '+e(who)+' did it</button><button data-k="'+(S.mode==='full'?'sips':'passes')+'">'+(S.mode==='full'?'🍷 Took a sip instead':'Passed')+'</button>'}
+$('tally').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!S.cur)return;const who=PP.raw(),x=tb[who]||(tb[who]={done:0,sips:0,passes:0});x[b.dataset.k]++;tbSave();marked=S.cur.id;$('tally').innerHTML='<p>Noted! 📝</p>';window.lbRefresh&&lbRefresh()});
+window.LB={get(){const rows=Object.entries(tb).map(([k,v])=>[k,v.done,v.done+' done · '+v.sips+' sip'+(v.sips===1?'':'s')+(v.passes?' · '+v.passes+' passed':'')]).sort((a,b)=>b[1]-a[1]||b[2].localeCompare(a[2]));
+  return{sections:[{title:'Truths and dares done',rows,empty:'Add names with 👥 Players, then after each card tap whether they did it or drank.'}],canReset:rows.length>0}},reset(){tb={};marked='';tbSave();render()}};
+const pick=k=>{const done=S.cur&&S.up;if(PP.on()&&done)PP.next();if(done&&window.Sub)Sub.tick({reverse:PP.on()?()=>PP.reverse():null,skip:PP.on()?()=>PP.skip():null,drinks:S.mode==='full'});act({t:'draw',k})};PP.changed=render;
+$('bTruth').addEventListener('click',()=>pick('Truth'));
+$('bDare').addEventListener('click',()=>pick('Dare'));
+$('bDrink').addEventListener('click',()=>pick('Drink'));
+$('bSurprise').addEventListener('click',()=>pick('any'));
 $('bReset').addEventListener('click',()=>act({t:'reset'}));
 $('mFull').addEventListener('click',()=>act({t:'mode',m:'full'}));
 $('mTame').addEventListener('click',()=>act({t:'mode',m:'tame'}));
@@ -222,23 +341,23 @@ wireRoom('grablish-tod-');
 render();
 }
 </script>
-<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1,.brand h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:start}main>.card{grid-column:1;grid-row:1/span 5;min-height:calc(100dvh - 130px)}main>:not(.card){grid-column:2;margin-top:0}.picks{grid-template-columns:1fr}.btn{min-height:50px;padding:10px;font-size:20px}.card .t{font-size:clamp(22px,3.6vw,38px)}.card .k{font-size:34px}}</style>
+<style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1,.brand h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:start}main>.card{grid-column:1;grid-row:1/span 5;min-height:calc(100dvh - 130px)}main>:not(.card){grid-column:2;margin-top:0}.picks{grid-template-columns:1fr 1fr}.picks.three{grid-template-columns:1fr}.btn{min-height:50px;padding:10px;font-size:20px}.card .t{font-size:clamp(22px,3.6vw,38px)}.card .k{font-size:34px}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Truth or dare, lish!</h2><ol><li><span>Pick <b>Truth</b>, <b>Dare</b> or <b>Surprise</b>.</span></li><li><span>Tap the face-down card to flip it.</span></li><li><span>Do it, or take a sip instead. Sips, not shots, and water counts.</span></li><li><span><b>Full game</b> has the wild stuff. <b>Tame</b> keeps it sweet.</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Truth, Dare or Drink, lish!</h2><ol><li><span>Pick <b>Truth</b>, <b>Dare</b>, <b>Drink</b> or <b>Surprise</b>.</span></li><li><span>Tap the face-down card to flip it.</span></li><li><span>Do it, or take a sip instead. Sips, not shots, and water counts.</span></li><li><span><b>Full game</b> has the wild stuff. <b>Tame</b> keeps it sweet.</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -251,5 +370,34 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<style>@media (max-width:520px){header.top{flex-wrap:wrap;row-gap:10px}header.top .brand{flex:1 1 0;min-width:0}header.top .back{order:2}header.top .modes{order:3;width:100%}header.top .modes button{flex:1}}@media (max-width:360px){header.top .brand h1{font-size:16px!important}header.top .brand svg{width:30px;height:34px}}</style>
+<style>.brand h1 small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px;line-height:1.2}</style>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
+<style id="cardRatio">/* real playing-card shape: 5:7 portrait (63 x 88 mm) */
+.card{aspect-ratio:5/7;min-height:0!important;height:auto!important;width:min(100%,calc((100dvh - 420px) * 5 / 7),440px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:560px){.card{width:min(100%,calc((100dvh - 40px) * 5 / 7))!important}}
+</style>
 </body>
 </html>

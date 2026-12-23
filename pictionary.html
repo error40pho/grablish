@@ -3,18 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! Pictionary</title>
-<meta name="claude:search" content="A party Pictionary word app called Grab Lish. Pick Easy, Medium, Hard or Surprise, flip a face-down card to see the word to draw, then start a two-minute timer. Colour-coded by difficulty, with no repeats until the deck runs out. Like a drawing game or charades word generator.">
+<title>Ms. Minx Plays… Pictionary</title>
+<meta name="claude:search" content="A party Pictionary word app called Ms. Minx Plays. Pick Easy, Medium, Hard or Surprise, flip a face-down card to see the word to draw, then start a two-minute timer. Colour-coded by difficulty, with no repeats until the deck runs out. Like a drawing game or charades word generator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--easy:#2E7D4F;--medium:#F2B33D;--hard:#B3164F}
+:root{color-scheme:dark;--bg:#2B0609;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--easy:#7B2D6B;--medium:#F07C8E;--hard:#8C0F3C}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,.card p,.btn,.timer{font-family:'Fredoka',Arial,sans-serif}
+h1,.card p,.btn,.timer{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button{font:inherit;cursor:pointer}
 button:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.pp{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.ppRow{display:flex;gap:8px;flex-wrap:wrap}
+.ppBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;cursor:pointer}
+.ppPanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.ppPanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
+.ppPanel textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;font:16px 'Nunito Sans',Arial,sans-serif;padding:10px;box-sizing:border-box}
+.ppPanel .ppGo{margin-top:10px;border:0;border-radius:14px;padding:10px 18px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609;font-size:16px;cursor:pointer}
+.passTo{text-align:center;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:20px;font-weight:600;color:#F4F1E8;margin:14px 0 0}
+.passTo:empty{display:none}
+.passTo b{color:#F07C8E}
+</style>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+.guess{text-align:center;margin:12px 0 0}.guess p{margin:0 0 8px;color:#EAD7CF;font-weight:700}.guess div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.guess button{border:1px solid #7A2A33;background:#420B12;color:#F4F1E8;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:16px;cursor:pointer}.guess button.no{background:none;color:#EAD7CF}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script src="sub.js"></script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
+<style>#card{position:relative}#card[data-peek]{cursor:pointer}.peekHint{font-size:14px!important;opacity:.75;margin:10px 0 0!important;font-family:'Nunito Sans',Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.peekCover{display:none;position:absolute;inset:0;border-radius:inherit;background:#1C0305;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#F4EBDC;z-index:2}
+#card.hidden-word .peekCover{display:flex}#card.hidden-word>.l,#card.hidden-word>.t,#card.hidden-word>.peekHint{visibility:hidden}</style>
 </head>
 <body>
 <style>
@@ -23,35 +75,44 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-o
 .top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
 </style>
 <header class="top">
-<a href="index.html" aria-label="Grab Lish! home" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish! <small>Pictionary</small></h1>
+<a href="index.html" aria-label="Ms. Minx Plays home" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Pictionary</small></h1>
 </a>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
 
 <style>
 main{max-width:880px;margin:0 auto;padding:0 16px 32px}
-.card{border-radius:28px;min-height:min(52dvh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;background:#2B2640;color:var(--ink)}
+.card{border-radius:28px;min-height:min(52dvh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;background:#420B12;color:var(--ink)}
 .card.pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
 .card.flip{animation:flip .4s ease-in-out}
 @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.back{background:#1C0305 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%231C0305%22%2F%3E%3Cpath%20d%3D%22M0%200%20L28%2028%20M28%200%20L0%2028%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%224%203%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%200%20L28%2014%20M0%2014%20L14%2028%20M14%200%20L0%2014%20M28%2014%20L14%2028%22%20stroke%3D%22%239B5BD6%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%222%202.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");cursor:pointer}
 .card.back .t{font-size:clamp(22px,4vw,32px);color:var(--soft)}
 .card .l{font-family:'Nunito Sans',Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;margin:0 0 16px}
 .card .t{font-size:clamp(40px,9vw,88px);font-weight:600;line-height:1.05;margin:0}
-.card.easy{background:var(--easy)}.card.medium{background:var(--medium);color:#2A1E0F}.card.hard{background:var(--hard)}
+.card.easy{background:var(--easy)}.card.medium{background:var(--medium);color:#2A0A16}.card.hard{background:var(--hard)}
 .timer{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
 .timer b{font-size:40px;font-weight:600;min-width:3ch;text-align:center}
 .timer b.low{color:var(--pink)}
-.timer button{border:1px solid #4A4363;background:none;color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.timer button{border:1px solid #7A2A33;background:none;color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
 </style>
+<div class="pp"><div class="ppRow"><button id="ppBtn" class="ppBtn" aria-controls="ppPanel">👥 Players</button></div>
+<div class="ppPanel" id="ppPanel" hidden>
+<p>Playing on one phone? Add everyone’s names, one per line, and we’ll tell you who to pass the phone to. Leave it empty to skip.</p>
+<label for="ppNames" class="sr" style="position:absolute;left:-9999px">Player names</label>
+<textarea id="ppNames" autocomplete="off"></textarea>
+<button class="ppGo" id="ppSave">Save players</button>
+</div></div>
 <main>
 <section id="card" class="card" aria-live="polite">
 <p class="l">Ready?</p>
 <p class="t">Pick a level</p>
 </section>
+<p class="passTo" id="passTo" aria-live="polite"></p>
+<div class="guess" id="guess" hidden></div>
 <div class="timer">
 <b id="time">2:00</b>
 <button id="bTimer">Start timer</button>
@@ -60,10 +121,10 @@ main{max-width:880px;margin:0 auto;padding:0 16px 32px}
 <style>
 .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
 .btn{border:0;border-radius:20px;padding:16px 6px;font-size:22px;font-weight:600;min-height:64px}
-.btn.e{background:var(--easy);color:var(--ink)}.btn.m{background:var(--medium);color:#2A1E0F}.btn.h{background:var(--hard);color:var(--ink)}.btn.s{background:var(--ink);color:#1E1A2E}
+.btn.e{background:var(--easy);color:var(--ink)}.btn.m{background:var(--medium);color:#2A0A16}.btn.h{background:var(--hard);color:var(--ink)}.btn.s{background:var(--ink);color:#2B0609}
 .btn:active{transform:scale(.97)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:15px}
-.bar button{border:1px solid #4A4363;background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.bar button{border:1px solid #7A2A33;background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
 .hint{color:var(--soft);text-align:center;font-size:15px;margin:14px 0 0}
 @media(max-width:520px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.top h1{font-size:28px}}
 </style>
@@ -80,22 +141,44 @@ main{max-width:880px;margin:0 auto;padding:0 16px 32px}
 <p class="hint">Only the drawer looks when you flip. Then hide the screen and draw.</p>
 </main>
 
-<script id="data" type="application/json">[{"id": "w01", "l": "medium", "t": "Pyramid"}, {"id": "w02", "l": "medium", "t": "Peacock"}, {"id": "w03", "l": "easy", "t": "Penguin"}, {"id": "w04", "l": "medium", "t": "Hangover"}, {"id": "w05", "l": "easy", "t": "Ice cream"}, {"id": "w06", "l": "easy", "t": "Parrot"}, {"id": "w07", "l": "easy", "t": "Braai"}, {"id": "w08", "l": "easy", "t": "Pizza"}, {"id": "w09", "l": "medium", "t": "Mermaid"}, {"id": "w10", "l": "hard", "t": "Photosynthesis"}, {"id": "w11", "l": "hard", "t": "Déjà vu"}, {"id": "w12", "l": "easy", "t": "Crown"}, {"id": "w13", "l": "medium", "t": "Pole dancer"}, {"id": "w14", "l": "medium", "t": "Fire extinguisher"}, {"id": "w15", "l": "medium", "t": "Pillow fight"}, {"id": "w16", "l": "hard", "t": "Time travel"}, {"id": "w17", "l": "hard", "t": "Party animal"}, {"id": "w18", "l": "medium", "t": "Selfie stick"}, {"id": "w19", "l": "easy", "t": "Pumpkin"}, {"id": "w20", "l": "medium", "t": "Load shedding"}, {"id": "w21", "l": "medium", "t": "Paintbrush"}, {"id": "w22", "l": "easy", "t": "Lipstick"}, {"id": "w23", "l": "medium", "t": "Wedding cake"}, {"id": "w24", "l": "easy", "t": "Rainbow"}, {"id": "w25", "l": "medium", "t": "Parachute"}, {"id": "w26", "l": "easy", "t": "Umbrella"}, {"id": "w27", "l": "easy", "t": "Taxi"}, {"id": "w28", "l": "hard", "t": "Procrastination"}, {"id": "w29", "l": "hard", "t": "Paranoia"}, {"id": "w30", "l": "hard", "t": "Wi-Fi password"}, {"id": "w31", "l": "hard", "t": "Runway walk"}, {"id": "w32", "l": "easy", "t": "Disco ball"}, {"id": "w33", "l": "easy", "t": "Popcorn"}, {"id": "w34", "l": "hard", "t": "Gossip"}, {"id": "w35", "l": "easy", "t": "Pirate"}, {"id": "w36", "l": "hard", "t": "Jealousy"}, {"id": "w37", "l": "hard", "t": "Paparazzi"}, {"id": "w38", "l": "easy", "t": "Piano"}, {"id": "w39", "l": "medium", "t": "Pregnant"}, {"id": "w40", "l": "medium", "t": "Vending machine"}, {"id": "w41", "l": "hard", "t": "Pickpocket"}, {"id": "w42", "l": "medium", "t": "Passport"}, {"id": "w43", "l": "easy", "t": "Pineapple"}, {"id": "a1", "l": "hard", "t": "Nostalgia"}, {"id": "a2", "l": "hard", "t": "Karma"}, {"id": "a3", "l": "hard", "t": "Gaslighting"}, {"id": "a4", "l": "hard", "t": "Main character energy"}, {"id": "a5", "l": "hard", "t": "FOMO"}, {"id": "a6", "l": "hard", "t": "Ghosting"}, {"id": "a7", "l": "hard", "t": "Situationship"}, {"id": "a8", "l": "hard", "t": "Overthinking"}, {"id": "a9", "l": "hard", "t": "Awkward silence"}, {"id": "a10", "l": "hard", "t": "Second-hand embarrassment"}, {"id": "a11", "l": "hard", "t": "Writer’s block"}, {"id": "a12", "l": "hard", "t": "Love at first sight"}, {"id": "a13", "l": "hard", "t": "Peer pressure"}, {"id": "a14", "l": "hard", "t": "Red flag"}, {"id": "a15", "l": "hard", "t": "Gut feeling"}, {"id": "a16", "l": "hard", "t": "Serendipity"}, {"id": "a17", "l": "hard", "t": "Burnout"}, {"id": "a18", "l": "hard", "t": "Plot twist"}, {"id": "a19", "l": "medium", "t": "Brain freeze"}, {"id": "a20", "l": "medium", "t": "Beauty sleep"}, {"id": "a21", "l": "medium", "t": "Cold shoulder"}, {"id": "a22", "l": "medium", "t": "Butterflies in your stomach"}, {"id": "a23", "l": "medium", "t": "Daydream"}, {"id": "a24", "l": "medium", "t": "Sunday scaries"}, {"id": "a25", "l": "medium", "t": "Guilty pleasure"}, {"id": "a26", "l": "medium", "t": "Dramatic exit"}]</script>
+<script id="data" type="application/json">[{"id": "w01", "l": "medium", "t": "Pyramid"}, {"id": "w02", "l": "medium", "t": "Peacock"}, {"id": "w03", "l": "easy", "t": "Penguin"}, {"id": "w04", "l": "medium", "t": "Hangover"}, {"id": "w05", "l": "easy", "t": "Ice cream"}, {"id": "w06", "l": "easy", "t": "Parrot"}, {"id": "w07", "l": "easy", "t": "Braai"}, {"id": "w08", "l": "easy", "t": "Pizza"}, {"id": "w09", "l": "medium", "t": "Mermaid"}, {"id": "w10", "l": "hard", "t": "Photosynthesis"}, {"id": "w11", "l": "hard", "t": "Déjà vu"}, {"id": "w12", "l": "easy", "t": "Crown"}, {"id": "w13", "l": "medium", "t": "Pole dancer"}, {"id": "w14", "l": "medium", "t": "Fire extinguisher"}, {"id": "w15", "l": "medium", "t": "Pillow fight"}, {"id": "w16", "l": "hard", "t": "Time travel"}, {"id": "w17", "l": "hard", "t": "Party animal"}, {"id": "w18", "l": "medium", "t": "Selfie stick"}, {"id": "w19", "l": "easy", "t": "Pumpkin"}, {"id": "w20", "l": "medium", "t": "Load shedding"}, {"id": "w21", "l": "medium", "t": "Paintbrush"}, {"id": "w22", "l": "easy", "t": "Lipstick"}, {"id": "w23", "l": "medium", "t": "Wedding cake"}, {"id": "w24", "l": "easy", "t": "Rainbow"}, {"id": "w25", "l": "medium", "t": "Parachute"}, {"id": "w26", "l": "easy", "t": "Umbrella"}, {"id": "w27", "l": "easy", "t": "Taxi"}, {"id": "w28", "l": "hard", "t": "Procrastination"}, {"id": "w29", "l": "hard", "t": "Paranoia"}, {"id": "w30", "l": "hard", "t": "Wi-Fi password"}, {"id": "w31", "l": "hard", "t": "Runway walk"}, {"id": "w32", "l": "easy", "t": "Disco ball"}, {"id": "w33", "l": "easy", "t": "Popcorn"}, {"id": "w34", "l": "hard", "t": "Gossip"}, {"id": "w35", "l": "easy", "t": "Pirate"}, {"id": "w36", "l": "hard", "t": "Jealousy"}, {"id": "w37", "l": "hard", "t": "Paparazzi"}, {"id": "w38", "l": "easy", "t": "Piano"}, {"id": "w39", "l": "medium", "t": "Pregnant"}, {"id": "w40", "l": "medium", "t": "Vending machine"}, {"id": "w41", "l": "hard", "t": "Pickpocket"}, {"id": "w42", "l": "medium", "t": "Passport"}, {"id": "w43", "l": "easy", "t": "Pineapple"}, {"id": "a1", "l": "hard", "t": "Nostalgia"}, {"id": "a2", "l": "hard", "t": "Karma"}, {"id": "a3", "l": "hard", "t": "Gaslighting"}, {"id": "a4", "l": "hard", "t": "Main character energy"}, {"id": "a5", "l": "hard", "t": "FOMO"}, {"id": "a6", "l": "hard", "t": "Ghosting"}, {"id": "a7", "l": "hard", "t": "Situationship"}, {"id": "a8", "l": "hard", "t": "Overthinking"}, {"id": "a9", "l": "hard", "t": "Awkward silence"}, {"id": "a10", "l": "hard", "t": "Second-hand embarrassment"}, {"id": "a11", "l": "hard", "t": "Writer’s block"}, {"id": "a12", "l": "hard", "t": "Love at first sight"}, {"id": "a13", "l": "hard", "t": "Peer pressure"}, {"id": "a14", "l": "hard", "t": "Red flag"}, {"id": "a15", "l": "hard", "t": "Gut feeling"}, {"id": "a16", "l": "hard", "t": "Serendipity"}, {"id": "a17", "l": "hard", "t": "Burnout"}, {"id": "a18", "l": "hard", "t": "Plot twist"}, {"id": "a19", "l": "medium", "t": "Brain freeze"}, {"id": "a20", "l": "medium", "t": "Beauty sleep"}, {"id": "a21", "l": "medium", "t": "Cold shoulder"}, {"id": "a22", "l": "medium", "t": "Butterflies in your stomach"}, {"id": "a23", "l": "medium", "t": "Daydream"}, {"id": "a24", "l": "medium", "t": "Sunday scaries"}, {"id": "a25", "l": "medium", "t": "Guilty pleasure"}, {"id": "a26", "l": "medium", "t": "Dramatic exit"}, {"id": "w44", "l": "easy", "t": "Sun"}, {"id": "w45", "l": "easy", "t": "Moon"}, {"id": "w46", "l": "easy", "t": "Star"}, {"id": "w47", "l": "easy", "t": "Cloud"}, {"id": "w48", "l": "easy", "t": "Cat"}, {"id": "w49", "l": "easy", "t": "Dog"}, {"id": "w50", "l": "easy", "t": "Fish"}, {"id": "w51", "l": "easy", "t": "Snake"}, {"id": "w52", "l": "easy", "t": "Spider"}, {"id": "w53", "l": "easy", "t": "Banana"}, {"id": "w54", "l": "easy", "t": "Apple"}, {"id": "w55", "l": "easy", "t": "Car"}, {"id": "w56", "l": "easy", "t": "Bus"}, {"id": "w57", "l": "easy", "t": "Bicycle"}, {"id": "w58", "l": "easy", "t": "Boat"}, {"id": "w59", "l": "easy", "t": "Plane"}, {"id": "w60", "l": "easy", "t": "House"}, {"id": "w61", "l": "easy", "t": "Tree"}, {"id": "w62", "l": "easy", "t": "Flower"}, {"id": "w63", "l": "easy", "t": "Heart"}, {"id": "w64", "l": "easy", "t": "Sunglasses"}, {"id": "w65", "l": "easy", "t": "Hat"}, {"id": "w66", "l": "easy", "t": "Shoe"}, {"id": "w67", "l": "easy", "t": "Sock"}, {"id": "w68", "l": "easy", "t": "Key"}, {"id": "w69", "l": "easy", "t": "Lock"}, {"id": "w70", "l": "easy", "t": "Clock"}, {"id": "w71", "l": "easy", "t": "Phone"}, {"id": "w72", "l": "easy", "t": "Camera"}, {"id": "w73", "l": "easy", "t": "Book"}, {"id": "w74", "l": "easy", "t": "Pencil"}, {"id": "w75", "l": "easy", "t": "Cup"}, {"id": "w76", "l": "easy", "t": "Candle"}, {"id": "w77", "l": "easy", "t": "Cake"}, {"id": "w78", "l": "easy", "t": "Balloon"}, {"id": "w79", "l": "easy", "t": "Kite"}, {"id": "w80", "l": "easy", "t": "Ladder"}, {"id": "w81", "l": "easy", "t": "Chair"}, {"id": "w82", "l": "easy", "t": "Bed"}, {"id": "w83", "l": "easy", "t": "Door"}, {"id": "w84", "l": "easy", "t": "Window"}, {"id": "w85", "l": "easy", "t": "Lightbulb"}, {"id": "w86", "l": "easy", "t": "Rocket"}, {"id": "w87", "l": "easy", "t": "Lips"}, {"id": "w88", "l": "easy", "t": "Eye"}, {"id": "w89", "l": "easy", "t": "Nose"}, {"id": "w90", "l": "easy", "t": "Ear"}, {"id": "w91", "l": "easy", "t": "Hand"}, {"id": "w92", "l": "easy", "t": "Foot"}, {"id": "w93", "l": "easy", "t": "Egg"}, {"id": "w94", "l": "easy", "t": "Mushroom"}, {"id": "w95", "l": "easy", "t": "Cactus"}, {"id": "w96", "l": "easy", "t": "Anchor"}, {"id": "w97", "l": "easy", "t": "Guitar"}, {"id": "w98", "l": "easy", "t": "Drum"}, {"id": "w99", "l": "easy", "t": "Bell"}, {"id": "w100", "l": "easy", "t": "Fork"}, {"id": "w101", "l": "easy", "t": "Spoon"}, {"id": "w102", "l": "easy", "t": "Toothbrush"}, {"id": "w103", "l": "easy", "t": "Mirror"}, {"id": "w104", "l": "easy", "t": "Scissors"}, {"id": "w105", "l": "easy", "t": "Glasses"}, {"id": "w106", "l": "easy", "t": "Bow tie"}, {"id": "w107", "l": "easy", "t": "Dress"}, {"id": "w108", "l": "easy", "t": "Snail"}, {"id": "w109", "l": "easy", "t": "Frog"}, {"id": "w110", "l": "easy", "t": "Owl"}, {"id": "w111", "l": "easy", "t": "Bee"}, {"id": "w112", "l": "easy", "t": "Butterfly"}, {"id": "w113", "l": "easy", "t": "Octopus"}, {"id": "w114", "l": "easy", "t": "Whale"}, {"id": "w115", "l": "easy", "t": "Giraffe"}, {"id": "w116", "l": "easy", "t": "Elephant"}, {"id": "w117", "l": "medium", "t": "Volcano"}, {"id": "w118", "l": "medium", "t": "Lighthouse"}, {"id": "w119", "l": "medium", "t": "Castle"}, {"id": "w120", "l": "medium", "t": "Bridge"}, {"id": "w121", "l": "medium", "t": "Roller coaster"}, {"id": "w122", "l": "medium", "t": "Hot air balloon"}, {"id": "w123", "l": "medium", "t": "Ferris wheel"}, {"id": "w124", "l": "medium", "t": "Dragon"}, {"id": "w125", "l": "medium", "t": "Unicorn"}, {"id": "w126", "l": "medium", "t": "Vampire"}, {"id": "w127", "l": "medium", "t": "Pirate ship"}, {"id": "w128", "l": "medium", "t": "Treasure map"}, {"id": "w129", "l": "medium", "t": "Spaceship"}, {"id": "w130", "l": "medium", "t": "Alien"}, {"id": "w131", "l": "medium", "t": "Astronaut"}, {"id": "w132", "l": "medium", "t": "Scuba diver"}, {"id": "w133", "l": "medium", "t": "Skateboarder"}, {"id": "w134", "l": "medium", "t": "Surfer"}, {"id": "w135", "l": "medium", "t": "Ballerina"}, {"id": "w136", "l": "medium", "t": "DJ"}, {"id": "w137", "l": "medium", "t": "Shopping trolley"}, {"id": "w138", "l": "medium", "t": "Traffic light"}, {"id": "w139", "l": "medium", "t": "Train"}, {"id": "w140", "l": "medium", "t": "Helicopter"}, {"id": "w141", "l": "medium", "t": "Submarine"}, {"id": "w142", "l": "medium", "t": "Tent"}, {"id": "w143", "l": "medium", "t": "Campfire"}, {"id": "w144", "l": "medium", "t": "Picnic"}, {"id": "w145", "l": "medium", "t": "Sandcastle"}, {"id": "w146", "l": "medium", "t": "Fishing"}, {"id": "w147", "l": "medium", "t": "Yoga"}, {"id": "w148", "l": "medium", "t": "Boxing"}, {"id": "w149", "l": "medium", "t": "Tennis"}, {"id": "w150", "l": "medium", "t": "Basketball"}, {"id": "w151", "l": "medium", "t": "Soccer"}, {"id": "w152", "l": "medium", "t": "Swimming pool"}, {"id": "w153", "l": "medium", "t": "Bathtub"}, {"id": "w154", "l": "medium", "t": "Shower"}, {"id": "w155", "l": "medium", "t": "Nail polish"}, {"id": "w156", "l": "medium", "t": "High heels"}, {"id": "w157", "l": "medium", "t": "Wig"}, {"id": "w158", "l": "medium", "t": "Tattoo"}, {"id": "w159", "l": "medium", "t": "Fireworks"}, {"id": "w160", "l": "medium", "t": "Graduation cap"}, {"id": "w161", "l": "medium", "t": "Piñata"}, {"id": "w162", "l": "medium", "t": "Crystal ball"}, {"id": "w163", "l": "medium", "t": "Magic wand"}, {"id": "w164", "l": "medium", "t": "Broomstick"}, {"id": "w165", "l": "medium", "t": "Haunted house"}, {"id": "w166", "l": "medium", "t": "Zombie"}, {"id": "w167", "l": "medium", "t": "Ghost"}, {"id": "w168", "l": "medium", "t": "Eiffel Tower"}, {"id": "w169", "l": "medium", "t": "Statue of Liberty"}, {"id": "w170", "l": "medium", "t": "Table Mountain"}, {"id": "w171", "l": "medium", "t": "Leaning Tower of Pisa"}, {"id": "w172", "l": "medium", "t": "Great Wall of China"}, {"id": "w173", "l": "medium", "t": "Taj Mahal"}, {"id": "w174", "l": "medium", "t": "Kangaroo"}, {"id": "w175", "l": "medium", "t": "Panda"}, {"id": "w176", "l": "medium", "t": "Sloth"}, {"id": "w177", "l": "medium", "t": "Flamingo"}, {"id": "w178", "l": "medium", "t": "Snowman"}, {"id": "w179", "l": "medium", "t": "Thunderstorm"}, {"id": "w180", "l": "medium", "t": "Tornado"}, {"id": "w181", "l": "medium", "t": "Mountain"}, {"id": "w182", "l": "medium", "t": "Island"}, {"id": "w183", "l": "medium", "t": "Desert"}, {"id": "w184", "l": "medium", "t": "Jungle"}, {"id": "w185", "l": "hard", "t": "Freedom"}, {"id": "w186", "l": "hard", "t": "Gravity"}, {"id": "w187", "l": "hard", "t": "Echo"}, {"id": "w188", "l": "hard", "t": "Wi-Fi"}, {"id": "w189", "l": "hard", "t": "Insomnia"}, {"id": "w190", "l": "hard", "t": "Jet lag"}, {"id": "w191", "l": "hard", "t": "Confidence"}, {"id": "w192", "l": "hard", "t": "Drama queen"}, {"id": "w193", "l": "hard", "t": "Glow up"}, {"id": "w194", "l": "hard", "t": "Clapback"}, {"id": "w195", "l": "hard", "t": "Bad hair day"}, {"id": "w196", "l": "hard", "t": "Monday blues"}, {"id": "w197", "l": "hard", "t": "Pins and needles"}, {"id": "w198", "l": "hard", "t": "Hiccups"}, {"id": "w199", "l": "hard", "t": "Sneeze"}, {"id": "w200", "l": "hard", "t": "Yawn"}, {"id": "w201", "l": "hard", "t": "Heartbreak"}, {"id": "w202", "l": "hard", "t": "Crush"}, {"id": "w203", "l": "hard", "t": "Secret"}, {"id": "w204", "l": "hard", "t": "Surprise party"}, {"id": "w205", "l": "hard", "t": "Small talk"}, {"id": "w206", "l": "hard", "t": "Inside joke"}, {"id": "w207", "l": "hard", "t": "Awkward hug"}, {"id": "w208", "l": "hard", "t": "Photobomb"}, {"id": "w209", "l": "hard", "t": "Soft launch"}, {"id": "w210", "l": "hard", "t": "Left on read"}, {"id": "w211", "l": "hard", "t": "Voice note"}, {"id": "w212", "l": "hard", "t": "Group chat"}, {"id": "w213", "l": "hard", "t": "Delulu"}, {"id": "w214", "l": "hard", "t": "Rizz"}, {"id": "w215", "l": "hard", "t": "Ick"}, {"id": "w216", "l": "hard", "t": "Midlife crisis"}, {"id": "w217", "l": "hard", "t": "Beginner's luck"}, {"id": "w218", "l": "hard", "t": "Cold feet"}, {"id": "w219", "l": "hard", "t": "Sweet tooth"}, {"id": "w220", "l": "hard", "t": "Night owl"}, {"id": "w221", "l": "hard", "t": "Early bird"}, {"id": "w222", "l": "hard", "t": "Comfort zone"}, {"id": "w223", "l": "hard", "t": "Road rage"}, {"id": "w224", "l": "hard", "t": "Stage fright"}, {"id": "w225", "l": "hard", "t": "Writer's block"}, {"id": "w226", "l": "hard", "t": "Wanderlust"}]</script>
+<script>
+const PP=(()=>{const G=(location.pathname.split('/').pop()||'g').replace('.html','');let t=0,dir=1;
+try{t=+(localStorage.getItem('grablish-turn-'+G)||0);dir=+(localStorage.getItem('grablish-dir-'+G)||1)||1}catch(e){}
+const N=()=>{const n=Roster.inGame(G);return(window.SUB_ROT&&window.Sub&&Sub.cfg().turns&&n.length)?n.concat([Sub.NAME]):n},esc=Roster.esc;
+const lab=n=>(window.Sub&&Sub.is(n))?Sub.label():Roster.label(n);
+const sv=()=>{try{localStorage.setItem('grablish-turn-'+G,String(t));localStorage.setItem('grablish-dir-'+G,String(dir))}catch(e){}};
+const at=i=>{const n=N();return n.length?n[((i%n.length)+n.length)%n.length]:''};
+const P={raw:()=>at(t),all:()=>N(),on:()=>N().length>1&&!(typeof Room!=='undefined'&&Room.code),cur:()=>esc(lab(at(t))),nxt:()=>esc(lab(at(t+dir))),
+ next(){const l=N().length;if(l){t=(((t+dir)%l)+l)%l;sv()}},reverse(){dir=-dir;sv();P.changed()},skip(){P.next();P.changed()},changed:()=>{}};
+const btn=document.getElementById('ppBtn'),pan=document.getElementById('ppPanel');
+const label=()=>{const n=Roster.inGame(G).length;btn.textContent=n>1?'👥 '+n+' playing':'👥 Players';btn.setAttribute('aria-expanded',String(!pan.hidden))};
+btn.addEventListener('click',()=>{pan.hidden=!pan.hidden;label()});
+Roster.chips(pan,{game:G,title:'Who’s playing? (for pass the phone)',onChange:()=>{label();P.changed()}});
+Roster.on(()=>{label();P.changed()});
+label();return P})();
+</script>
 <script>
 {
 const ALL=JSON.parse(document.getElementById('data').textContent);
 const LEVEL={easy:'Easy',medium:'Medium',hard:'Hard'};
-const LOGO='<svg width="96" height="106" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>';
+const LOGO='<svg width="96" height="96"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>';
 const $=id=>document.getElementById(id);
-let used=[],pending=null,timer=null,secs=120;
+let used=[],pending=null,timer=null,secs=120,shown=false,drawer='',board={};
+try{board=JSON.parse(localStorage.getItem('grablish-pic-board')||'{}')}catch(e){}
+function saveBoard(){try{localStorage.setItem('grablish-pic-board',JSON.stringify(board))}catch(e){}}
+function guessUI(){const g=$('guess');if(!PP.on()||!shown||!drawer){g.hidden=true;return}
+  const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  g.hidden=false;g.innerHTML='<p>Who guessed it?</p><div>'+PP.all().filter(n=>n!==drawer).map(n=>'<button data-n="'+e(n)+'">'+e(n)+'</button>').join('')+'<button class="no" data-n="">Nobody</button></div>'}
+function pt(n,k){const b=board[n]||(board[n]={guessed:0,drawn:0});b[k]++}
 try{used=JSON.parse(localStorage.getItem('grablish-pic')||'[]')}catch(e){}
 function save(){try{localStorage.setItem('grablish-pic',JSON.stringify(used))}catch(e){}}
 function left(){$('left').textContent=ALL.filter(c=>!used.includes(c.id)).length+' of '+ALL.length+' words left'}
-function card(cls){const el=$('card');el.className='card';void el.offsetWidth;el.className='card '+cls;return el}
+function card(cls){const el=$('card');delete el.dataset.peek;el.className='card';void el.offsetWidth;el.className='card '+cls;return el}
 function showBack(){
   const el=card('pop back');
   el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Face-down card. Tap to flip.');
-  el.innerHTML=LOGO+'<p class="t">Tap to flip</p>';
+  el.innerHTML=LOGO+'<p class="t">'+(PP.on()?PP.cur()+', only you look!<br>Tap to flip':'Tap to flip')+'</p>';$('passTo').innerHTML='';
 }
 function flip(){
   if(!pending)return;
@@ -104,24 +187,34 @@ function flip(){
   el.removeAttribute('role');el.removeAttribute('aria-label');el.tabIndex=-1;
   el.innerHTML='';
   [['l',LEVEL[c.l]],['t',c.t]].forEach(([cl,tx])=>{const p=document.createElement('p');p.className=cl;p.textContent=tx;el.appendChild(p)});
+  const hp=document.createElement('p');hp.className='peekHint';hp.textContent='🙈 Tap to hide';el.appendChild(hp);
+  const cv=document.createElement('div');cv.className='peekCover';cv.innerHTML=LOGO+'<p class="t">🤫 Word hidden</p><p class="peekHint">Tap to reveal</p>';el.appendChild(cv);
+  el.dataset.peek='1';el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Your word. Tap to hide it, tap again to see it.');
+  shown=true;drawer=PP.on()?PP.raw():'';guessUI();$('passTo').innerHTML=PP.on()?'Done drawing? Pass the phone to <b>'+PP.nxt()+'</b>':'';
 }
 function draw(level){
   const p=ALL.filter(c=>level==='any'||c.l===level);
   let fresh=p.filter(c=>!used.includes(c.id));
   if(!fresh.length){used=used.filter(id=>!p.some(c=>c.id===id));fresh=p}
   const c=fresh[Math.floor(Math.random()*fresh.length)];
+  if(shown&&window.Sub)Sub.tick({reverse:PP.on()?()=>PP.reverse():null,skip:PP.on()?()=>{PP.next()}:null});if(PP.on()&&shown)PP.next();shown=false;drawer='';$('guess').hidden=true;
   used.push(c.id);save();pending=c;stop(true);showBack();left();
 }
+function idle(){if(pending||shown)return;$('passTo').innerHTML=PP.on()?'<b>'+PP.cur()+'</b>’s turn to draw. Pass them the phone, then pick a level.':''}
+PP.changed=()=>{if(shown){$('passTo').innerHTML=PP.on()?'Done drawing? Pass the phone to <b>'+PP.nxt()+'</b>':''}else if(pending)showBack();else idle()};idle();
+$('guess').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.n){pt(b.dataset.n,'guessed');pt(drawer,'drawn');saveBoard();stop(false)}$('guess').innerHTML='<p>'+(b.dataset.n?'🎉 Point to '+b.textContent+' and '+drawer+'!':'No points this time.')+'</p>';window.lbRefresh&&lbRefresh()});
+window.LB={get(){const rows=Object.entries(board).map(([k,v])=>[k,v.guessed+v.drawn,v.guessed+' guessed · '+v.drawn+' drawn']).sort((a,b)=>b[1]-a[1]);
+  return{sections:[{title:'',rows,empty:'Add names with 👥 Players. After each drawing, tap who guessed it: the guesser and the drawer both get a point.'}],canReset:rows.length>0}},reset(){board={};saveBoard()}};
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function stop(reset){clearInterval(timer);timer=null;$('bTimer').textContent='Start timer';if(reset){secs=120;$('time').textContent=fmt(secs);$('time').className=''}}
 $('bTimer').addEventListener('click',()=>{
   if(timer){stop(false);return}
   if(secs<=0)secs=120;
   $('bTimer').textContent='Pause';
-  timer=setInterval(()=>{secs--;$('time').textContent=secs>0?fmt(secs):'Time’s up!';$('time').className=secs<=10?'low':'';if(secs<=0)stop(false)},1000);
+  timer=setInterval(()=>{secs--;$('time').textContent=secs>0?fmt(secs):'Time’s up!';$('time').className=secs<=10?'low':'';if(secs<=0){stop(false);endBeep()}else if(secs<=3)tickBeep()},1000);
 });
-$('card').addEventListener('click',flip);
-$('card').addEventListener('keydown',e=>{if(pending&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip()}});
+$('card').addEventListener('click',()=>{const el=$('card');if(!pending&&shown&&el.dataset.peek){el.classList.toggle('hidden-word');el.setAttribute('aria-label',el.classList.contains('hidden-word')?'Word hidden. Tap to reveal it.':'Your word. Tap to hide it.');return}flip()});
+$('card').addEventListener('keydown',e=>{if((pending||(shown&&$('card').dataset.peek))&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('card').click()}});
 $('bEasy').addEventListener('click',()=>draw('easy'));
 $('bMedium').addEventListener('click',()=>draw('medium'));
 $('bHard').addEventListener('click',()=>draw('hard'));
@@ -133,20 +226,20 @@ left();
 <style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1,.brand h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:start}main>.card{grid-column:1;grid-row:1/span 5;min-height:calc(100dvh - 90px)}main>:not(.card){grid-column:2;margin-top:0}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{min-height:50px;padding:10px}.timer{justify-content:flex-start}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Pictionary, lish!</h2><ol><li><span>Pick a level, or <b>Surprise</b>.</span></li><li><span>Only the drawer flips the card. No peeking!</span></li><li><span>Start the 2-minute timer and draw. No letters, no numbers.</span></li><li><span>Your team shouts guesses until someone gets it.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Pictionary, lish!</h2><ol><li><span>Pick a level, or <b>Surprise</b>.</span></li><li><span>Only the drawer flips the card. No peeking!</span></li><li><span>Start the 2-minute timer and draw. No letters, no numbers.</span></li><li><span>Your team shouts guesses until someone gets it.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -159,5 +252,32 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
+<style id="cardRatio">/* real playing-card shape: 5:7 portrait (63 x 88 mm) */
+.card{aspect-ratio:5/7;min-height:0!important;height:auto!important;width:min(100%,calc((100dvh - 420px) * 5 / 7),440px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:560px){.card{width:min(100%,calc((100dvh - 40px) * 5 / 7))!important}}
+</style>
 </body>
 </html>

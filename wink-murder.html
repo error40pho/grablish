@@ -3,20 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! Oh My God, The Killer!</title>
-<meta name="claude:search" content="A party role dealer for Wink Murder called Grab Lish: Oh My God, The Killer! Enter the players and pass the phone so each person privately flips a card to see if they are the Killer, the Detective or a Guest. The killer winks to kill, the detective must catch them. Optional room code lets every player see their own role on their own phone. Like Murder in the Dark or Mafia.">
+<title>Ms. Minx Plays… Oh My God, The Killer!</title>
+<meta name="claude:search" content="A party role dealer for Wink Murder called Ms. Minx Plays: Oh My God, The Killer! Enter the players and pass the phone so each person privately flips a card to see if they are the Killer, the Detective or a Civilian. The killer winks to kill, the detective must catch them. Optional room code lets every player see their own role on their own phone. Like Murder in the Dark or Mafia.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--killer:#B3164F;--detective:#F2B33D;--guest:#2F5FB8}
+:root{color-scheme:dark;--bg:#2B0609;--panel:#420B12;--line:#7A2A33;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--killer:#8C0F3C;--detective:#F07C8E;--guest:#5E2A8C}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,h2,.big,.btn,.card p{font-family:'Fredoka',Arial,sans-serif}
+h1,h2,.big,.btn,.card p{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.gt{background:#420B12;border-radius:18px;padding:12px 14px;margin-top:14px;text-align:left}
+.gt[hidden]{display:none}
+.gtHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#EAD7CF;font-weight:700}
+.gtTime{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:30px;font-weight:600;color:#F4F1E8;font-variant-numeric:tabular-nums}
+.gtTime.low{color:#F07C8E}
+.gtRow{display:flex;gap:8px;flex-wrap:wrap}
+.gtRow button{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.gtRow button[aria-pressed=true]{background:#7A2A33}
+.gtRow .gtGo{background:#F4EBDC;border-color:#F4EBDC;color:#2B0609}
+</style>
+<script>
+function GT(el,presets,label){let total=presets[0],left=total,iv=null;
+const f=s=>s<60?s+'s':(s/60)+' min';
+el.innerHTML='<div class="gtHead"><span>⏱ '+label+'</span><b class="gtTime" aria-live="off"></b></div><div class="gtRow">'+presets.map(s=>'<button class="gtP" data-s="'+s+'">'+f(s)+'</button>').join('')+'<button class="gtGo">Start</button><button class="gtR">Reset</button></div>';
+const t=el.querySelector('.gtTime'),go=el.querySelector('.gtGo');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const draw=()=>{t.textContent=left>0?fmt(left):'Time!';t.classList.toggle('low',left<=10);el.querySelectorAll('.gtP').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===total)))};
+const stop=()=>{clearInterval(iv);iv=null;go.textContent='Start'};
+const ding=()=>{try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.2);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.22)})}catch(e){}};
+go.onclick=()=>{if(iv){stop();return}if(left<=0)left=total;go.textContent='Pause';iv=setInterval(()=>{left--;draw();if(left<=0){stop();endBeep()}else if(left<=3)tickBeep()},1000)};
+el.querySelector('.gtR').onclick=()=>{stop();left=total;draw()};
+el.querySelectorAll('.gtP').forEach(b=>b.onclick=()=>{stop();total=left=+b.dataset.s;draw()});
+draw();return{reset(){stop();left=total;draw()}}}
+</script>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script>try{const m=Roster.me();if(m&&!localStorage.getItem("grablish-wm-me"))localStorage.setItem("grablish-wm-me",m)}catch(e){}</script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
 </head>
 <body>
 <style>
@@ -26,21 +87,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .top small{font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--pink);display:block;letter-spacing:1px}
 </style>
 <header class="top">
-<a class="brand" href="index.html" aria-label="Grab Lish! home">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish! <small>Oh My God, The Killer!</small></h1>
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Oh My God, The Killer!</small></h1>
 </a>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
 <style>
 .room{max-width:880px;margin:0 auto;padding:0 16px 8px}
-.roomBtn{border:1px solid #4A4363;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
-.roompanel{background:#2B2640;border-radius:18px;padding:14px 16px;margin-top:10px}
-.roompanel p{margin:0 0 10px;color:#C9C3DA;font-size:15px}
+.roomBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
 .rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#E8457A;color:#1E1A2E}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609}
 .rrow button.alt{background:#F4F1E8}
-.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #4A4363;background:#16132A;color:#F4F1E8;min-height:44px}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;min-height:44px}
 .rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
 </style>
 <div class="room">
@@ -66,22 +127,22 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 h2{font-size:28px;margin:0 0 6px;font-weight:600}
 .muted{color:var(--soft);margin:0 0 14px}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
-textarea,input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+textarea,input,select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1C0305;color:var(--ink);min-height:44px}
 textarea{min-height:140px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
 .row>*{flex:1 1 160px}
-.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#1E1A2E}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#2B0609}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
 .btn:disabled{opacity:.45;cursor:default}
 .card{border-radius:28px;min-height:min(56dvh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;background:var(--panel)}
-.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.back{background:#1C0305 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%231C0305%22%2F%3E%3Cpath%20d%3D%22M0%200%20L28%2028%20M28%200%20L0%2028%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%224%203%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%200%20L28%2014%20M0%2014%20L14%2028%20M14%200%20L0%2014%20M28%2014%20L14%2028%22%20stroke%3D%22%239B5BD6%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%222%202.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");cursor:pointer}
 .card.flip{animation:flip .4s ease-in-out}
 @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .card .who{font-size:clamp(26px,5vw,40px);font-weight:600;margin:0}
 .card .sub{font-family:'Nunito Sans',Arial,sans-serif;color:var(--soft);font-size:17px;margin:8px 0 0}
 .card .role{font-size:clamp(48px,11vw,96px);font-weight:700;line-height:1;margin:6px 0 10px}
 .card .txt{font-family:'Nunito Sans',Arial,sans-serif;font-size:18px;max-width:520px;margin:0}
-.card.killer{background:var(--killer)}.card.guest{background:var(--guest)}.card.detective{background:var(--detective);color:#2A1E0F}.card.detective .txt,.card.detective .who{color:#2A1E0F}
+.card.killer{background:var(--killer)}.card.guest{background:var(--guest)}.card.detective{background:var(--detective);color:#2A0A16}.card.detective .txt,.card.detective .who{color:#2A0A16}
 .icon{width:110px;height:80px}
 .prog{color:var(--soft);text-align:center;margin:12px 0 0}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
@@ -95,9 +156,10 @@ textarea{min-height:140px;resize:vertical}
 
 <section id="setup" class="panel">
 <h2>Who’s playing?</h2>
-<p class="muted" id="setupNote">Add everyone’s name, one per line. With 4 or more players, one person is also the Detective.</p>
-<label for="names">Players</label>
-<textarea id="names"></textarea>
+<p class="muted" id="setupNote">Everyone’s in by default. One person is the Detective.</p>
+<div id="rcPick"></div>
+<label for="names" hidden>Players</label>
+<textarea id="names" hidden></textarea>
 <div class="row">
 <div><label for="nChasers">Killers</label><input id="nChasers" type="number" min="1" value="1" inputmode="numeric"></div>
 <button class="btn" id="deal">Deal secret roles</button>
@@ -113,6 +175,8 @@ textarea{min-height:140px;resize:vertical}
 <button class="btn ghost" id="again">Deal again</button>
 <button class="btn ghost" id="edit">Change players</button>
 </div>
+<div class="gt" id="kTools" hidden><div class="gtHead"><span>🔍 Detective guesses</span><b class="gtTime" id="kLeft"></b></div><div class="gtRow"><button id="kWrong">Wrong guess</button><button id="kCaught">Caught the Killer!</button><button id="kReset">Reset</button></div><p class="passTo" id="kMsg" aria-live="polite" style="text-align:left"></p></div>
+<div class="gt" id="kTimer" hidden></div>
 <ul class="list" id="all" hidden></ul>
 </section>
 </main>
@@ -184,8 +248,8 @@ function wireRoom(prefix){
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FISH='<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><path d="M10 40 Q40 6 78 40 Q40 74 10 40Z" fill="#F4F1E8"/><path d="M76 40 L104 18 L104 62Z" fill="#F4F1E8"/><circle cx="30" cy="36" r="5" fill="#2F5FB8"/></svg>';
-const CHASER='<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><path d="M8 40 Q46 0 84 40 Q46 80 8 40Z" fill="#F4F1E8"/><path d="M82 40 L106 16 L106 64Z" fill="#F4F1E8"/><path d="M20 46 L28 38 L36 46 L44 38 L52 46 L60 38 L68 46" fill="none" stroke="#B3164F" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="30" r="5" fill="#B3164F"/></svg>';
+const FISH='<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><path d="M10 40 Q40 6 78 40 Q40 74 10 40Z" fill="#F4F1E8"/><path d="M76 40 L104 18 L104 62Z" fill="#F4F1E8"/><circle cx="30" cy="36" r="5" fill="#5E2A8C"/></svg>';
+const CHASER='<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><path d="M8 40 Q46 0 84 40 Q46 80 8 40Z" fill="#F4F1E8"/><path d="M82 40 L106 16 L106 64Z" fill="#F4F1E8"/><path d="M20 46 L28 38 L36 46 L44 38 L52 46 L60 38 L68 46" fill="none" stroke="#8C0F3C" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="30" r="5" fill="#8C0F3C"/></svg>';
 let S={names:'',n:1,roles:{},order:[],idx:0,up:false,all:false,stage:'setup'},solo=null,me='',last='',myUp=false;
 try{const s=JSON.parse(localStorage.getItem('grablish-wm'));if(s&&s.stage)S=Object.assign(S,s)}catch(e){}
 try{me=localStorage.getItem('grablish-wm-me')||''}catch(e){}
@@ -199,7 +263,7 @@ window.apply=a=>{
   if(a.t==='setup'){S.names=a.names;S.n=a.n}
   else if(a.t==='deal'){
     const p=list();if(p.length<3)return;
-    const det=p.length>=4?1:0,n=Math.max(1,Math.min(S.n,p.length-1-det));
+    const det=1,n=Math.max(1,Math.min(S.n,p.length-1-det));
     const sh=p.slice().sort(()=>Math.random()-.5);
     S.roles={};sh.forEach((x,i)=>S.roles[x]=i<n?'killer':(i<n+det?'detective':'guest'));
     S.order=p.slice();S.idx=0;S.up=false;S.all=false;S.stage='reveal';
@@ -210,18 +274,21 @@ window.apply=a=>{
   else if(a.t==='edit'){S.stage='setup';S.all=false}
   save();render();broadcast();
 };
-const ROLE={killer:'Killer',detective:'Detective',guest:'Guest'};
-const ICON={killer:'<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><circle cx="55" cy="40" r="30" fill="#F4F1E8"/><path d="M36 34 Q44 28 50 34" fill="none" stroke="#B3164F" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="33" r="5" fill="#B3164F"/><path d="M42 52 Q55 60 68 52" fill="none" stroke="#B3164F" stroke-width="5" stroke-linecap="round"/></svg>',detective:'<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><circle cx="46" cy="36" r="22" fill="none" stroke="#2A1E0F" stroke-width="8"/><path d="M62 52 L86 74" stroke="#2A1E0F" stroke-width="10" stroke-linecap="round"/></svg>',guest:'<svg class="icon" viewBox="0 0 110 80" aria-hidden="true"><circle cx="55" cy="40" r="30" fill="#F4F1E8"/><circle cx="44" cy="34" r="5" fill="#2F5FB8"/><circle cx="66" cy="34" r="5" fill="#2F5FB8"/><path d="M42 50 Q55 60 68 50" fill="none" stroke="#2F5FB8" stroke-width="5" stroke-linecap="round"/></svg>'};
+const ROLE={killer:'Killer',detective:'Detective',guest:'Civilian'};
+const ICON={killer:'<span class="icon emo" aria-hidden="true">🔪</span>',detective:'<span class="icon emo" aria-hidden="true">🕵🏾</span>',guest:'<span class="icon emo" aria-hidden="true">😇</span>'};
 function face(name){
   const r=S.roles[name],others=Object.keys(S.roles).filter(x=>x!==name&&S.roles[x]==='killer');
-  const txt=r==='killer'?(others.length?'Your fellow Killers: '+others.map(esc).join(', ')+'. ':'')+'Wink at someone to kill them. Don’t let anyone catch you doing it.':r==='detective'?'Watch everyone closely. When you think you know who’s winking, name the Killer.':'If someone winks at you, wait a few seconds, then die as dramatically as you can.';
+  const txt=r==='killer'?(others.length?'Your fellow Killers: '+others.map(esc).join(', ')+'. ':'')+'Oh my God… it’s you. You ARE the Killer. Wink at someone to kill them, and don’t let anyone catch you doing it.':r==='detective'?(g=>'You’ve been aware of the Killer since birth. Zoom in. Enhance. Watch everyone’s eyes. When you think you know who’s winking, name the Killer out loud. You get '+(g===1?'1 guess':g+' guesses')+'. Run out, or everyone else dies first, and the Killer wins.')(Math.min(3,Math.max(1,S.order.length-2))):'Trust no one. Anyone staring at you with hate could be the Killer. If someone winks at you, wait a few seconds, gasp “Oh my God, the Killer!”, then die as dramatically as you can.';
   return `<p class="who">${esc(name)}, you’re ${r==='guest'?'a':'the'}</p>${ICON[r]}<p class="role">${ROLE[r]}</p><p class="txt">${txt}</p>`;
 }
+const ROLEX=/killer|detective|guest/;
+const MIXPAL=[['#5E2A8C','#F4EBDC'],['#8C1D3C','#F4EBDC'],['#C8102E','#F4EBDC'],['#3E1F5C','#F4EBDC'],['#7A2A5E','#F4EBDC'],['#9B5BD6','#F4EBDC'],['#D3132B','#F4EBDC'],['#A8325E','#F4EBDC'],['#2B0609','#F4EBDC']];
+function mixPaint(c,cls,html){c.classList.remove('mix');c.style.background='';c.style.color='';if(!ROLEX.test(cls))return;let h=2166136261;const k=html+'|'+JSON.stringify(S.roles||{});for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}const p=MIXPAL[(h>>>0)%MIXPAL.length];c.classList.add('mix');c.style.background=p[0];c.style.color=p[1]}
 function setCard(cls,html,tap,label){
   const c=$('card'),key=cls+html;if(key===last)return;
   const anim=/killer|detective|guest/.test(cls);last=key;
   c.className='card '+cls;if(anim){void c.offsetWidth;c.className='card flip '+cls}
-  c.innerHTML=html;
+  c.innerHTML=html;mixPaint(c,cls,html);
   if(tap){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label',label)}else{c.removeAttribute('role');c.tabIndex=-1;c.removeAttribute('aria-label')}
 }
 function render(){
@@ -234,12 +301,12 @@ function render(){
     if(document.activeElement!==$('names'))$('names').value=S.names;
     if(document.activeElement!==$('nChasers'))$('nChasers').value=S.n;
     $('names').disabled=lock;$('nChasers').disabled=lock;$('deal').disabled=lock||names.length<3;
-    $('setupNote').textContent=lock?'The host is adding the players. Hang tight.':names.length<3?'Add at least 3 players, one per line. With 4 or more, one person is also the Detective.':'Choose how many Killers, then deal. One player becomes the Detective once you have 4.';
+    $('setupNote').textContent=lock?'The host is adding the players. Hang tight.':names.length<3?'Add at least 3 players. One person is the Detective.':'Choose how many Killers, then deal. One player is the Detective.';
     last='';return;
   }
   // reveal stage
   $('all').hidden=!S.all;
-  $('all').innerHTML=S.all?S.order.map(n=>`<li style="background:var(--${S.roles[n]});color:${S.roles[n]==='detective'?'#2A1E0F':'#F4F1E8'}">${esc(n)}: ${ROLE[S.roles[n]]}</li>`).join(''):'';
+  $('all').innerHTML=S.all?S.order.map(n=>`<li style="background:var(--${S.roles[n]});color:${S.roles[n]==='detective'?'#2A0A16':'#F4F1E8'}">${esc(n)}: ${ROLE[S.roles[n]]}</li>`).join(''):'';
   $('showAll').textContent=S.all?'Everyone revealed':'Reveal everyone';
   if(Room.code){
     // every phone shows its own player's card
@@ -251,7 +318,7 @@ function render(){
     return;
   }
   if(S.idx>=S.order.length){
-    setCard('','<p class="who">Everyone knows their role</p><p class="sub">Sit in a circle. Let the winking begin.</p>',false);
+    setCard('','<p class="who">Everyone knows their role</p><p class="sub">Sit in a circle and look around. Any one of them could be the Killer… Let the winking begin.</p>',false);
     $('next').hidden=true;$('prog').textContent='';return;
   }
   const name=S.order[S.idx];
@@ -278,25 +345,44 @@ $('nChasers').addEventListener('change',()=>act({t:'setup',names:$('names').valu
 $('me').addEventListener('change',()=>{me=$('me').value;myUp=false;try{localStorage.setItem('grablish-wm-me',me)}catch(e){}render()});
 wireRoom('grablish-wm-');
 render();
+(()=>{const T=GT($('kTimer'),[180,300,600],'Round timer');let used=0,key='',scored=false,board={};
+try{board=JSON.parse(localStorage.getItem('grablish-wm-board')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('grablish-wm-board',JSON.stringify(board))}catch(e){}};
+function score(role){if(scored||(Room.code&&!Room.host))return;scored=true;S.order.forEach(x=>{const b=board[x]||(board[x]={wins:0,games:0,det:0,kill:0});b.games++;const ro=S.roles[x];
+  const won=role==='detective'?ro!=='killer':ro==='killer';if(won)b.wins++;if(won&&ro==='detective')b.det++;if(won&&ro==='killer')b.kill++});sv();window.lbRefresh&&lbRefresh()}
+window.LB={get(){const rows=Object.entries(board).map(([k,v])=>[k,v.wins,v.games+' game'+(v.games===1?'':'s')+(v.kill?' · '+v.kill+' as Killer':'')+(v.det?' · '+v.det+' as Detective':'')]).sort((a,b)=>b[1]-a[1]);
+  return{sections:[{title:'Wins · civilians win with the Detective',rows,empty:'Finish a game with the Detective tracker to start scoring.'}],canReset:rows.length>0}},reset(){board={};sv()}};
+const total=()=>Math.min(3,Math.max(1,S.order.length-2));
+const draw=()=>{const n=total(),l=Math.max(0,n-used);$('kLeft').textContent='●'.repeat(l)+'○'.repeat(n-l);$('kWrong').disabled=l===0;
+ if(!$('kMsg').dataset.won)$('kMsg').textContent=l===0?'Out of guesses. Oh my God, the Killer got away with it! 🔪':l+' guess'+(l===1?'':'es')+' left';if(l===0)score('killer')};
+const base=render;render=function(){base.apply(this,arguments);const on=S.stage==='reveal'&&(!!Room.code||S.idx>=S.order.length);
+ const k=S.order.join()+JSON.stringify(S.roles);if(k!==key){key=k;used=0;scored=false;delete $('kMsg').dataset.won;T.reset()}
+ $('kTools').hidden=!on;$('kTimer').hidden=!on;if(on)draw()};
+$('kWrong').onclick=()=>{used++;draw()};
+$('kCaught').onclick=()=>{score('detective');$('kMsg').dataset.won=1;$('kMsg').textContent='The Detective wins! The Killer has been unmasked. Take a bow. 🕵🏾';T.reset()};
+$('kReset').onclick=()=>{used=0;scored=false;delete $('kMsg').dataset.won;draw()};
+['again','edit'].forEach(id=>$(id).addEventListener('click',()=>{used=0;scored=false;delete $('kMsg').dataset.won;T.reset();draw()}));
+render()})();
+
 }
 </script>
 <style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}#reveal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 18px;align-items:start}#reveal>.card{grid-column:1;grid-row:1/span 3;min-height:calc(100dvh - 130px);padding:14px}#reveal>:not(.card){grid-column:2;margin:0}.card .role{font-size:52px;margin:2px 0 6px}.card .who{font-size:24px}.card .txt{font-size:15px}.icon{width:70px;height:50px}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Oh My God, The Killer!</h2><ol><li><span>Add everyone’s name. Sit in a circle.</span></li><li><span>Pass the phone. Each person flips their secret card, then hides it.</span></li><li><span>The <b>Killer</b> winks to kill. Wink at you? Wait a beat, then die dramatically.</span></li><li><span>The <b>Detective</b> watches the eyes and names the Killer.</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Oh My God, The Killer!</h2><ol><li><span>Add everyone’s name. Sit in a circle.</span></li><li><span>Pass the phone. Each person flips their secret card, then hides it.</span></li><li><span>The <b>Killer</b> winks to kill. Wink at you? Wait a beat, then die dramatically.</span></li><li><span>The <b>Detective</b> watches the eyes and names the Killer: 1 guess with 3 players, 2 with 4, 3 with 5 or more. Out of guesses? The Killer wins.</span></li></ol><p class="introNote">Trust no one. You’ve been aware of the Killer since birth, and anyone in this room could be them. 👀</p><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -309,5 +395,38 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<script>(()=>{const me=document.getElementById("me");if(me)me.addEventListener("change",()=>{if(me.value)Roster.setMe(me.value)})})()</script>
+<script>(()=>{const ta=document.getElementById("names"),G="wink-murder";const sync=()=>{const v=Roster.inGame(G).join("\n");if(ta.value!==v){ta.value=v;ta.dispatchEvent(new Event("input"));ta.dispatchEvent(new Event("change"))}};Roster.chips(document.getElementById("rcPick"),{game:G,onChange:sync});if(Roster.names().length)sync()})()</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
+<style id="cardRatio">/* real playing-card shape: 5:7 portrait (63 x 88 mm) */
+.card{aspect-ratio:5/7;min-height:0!important;height:auto!important;width:min(100%,calc((100dvh - 420px) * 5 / 7),440px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:560px){.card{width:min(100%,calc((100dvh - 40px) * 5 / 7))!important}}
+.card.killer,.card.detective,.card.guest{justify-content:flex-start!important;padding-top:26px!important}.card.killer>:first-child,.card.detective>:first-child,.card.guest>:first-child{margin-top:0!important}
+</style>
+<style>.card.mix *{color:inherit!important}</style>
+<style>.icon.emo{display:block;width:auto!important;height:auto!important;font-size:56px;line-height:1.1;margin:4px auto}@media (orientation:landscape) and (max-height:560px){.icon.emo{font-size:40px}}</style>
 </body>
 </html>

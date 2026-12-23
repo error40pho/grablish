@@ -3,32 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish!</title>
+<title>Ms. Minx Plays…</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:#1E1A2E;color:#F4F1E8;font:16px/1.5 'Nunito Sans',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-h1{font-family:'Fredoka',Arial,sans-serif;font-size:48px;font-weight:600;margin:12px 0 4px}
-p{color:#C9C3DA;margin:0 0 28px}
-nav{display:grid;gap:14px;width:min(100%,640px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-a{display:block;line-height:1.2;font-family:'Fredoka',Arial,sans-serif;font-size:26px;font-weight:600;text-decoration:none;border-radius:20px;padding:18px;color:#1E1A2E}
-a:focus-visible{outline:3px solid #E8457A;outline-offset:3px}
+body{margin:0;height:100dvh;overflow:hidden;background:#2B0609;color:#F4F1E8;font:16px/1.5 'Nunito Sans',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(14px,2.5dvh) 16px;text-align:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,640px);margin:0 0 clamp(8px,1.8dvh,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.logo{width:auto;height:clamp(34px,6dvh,56px);flex:none}
+h1{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:clamp(22px,3.6dvh,32px);line-height:1.1;font-weight:600;margin:0 0 2px}
+.minx{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:clamp(10px,1.5dvh,12px);letter-spacing:.2em;text-transform:uppercase;color:#D3132B;margin:0;white-space:nowrap}
+.minx em{font-style:italic;font-weight:600;letter-spacing:.1em;color:#D3132B}
+.rand{flex:none;border:2px solid #D3132B;background:#420B12;color:#F4F1E8;font:600 clamp(15px,2.2dvh,19px) 'Contrail One','Fredoka',Arial,sans-serif;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.rand:hover{background:#521019}.rand:focus-visible{outline:3px solid #F4EBDC;outline-offset:3px}
+.rand:disabled{opacity:.7;cursor:default}
+.pick{color:#EAD7CF;margin:0 0 clamp(8px,1.6dvh,16px);font-size:clamp(13px,1.9dvh,16px);width:min(100%,640px);text-align:left}
+nav{flex:1;min-height:0;display:grid;gap:clamp(8px,1.4dvh,14px);width:min(100%,640px);grid-template-columns:1fr 1fr;grid-auto-rows:1fr;max-height:560px}
+a{display:flex;align-items:center;justify-content:center;line-height:1.15;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:clamp(16px,min(2.9dvh,5.4vw),26px);font-weight:600;text-decoration:none;border-radius:20px;padding:8px 10px;color:#2B0609;transition:transform .12s,opacity .12s}
+nav.spin a{opacity:.35}
+nav.spin a.hit{opacity:1;transform:scale(1.05);box-shadow:0 0 0 3px #F4F1E8}
+@media (max-width:360px){.rand{padding:8px 12px}.minx{letter-spacing:.12em}}
+@media (orientation:landscape) and (max-height:560px){
+ body{padding:10px 20px}
+ .top,.pick,nav{width:100%;max-width:none}
+ .top{margin-bottom:8px}
+ .pick{display:none}
+ nav{grid-template-columns:repeat(4,1fr)}
+}
+.tbtns{display:flex;gap:8px;flex:none}.rand.ic{padding:10px 12px}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,640px);background:#420B12;border-radius:16px;padding:6px 6px 6px 12px;margin:0 0 clamp(8px,1.4dvh,14px);font-size:clamp(13px,1.8dvh,15px);text-align:left;color:#EAD7CF}
+.who span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who b{color:#F07C8E}
+.who button{flex:none;border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;cursor:pointer}
+nav a.wide{grid-column:1/-1}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.95);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.dlg[hidden]{display:none}
+.dlgBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:22px 20px;max-width:460px;width:100%;text-align:left}
+.dlgBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;margin:0 0 6px;font-size:28px}
+.dlgBox p.m{color:#EAD7CF;margin:0 0 12px;font-size:15px}
+.ed{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ed span{display:inline-flex;align-items:center;gap:4px;background:#F4EBDC;color:#2B0609;border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
+.ed span button{border:0;background:none;color:#2B0609;min-width:36px;min-height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.subs{background:#1C0305;border-radius:14px;padding:4px 12px;margin:0 0 14px}.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(244,235,220,.08);cursor:pointer}.sw:last-child{border:0}.sw span{flex:1;font-size:15px}.sw small{display:block;color:#EAD7CF;font-size:13px;font-weight:400}.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:#5C1520;position:relative;transition:background .2s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#EAD7CF;transition:left .2s}.sw input:checked+i{background:#F4EBDC}.sw input:checked+i::after{left:23px;background:#2B0609}.sw input:focus-visible+i{outline:3px solid #F4EBDC;outline-offset:2px}
+.setTip{display:flex;flex-direction:column;gap:4px;background:#1C0305;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;color:#EAD7CF}.setTip b{color:#F4EBDC}.setTip button{align-self:flex-start;margin-top:6px;border:1px solid #7A2A33;background:none;color:#F4EBDC;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.edIn{display:flex;gap:8px}.edIn input{flex:1;min-width:0;width:100%;min-height:48px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;font-size:17px;padding:8px 12px}
+.edIn button,.go{border:0;border-radius:12px;padding:8px 18px;min-height:48px;font-weight:700;background:#F4EBDC;color:#2B0609;cursor:pointer;font-size:16px}
+.emo{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.emo button{width:40px;height:40px;border-radius:10px;border:0;background:#1C0305;font-size:20px;cursor:pointer}.emo button[aria-pressed=true]{outline:2px solid #F4EBDC}
+.go{width:100%;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:22px;min-height:56px;border-radius:18px}
+.skip{display:block;margin:10px auto 0;background:none;border:0;color:#EAD7CF;text-decoration:underline;min-height:44px;cursor:pointer;font-size:15px}
+.wideBox{max-width:560px}.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;margin:0 0 6px;scrollbar-width:thin}.tabs button{flex:none;border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer}.tabs button[aria-selected=true]{background:#F4EBDC;color:#2B0609;border-color:#F4EBDC}
+.st{width:100%;border-collapse:collapse;margin:0 0 10px;font-variant-numeric:tabular-nums}.st th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#EAD7CF;text-align:right;padding:6px 6px;border-bottom:1px solid #7A2A33}.st th:first-child,.st td:first-child{text-align:left}.st td{padding:9px 6px;text-align:right;font-weight:700;border-bottom:1px solid #2A1230}.st tbody tr:first-child td{color:#E9C46A}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:#1C0305;border:3px solid #D3132B;border-radius:24px;padding:22px 26px;text-align:center;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;color:#F4F1E8;box-shadow:0 0 40px rgba(211,19,43,.5);pointer-events:none;width:min(86vw,360px)}.toast[hidden]{display:none}.toast span{display:block;opacity:0;animation:inn .4s forwards}.toast small{display:block;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px;color:#EAD7CF;margin-top:8px;opacity:0;animation:inn .4s forwards 1.5s}@keyframes inn{to{opacity:1}}.logo{cursor:pointer}
+.oLb{list-style:none;margin:0 0 14px;padding:0}.oLb li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.oLb .r{width:1.6em;color:#F07C8E;font-weight:700}.oLb .n{flex:1;min-width:0;font-weight:700}.oLb .n small{display:block;font-weight:400;color:#EAD7CF;font-size:12px}.oLb .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600}
+@media (orientation:landscape) and (max-height:560px){.who{width:100%;max-width:none;margin-bottom:6px}}
+.top{justify-content:flex-start}
+.bar{display:flex;gap:10px;width:min(100%,640px);margin-top:clamp(8px,1.4dvh,14px);flex:none}
+.bar .rand{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;padding-left:8px;padding-right:8px}.bar .wildBtn{background:#D3132B;color:#F4F1E8;border-color:#D3132B}
+@media (orientation:landscape) and (max-height:560px){
+ body{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;align-items:center;column-gap:16px}
+ .top{grid-column:1;grid-row:1;margin:0 0 6px}
+ .bar{grid-column:2;grid-row:1;width:auto;margin:0 0 6px}
+ .bar .rand{min-height:40px;padding:6px 14px}
+ .who{grid-column:1/-1;grid-row:2}
+ nav{grid-column:1/-1;grid-row:3;align-self:stretch;max-height:none}
+}
+a:focus-visible{outline:3px solid #F4EBDC;outline-offset:3px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<style>.nightRow{background:#420B12;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:left;font-size:15px}.nightRow small{color:#EAD7CF}</style>
+<style id="listView">
+nav.list{display:flex!important;flex-direction:column;gap:6px;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+nav.list a{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;background:#420B12;color:#F4F1E8;border-radius:6px 14px 14px 6px;border-left:6px solid var(--c);padding:8px 12px;min-height:56px;flex:none;font-size:clamp(17px,2.4dvh,21px)}
+nav.list .ic{font-size:22px;width:28px;text-align:center;flex:none;font-family:'Nunito Sans',Arial,sans-serif}
+nav.list .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+nav.list .nm{line-height:1.15}
+nav.list small{font:600 13px/1.3 'Nunito Sans',Arial,sans-serif;color:#EAD7CF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.list .chev{font-size:26px;color:#EAD7CF;flex:none;font-family:'Nunito Sans',Arial,sans-serif}
+nav.list a:first-child{background:#F4EBDC;color:#2B0609}nav.list a:first-child small,nav.list a:first-child .chev{color:#5A1A22}
+@media (min-width:760px){nav.list{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;align-content:start}nav.list a:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<svg width="96" height="106" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish!</h1>
-<p>Pick a game</p>
-<nav>
-<a href="truth-or-dare.html" style="background:#E8457A">Truth or dare</a>
-<a href="pictionary.html" style="background:#F2B33D">Pictionary</a>
-<a href="30-seconds.html" style="background:#8FD3FF">30 Seconds</a>
-<a href="heads-up.html" style="background:#2F5FB8;color:#F4F1E8">Heads Up</a>
-<a href="chasers-and-fish.html" style="background:#F4F1E8">Chasers and Fish</a>
-<a href="wink-murder.html" style="background:#B3164F;color:#F4F1E8">Oh My God, The Killer!</a>
-<a href="sardines.html" style="background:#1F7A8C;color:#F4F1E8">Sardines</a>
-<a href="freeze-dance.html" style="background:#D7142E;color:#F4F1E8">Move, Bitch</a>
+<header class="top">
+<div class="brand"><svg class="logo"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><div><h1>Ms. Minx Plays…</h1>
+<p class="minx">A <em>Ms. Minx</em> Game 😈</p></div></div>
+</header>
+<div class="who"><span id="whoTxt"></span><button type="button" id="whoEdit">Edit</button></div>
+<nav class="list">
+<a href="pillow-talk.html" style="--c:#F4EBDC"><span class="ic" aria-hidden="true">💞</span><span class="tx"><span class="nm">Pillow Talk</span><small>Get closer: 36 Questions or just chat</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="30-seconds.html" style="--c:#C98BD8"><span class="ic" aria-hidden="true">⏱️</span><span class="tx"><span class="nm">30 Seconds</span><small>Describe five things before time runs out</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="chasers-and-fish.html" style="--c:#F07C8E"><span class="ic" aria-hidden="true">🐟</span><span class="tx"><span class="nm">Chasers and Fish</span><small>Secret roles, a narrator and a vote</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="heads-up.html" style="--c:#7B4FA8"><span class="ic" aria-hidden="true">📱</span><span class="tx"><span class="nm">Heads Up</span><small>Phone on your forehead, guess the word</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="kings-cup.html" style="--c:#C9A227"><span class="ic" aria-hidden="true">♛</span><span class="tx"><span class="nm">Kings Cup</span><small>The card drinking game, house rules</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="freeze-dance.html" style="--c:#D3132B"><span class="ic" aria-hidden="true">💃🏾</span><span class="tx"><span class="nm">Move, Bitch</span><small>Dance, then freeze when it stops</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="wink-murder.html" style="--c:#A4161A"><span class="ic" aria-hidden="true">🔪</span><span class="tx"><span class="nm">Oh My God, The Killer!</span><small>Wink murder with a Detective</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="pictionary.html" style="--c:#6A2C91"><span class="ic" aria-hidden="true">🎨</span><span class="tx"><span class="nm">Pictionary</span><small>Draw it, they guess it</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="sardines.html" style="--c:#8E4F8F"><span class="ic" aria-hidden="true">🫣</span><span class="tx"><span class="nm">Sardines</span><small>Hide and seek in reverse</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="shut-up.html" style="--c:#B9A0C9"><span class="ic" aria-hidden="true">🤫</span><span class="tx"><span class="nm">Shut the Fuck Up</span><small>Last one quiet wins</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a href="truth-or-dare.html" style="--c:#C8102E"><span class="ic" aria-hidden="true">😈</span><span class="tx"><span class="nm">Truth, Dare or Drink</span><small>The classic, spicier</small></span><span class="chev" aria-hidden="true">›</span></a>
 </nav>
+<div class="bar"><button class="rand" id="lbOpen" type="button">🏆 Stats</button><button class="rand" id="rand" type="button">🎲 Random</button><a class="rand wildBtn" href="wild.html">😈 Wild mode</a></div>
+<script>
+(()=>{const btn=document.getElementById('rand'),nav=document.querySelector('nav'),links=[...nav.querySelectorAll('a')];
+btn.addEventListener('click',()=>{const end=Math.floor(Math.random()*links.length);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=links[end].href;return}
+ btn.disabled=true;nav.classList.add('spin');let i=Math.floor(Math.random()*links.length),steps=links.length*2+((end-i+links.length)%links.length),n=0,delay=60;
+ const tick=()=>{links.forEach(l=>l.classList.remove('hit'));links[i].classList.add('hit');try{links[i].scrollIntoView({block:'nearest'})}catch(e){}
+  if(n===steps){setTimeout(()=>{location.href=links[end].href},650);return}
+  n++;i=(i+1)%links.length;delay+=steps-n<6?60:8;setTimeout(tick,delay)};tick()});
+addEventListener('pageshow',()=>{btn.disabled=false;nav.classList.remove('spin');links.forEach(l=>l.classList.remove('hit'))});
+})();
+</script>
+<div class="dlg" id="wp" hidden role="dialog" aria-modal="true" aria-labelledby="wpT"><div class="dlgBox">
+<h2 id="wpT">👥 Who’s playing?</h2><p class="m">Add everyone once. Every game uses this list on this phone.</p>
+<div class="setTip"><span>🔊 <b>Turn your media volume up.</b> When time’s up, the phone beeps, and everyone has to hear it. No “I didn’t hear it” excuses tonight.</span><span>☀️ <b>Brightness all the way up</b>, so every card reads clearly from across the room.</span><button type="button" id="wpSnd">Test the sound</button></div>
+<div class="ed" id="edList"></div>
+<div class="edIn"><label for="edName" style="position:absolute;left:-9999px">Name or gamertag</label><input id="edName" maxlength="24" placeholder="Name or gamertag" autocomplete="off"><button type="button" id="edAdd">Add</button></div>
+<p class="m" style="margin:12px 0 0">Pick an emoji (optional)</p><div class="emo" id="emo"></div>
+<div class="subs"><label class="sw"><span><b>⛓️ Ms. Minx’s Sub plays too</b><small>Takes turns in Kings Cup, Heads Up and 30 Seconds.</small></span><input type="checkbox" id="subTurns"><i aria-hidden="true"></i></label><label class="sw"><span><b>⚡ Interruptions</b><small>Random twists between turns: switch seats, reverse order, skip player, everyone drinks, clothing calls.</small></span><input type="checkbox" id="subInt"><i aria-hidden="true"></i></label></div>
+<button type="button" class="go" id="wpGo">Let’s play</button><button type="button" class="skip" id="wpSkip">Skip for now</button>
+</div></div>
+<div class="dlg" id="olb" hidden role="dialog" aria-modal="true" aria-labelledby="olbT"><div class="dlgBox wideBox">
+<h2 id="olbT">🏆 Stats</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="olbBody"></div><button type="button" class="go" id="olbClose">Back to the games</button>
+</div></div>
+<div class="toast" id="minx" hidden role="status" aria-live="polite"></div>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script src="sub.js"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id),R=Roster,e=R.esc;let pick='';
+function who(){const n=R.names();$('whoTxt').innerHTML=n.length?'👥 <b>'+n.length+' playing:</b> '+e(n.map(R.label).join(', ')):'👥 <b>Who’s playing?</b> Add everyone once';$('whoEdit').textContent=n.length?'Edit':'Add'}
+function ed(){$('edList').innerHTML=R.all().map(p=>'<span>'+e(R.label(p.n))+'<button type="button" data-x="'+e(p.n)+'" aria-label="Remove '+e(p.n)+'">✕</button></span>').join('')||'<p class="m" style="margin:0">No one yet.</p>';
+ $('emo').innerHTML=R.EMOJI.map(x=>'<button type="button" aria-pressed="'+(x===pick)+'">'+x+'</button>').join('');$('wpSkip').hidden=R.names().length>0}
+function open(){ed();$('wp').hidden=false;$('edName').focus()}
+function add(){if(R.add($('edName').value,pick)){$('edName').value='';pick='';ed();who()}$('edName').focus()}
+$('edAdd').onclick=add;$('edName').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}});
+$('emo').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;pick=pick===b.textContent?'':b.textContent;ed()};
+$('edList').onclick=ev=>{const b=ev.target.closest('button');if(b){R.remove(b.dataset.x);ed();who()}};
+$('wpGo').onclick=()=>{if($('edName').value.trim())add();$('wp').hidden=true;try{localStorage.setItem('grablish-wp-seen','1')}catch(x){}};
+$('wpSkip').onclick=()=>{$('wp').hidden=true;try{localStorage.setItem('grablish-wp-seen','1')}catch(x){}};
+$('whoEdit').onclick=open;
+(()=>{const c=Sub.cfg();$('subTurns').checked=c.turns;$('subInt').checked=c.interrupt;$('subTurns').onchange=e=>Sub.set('turns',e.target.checked);$('subInt').onchange=e=>Sub.set('interrupt',e.target.checked)})();
+$('wpSnd').onclick=()=>{try{window._unlock&&window._unlock()}catch(x){}window.endBeep&&endBeep()};
+// stats: every game's scoreboard on this phone, in K/D-style columns
+const J=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(x){return{}}};
+const TI='<span class="crownE" role="img" aria-label="Top spot" style="font-size:17px;line-height:1;display:inline-block;vertical-align:-2px;margin-right:4px">👑</span>';
+const ratio=(w,l)=>(w/Math.max(l,1)).toFixed(2);
+const mmss=ms=>{const t=Math.floor((ms||0)/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function games(){
+ const tod=J('grablish-tod-board'),pic=J('grablish-pic-board'),hu=J('grablish-hu-board'),th=(J('grablish-30').pts)||{},sa=J('grablish-sar'),cf=(J('grablish-cf').board)||{},wm=J('grablish-wm-board'),st=J('grablish-stfu-board');
+ const sar={};[...new Set([...Object.keys(sa.rounds||{}),...Object.keys(sa.firsts||{}),...Object.keys(sa.losses||{})])].forEach(n=>sar[n]={f:(sa.firsts||{})[n]||0,l:(sa.losses||{})[n]||0,r:(sa.rounds||{})[n]||0});
+ return [
+  {t:'Truth or Dare',c:['Done','Sips','Pass'],rows:Object.entries(tod).map(([n,v])=>[n,v.done||0,v.sips||0,v.passes||0]),w:v=>v.done||0,l:v=>(v.sips||0)+(v.passes||0),src:tod,p:v=>v.done||0},
+  {t:'Pictionary',c:['Guess','Drawn','Pts'],rows:Object.entries(pic).map(([n,v])=>[n,v.guessed||0,v.drawn||0,(v.guessed||0)+(v.drawn||0)]),src:pic,p:v=>(v.guessed||0)+(v.drawn||0),w:v=>(v.guessed||0)+(v.drawn||0),l:()=>0},
+  {t:'30 Seconds',c:['Pts'],rows:Object.entries(th).map(([n,v])=>[n,v]),src:th,p:v=>v||0,w:()=>0,l:()=>0},
+  {t:'Heads Up',c:['Rnds','Pts','Best'],rows:Object.entries(hu).map(([n,v])=>[n,v.rounds||0,v.pts||0,v.best||0]),sort:2,src:hu,p:v=>v.pts||0,w:()=>0,l:()=>0},
+  {t:'Chasers',c:['W','L','W/L'],rows:Object.entries(cf).map(([n,v])=>[n,v.wins||0,(v.games||0)-(v.wins||0),ratio(v.wins||0,(v.games||0)-(v.wins||0))]),src:cf,p:v=>(v.wins||0)*2,w:v=>v.wins||0,l:v=>(v.games||0)-(v.wins||0)},
+  {t:'The Killer',c:['W','L','W/L'],rows:Object.entries(wm).map(([n,v])=>[n,v.wins||0,(v.games||0)-(v.wins||0),ratio(v.wins||0,(v.games||0)-(v.wins||0))]),src:wm,p:v=>(v.wins||0)*2,w:v=>v.wins||0,l:v=>(v.games||0)-(v.wins||0)},
+  {t:'Sardines',c:['1st','Last','Rnds'],rows:Object.entries(sar).map(([n,v])=>[n,v.f,v.l,v.r]),src:sar,p:v=>Math.max(0,v.f*2+Math.max(0,v.r-v.l)-v.l),w:v=>v.f,l:v=>v.l},
+  {t:'Wild mode',c:['Tiaras','Podiums','Pts'],rows:Object.entries(J('grablish-wild-board')).map(([n,v])=>[n,v.wins||0,v.podiums||0,v.pts||0]),src:J('grablish-wild-board'),p:v=>(v.wins||0)*3,w:v=>v.wins||0,l:v=>(v.games||0)-(v.wins||0)},
+  {t:'Kings Cup',c:['Cards','Kings','Cups','Gold'],rows:Object.entries(J('grablish-kc-board')).map(([n,v])=>[n,v.cards||0,v.kings||0,v.cups||0,v.gold||0]),src:J('grablish-kc-board'),p:v=>(v.gold||0)*2+(v.kings||0),w:v=>v.gold||0,l:v=>v.cups||0},
+  {t:'Shut Up',c:['W','Yaps','W/Y','Best'],rows:Object.entries(st).map(([n,v])=>[n,v.wins||0,v.yaps||0,ratio(v.wins||0,v.yaps||0),mmss(v.best)]),src:st,p:v=>(v.wins||0)*2,w:v=>v.wins||0,l:v=>v.yaps||0}
+ ]}
+let tab=0;
+function table(cols,rows,sortI){rows=rows.slice().sort((a,b)=>(parseFloat(b[sortI||1])||0)-(parseFloat(a[sortI||1])||0));
+ if(!rows.length)return '<p class="m">No stats yet. Play a few rounds!</p>';
+ return '<table class="st"><thead><tr><th>Player</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i===0&&parseFloat(r[sortI||1])>0?TI:'')+e(R.label(r[0]))+'</td>'+r.slice(1).map(x=>'<td>'+e(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function overall(){
+ const G=games(),T={};
+ G.forEach(g=>Object.entries(g.src).forEach(([n,v])=>{const t=T[n]||(T[n]={w:0,l:0,p:0});t.w+=g.w(v);t.l+=g.l(v);t.p+=g.p(v)}));
+ const names=['Overall','Tonight','Past nights',...G.map(g=>g.t)];
+ $('tabs').innerHTML=names.map((n,i)=>'<button type="button" role="tab" aria-selected="'+(i===tab)+'" data-i="'+i+'">'+e(n)+'</button>').join('');
+ if(tab===0)$('olbBody').innerHTML=table(['W','L','W/L','Pts'],Object.entries(T).map(([n,t])=>[n,t.w,t.l,ratio(t.w,t.l),t.p]),4)+'<p class="m">W = wins, dares done, first finds and guesses. L = losses, sips, last-place finishes and yaps. Pts adds up every game (wins in Chasers, The Killer and Shut Up count 2).</p>';
+ else if(tab===1){const t=Stats.tonight(),s=Stats.summary(t.d),ms=Object.values(t.N.ms||{}).reduce((a,b)=>a+b,0);
+  $('olbBody').innerHTML='<p class="m" style="margin-top:0">Since '+new Date(t.N.start).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+(ms>60000?' · '+Stats.dur(ms)+' together':'')+' · '+Object.keys(t.N.plays||{}).length+' game'+(Object.keys(t.N.plays||{}).length===1?'':'s')+'</p>'+table(['W','L','Pts','Top game'],s.map(x=>[x.n,x.w,x.l,x.p,(Stats.topGame(x)||{}).t||'']),3)+'<button type="button" class="go" id="olbDone" style="margin-top:12px">🏁 Done playing? Crown tonight’s winner</button>'}
+ else if(tab===2){const a=Stats.nights();$('olbBody').innerHTML=a.length?a.map(n=>'<div class="nightRow"><b>'+e(new Date(n.start).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'}))+'</b> · '+(n.top[0]?TI+e(R.label(n.top[0].n))+' ('+n.top[0].p+' pts'+(n.top[0].g?', '+e(n.top[0].g):'')+')':'No winner')+(n.top.length>1?'<br><small>2nd '+e(R.label(n.top[1].n))+(n.top[2]?' · 3rd '+e(R.label(n.top[2].n)):'')+'</small>':'')+'<br><small>'+n.players+' player'+(n.players===1?'':'s')+' · '+n.games+' game'+(n.games===1?'':'s')+(n.ms>60000?' · '+Stats.dur(n.ms):'')+'</small></div>').join(''):'<p class="m">No finished nights yet. Tap 🏁 Done playing? and end the night to save one here.</p>'}
+ else{const g=G[tab-3];$('olbBody').innerHTML=table(g.c,g.rows,g.sort)}
+}
+$('olbBody').addEventListener('click',ev=>{if(ev.target.closest('#olbDone')){$('olb').hidden=true;Stats.open()}});
+$('tabs').onclick=ev=>{const b=ev.target.closest('button');if(b){tab=+b.dataset.i;overall()}};
+$('lbOpen').onclick=()=>{overall();$('olb').hidden=false;$('olbClose').focus()};$('olbClose').onclick=()=>{$('olb').hidden=true};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('olb').hidden=true}});
+R.on(who);who();
+// say her name three times for luck: tap the tongue three times
+(()=>{let n=0,t=0;const go=()=>{const m=$('minx');m.innerHTML=[0,1,2].map(i=>'<span style="animation-delay:'+(i*.45)+'s">Ms. Minx'+(i<2?',':'…')+'</span>').join('')+'<small>I’m so proud of you baby 😈</small>';m.hidden=false;try{navigator.vibrate&&navigator.vibrate([60,80,60,80,60])}catch(x){}clearTimeout(m._t);m._t=setTimeout(()=>{m.hidden=true},3600)};
+ document.querySelector('.logo').addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=3){n=0;go()}})})();
+let seen=false;try{seen=localStorage.getItem('grablish-wp-seen')==='1'}catch(x){}
+if(!seen&&!R.names().length)open();
+})();
+</script>
 </body>
 </html>

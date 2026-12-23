@@ -3,20 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Lish! Sardines</title>
-<meta name="claude:search" content="A party hide and seek helper called Grab Lish Sardines. Add the players, let the app pick a secret hider, run the hiding countdown, then tap each player as they find the hider and squeeze in. The last one still searching loses the round. Like hide and seek in reverse.">
+<title>Ms. Minx Plays… Sardines</title>
+<meta name="claude:search" content="A party hide and seek helper called Ms. Minx Plays Sardines. Add the players, let the app pick a hider (the sardine), pass them the phone, run the hiding countdown, then tap each player as they find the hider and squeeze in. The last one still searching loses the round. Like hide and seek in reverse.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1E1A2E;--panel:#2B2640;--line:#4A4363;--ink:#F4F1E8;--soft:#C9C3DA;--pink:#E8457A;--sea:#1F7A8C;--green:#2E7D4F}
+:root{color-scheme:dark;--bg:#2B0609;--panel:#420B12;--line:#7A2A33;--ink:#F4F1E8;--soft:#EAD7CF;--pink:#F4EBDC;--sea:#6B2C6E;--green:#7B2D6B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;min-height:100dvh;overflow-x:clip}
-h1,h2,.big,.btn,.card p,.clock{font-family:'Fredoka',Arial,sans-serif}
+h1,h2,.big,.btn,.card p,.clock{font-family:'Contrail One','Fredoka',Arial,sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.me{margin:0 0 14px}.me select{width:100%;min-height:48px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;font-size:17px;padding:8px 10px}
+#found button.mine{outline:3px solid #F4F1E8}
+.card .say{font-size:clamp(18px,4.6vw,24px);line-height:1.35;color:#F4F1E8;font-style:italic;max-width:560px;margin:8px 0}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B0609">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<style>
+.lbBtn{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-size:22px;cursor:pointer}
+.lbList{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.lbList li::before{content:none!important;display:none!important}.lbList li{display:flex;align-items:center;gap:10px;background:#2B0609;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.lbList .r{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;width:1.6em;color:#F07C8E;flex:none}
+.lbList .n{flex:1;min-width:0;font-weight:700}
+.lbList .n small{display:block;font-weight:400;color:#EAD7CF;font-size:13px}
+.lbList .s{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-weight:600;font-size:24px}
+.lbSec{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:18px;margin:4px 0 8px;text-align:left;color:#F07C8E}
+.lbEmpty{color:#EAD7CF;margin:0 0 14px}
+.lbReset{background:none;border:0;color:#EAD7CF;text-decoration:underline;margin-top:10px;min-height:44px;cursor:pointer;font-size:15px}
+</style>
+<script>
+window._wav=(f,len)=>{const k=f+'_'+len;window._wc=window._wc||{};if(window._wc[k])return window._wc[k];const sr=22050,n=Math.floor(sr*len),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/150)*Math.max(0,1-i/n);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*.7*32767,true)}const u=new Uint8Array(buf);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return window._wc[k]='data:audio/wav;base64,'+btoa(b)};
+window.bp=(n,f,len,gap)=>{n=n||1;f=f||880;len=len||.15;gap=gap||.22;let ok=false;
+ try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();
+  if(a.state==='running'){for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*gap;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+.02)}ok=true}}catch(e){}
+ if(!ok){const src=window._wav(f,len);for(let i=0;i<n;i++)setTimeout(()=>{try{const au=new Audio(src);au.volume=1;const p=au.play();p&&p.catch&&p.catch(()=>{})}catch(e){}},i*gap*1000)}};
+addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#intro .introBox'),go=document.getElementById('introGo');if(!box||!go||document.getElementById('sndTest'))return;const b=document.createElement('button');b.type='button';b.id='sndTest';b.textContent='🔊 Test the sound';b.style.cssText='display:block;margin:0 auto 12px;background:none;border:1px solid rgba(244,235,220,.35);color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer';b.onclick=()=>{try{window._unlock&&window._unlock()}catch(e){}window.endBeep&&endBeep()};box.insertBefore(b,go)});
+window.tickBeep=()=>bp(1,660,.09);
+window.endBeep=()=>{bp(3,880,.2,.28);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+window._unlock=()=>{try{const a=window._ac||(window._ac=new(window.AudioContext||window.webkitAudioContext)());if(a.state!=='running')a.resume();const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,window._unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window._ac&&window._ac.state!=='running')window._ac.resume()});
+</script>
+<script src="roster.js"></script>
+<script src="stats.js"></script>
+<script>try{const m=Roster.me();if(m&&!localStorage.getItem("grablish-sar-me"))localStorage.setItem("grablish-sar-me",m)}catch(e){}</script>
+<style>@font-face{font-family:'Contrail One';src:url('fonts/ContrailOne-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>.top svg,.brand svg,header svg{display:block;flex:none}.brand{align-items:center}.brand h1,.top h1{margin-top:0}</style>
 </head>
 <body>
 <style>
@@ -29,41 +68,73 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 h2{font-size:28px;margin:0 0 6px;font-weight:600}
 .muted{color:var(--soft);margin:0 0 14px}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
-textarea,input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#16132A;color:var(--ink);min-height:44px}
+textarea,input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1C0305;color:var(--ink);min-height:44px}
 textarea{min-height:140px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
 .row>*{flex:1 1 160px}
-.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#1E1A2E}
+.btn{border:0;border-radius:18px;padding:14px 18px;font-size:22px;font-weight:600;min-height:56px;background:var(--pink);color:#2B0609}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-size:17px;min-height:44px}
 .btn:disabled{opacity:.45;cursor:default}
 .card{border-radius:28px;min-height:min(46dvh,360px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--panel)}
-.card.back{background:repeating-linear-gradient(45deg,#2B2640 0 18px,#332D4C 18px 36px);border:3px solid var(--pink);cursor:pointer}
+.card.back{background:#1C0305 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%231C0305%22%2F%3E%3Cpath%20d%3D%22M0%200%20L28%2028%20M28%200%20L0%2028%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%224%203%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%200%20L28%2014%20M0%2014%20L14%2028%20M14%200%20L0%2014%20M28%2014%20L14%2028%22%20stroke%3D%22%239B5BD6%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%222%202.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");cursor:pointer}
 .card.sea{background:var(--sea)}
 .card.flip{animation:flip .4s ease-in-out}
 @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .card .sub{font-family:'Nunito Sans',Arial,sans-serif;color:var(--soft);font-size:17px;margin:6px 0 0}
-.card.sea .sub{color:#DDF3F6}
+.card.sea .sub{color:#F3DDEB}
 .card .big{font-size:clamp(40px,9vw,80px);font-weight:600;line-height:1.05;margin:4px 0}
 .clock{font-size:clamp(56px,14vw,110px);font-weight:600;line-height:1;margin:6px 0}
 .found{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.found button{width:100%;text-align:left;border:0;border-radius:14px;padding:10px 14px;min-height:48px;background:#211D33;color:var(--ink);font-weight:700}
+.found button{width:100%;text-align:left;border:0;border-radius:14px;padding:10px 14px;min-height:48px;background:#33080D;color:var(--ink);font-weight:700}
 .found button[aria-pressed=true]{background:var(--green)}
-.found b{float:right;font-family:'Fredoka',Arial,sans-serif}
+.found b{float:right;font-family:'Contrail One','Fredoka',Arial,sans-serif}
 .tally{margin:14px 0 0;color:var(--soft)}
 </style>
 <header class="top">
-<a class="brand" href="index.html" aria-label="Grab Lish! home">
-<svg width="44" height="48" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg>
-<h1>Grab Lish! <small>Sardines</small></h1>
+<a class="brand" href="index.html" aria-label="Ms. Minx Plays home">
+<svg width="44" height="44"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg>
+<h1>Ms. Minx Plays… <small>Sardines</small></h1>
 </a>
-<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #4A4363;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
+<a class="back" href="index.html" style="margin-left:auto;flex:none;border:1px solid #7A2A33;border-radius:999px;padding:10px 16px;min-height:44px;color:#F4F1E8;text-decoration:none;font-weight:700;font-family:'Nunito Sans',Arial,sans-serif;font-size:15px">← All games</a>
 </header>
+<style>
+.room{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.roomBtn{border:1px solid #7A2A33;background:none;color:#F4F1E8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.roompanel{background:#420B12;border-radius:18px;padding:14px 16px;margin-top:10px}
+.roompanel p{margin:0 0 10px;color:#EAD7CF;font-size:15px}
+.rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rrow button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;background:#F4EBDC;color:#2B0609}
+.rrow button.alt{background:#F4F1E8}
+.rrow input{width:7.5em;font-size:18px;letter-spacing:4px;text-transform:uppercase;padding:10px;border-radius:12px;border:1px solid #7A2A33;background:#1C0305;color:#F4F1E8;min-height:44px}
+.rs{margin:10px 0 0!important;font-weight:700;color:#F4F1E8!important}
+</style>
+<div class="room">
+<button id="roomBtn" class="roomBtn">Play together</button>
+<div id="roomPanel" class="roompanel" hidden>
+<div id="roomStart">
+<p>Optional: play on several phones at once. One phone hosts, the others join with the host’s code.</p>
+<div class="rrow">
+<button id="roomHost">Host a room</button>
+<label for="roomCode" class="rs" style="margin:0!important">Code</label>
+<input id="roomCode" maxlength="4" autocomplete="off">
+<button id="roomJoin" class="alt">Join</button>
+</div>
+</div>
+<div id="roomOn" class="rrow" hidden><button id="roomLeave" class="alt">Leave room</button></div>
+<p id="roomStatus" class="rs" aria-live="polite"></p>
+</div>
+</div>
 <main>
+<div class="me" id="meBox" hidden>
+<label for="me">Which player is on this phone?</label>
+<select id="me"></select>
+</div>
 <section id="setup" class="panel">
 <h2>Who’s playing?</h2>
-<p class="muted">Add everyone’s name, one per line.</p>
-<label for="names">Players</label>
-<textarea id="names"></textarea>
+<p class="muted">Everyone’s in by default. Tap someone to sit them out.</p>
+<div id="rcPick"></div>
+<label for="names" hidden>Players</label>
+<textarea id="names" hidden></textarea>
 <div class="row">
 <div><label for="hideSecs">Hiding time (seconds)</label><input id="hideSecs" type="number" min="15" max="600" value="60" inputmode="numeric"></div>
 <button class="btn" id="go">Pick a hider</button>
@@ -82,80 +153,192 @@ textarea{min-height:140px;resize:vertical}
 </section>
 </main>
 
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+// ---- Room mode: optional play-together over the internet (PeerJS, no sign-up) ----
+// The host's phone runs the game; everyone else's phone mirrors it and sends taps to the host.
+const Room={peer:null,conns:[],host:false,code:null};
+function roomSay(t){const e=document.getElementById('roomStatus');if(e)e.textContent=t}
+function roomUI(){
+  const on=!!Room.code;
+  document.getElementById('roomStart').hidden=on;
+  document.getElementById('roomOn').hidden=!on;
+  const n=document.getElementById('roomBtn');if(n)n.textContent=on?'Room '+Room.code:'Play together';
+}
+function roomCount(){roomSay('Room '+Room.code+' · '+(Room.conns.length+1)+' phone'+(Room.conns.length?'s':'')+' connected. Share the code.')}
+function roomReady(){if(typeof Peer==='undefined'){roomSay('Room mode needs the internet and a normal web browser. It doesn’t run inside this preview.');return false}return true}
+function hostRoom(prefix){
+  if(!roomReady())return;
+  roomSay('Opening a room…');
+  const code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');
+  const peer=new Peer(prefix+code);Room.peer=peer;
+  peer.on('open',()=>{Room.host=true;Room.code=code;roomUI();roomCount();onRoomChange()});
+  peer.on('connection',c=>{
+    c.on('open',()=>{Room.conns.push(c);c.send({type:'state',s:snapshot()});roomCount()});
+    c.on('data',d=>{if(d&&d.type==='act')act(d.a,true)});
+    c.on('close',()=>{Room.conns=Room.conns.filter(x=>x!==c);roomCount()});
+  });
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom(prefix)}else roomSay('Couldn’t open a room ('+e.type+'). Check your internet and try again.')});
+}
+function joinRoom(prefix,code){
+  if(!roomReady())return;
+  code=(code||'').trim().toUpperCase();
+  if(code.length!==4){roomSay('Room codes have 4 letters.');return}
+  roomSay('Joining '+code+'…');
+  const peer=new Peer();Room.peer=peer;
+  peer.on('open',()=>{
+    const c=peer.connect(prefix+code,{reliable:true});
+    c.on('open',()=>{Room.conns=[c];Room.code=code;Room.host=false;roomUI();roomSay('Joined room '+code+'. The host’s phone runs the game.');onRoomChange()});
+    c.on('data',d=>{if(d&&d.type==='state')takeState(d.s)});
+    c.on('close',()=>{roomSay('The room closed.');leaveRoom(true)});
+  });
+  peer.on('error',e=>roomSay(e.type==='peer-unavailable'?'No room with that code. Check it with the host.':'Couldn’t join ('+e.type+'). Try Wi-Fi, or try again.'));
+}
+function leaveRoom(quiet){
+  try{Room.peer&&Room.peer.destroy()}catch(e){}
+  Room.peer=null;Room.conns=[];Room.host=false;Room.code=null;roomUI();
+  if(!quiet)roomSay('You left the room. You’re playing on your own phone again.');
+  onRoomChange();
+}
+function act(a,fromGuest){
+  if(Room.code&&!Room.host&&!fromGuest){const c=Room.conns[0];if(c&&c.open)c.send({type:'act',a});return}
+  apply(a);
+}
+function broadcast(){if(Room.host)Room.conns.forEach(c=>{if(c.open)c.send({type:'state',s:snapshot()})})}
+function wireRoom(prefix){
+  const $r=id=>document.getElementById(id);
+  $r('roomBtn').addEventListener('click',()=>{const p=$r('roomPanel');p.hidden=!p.hidden});
+  $r('roomHost').addEventListener('click',()=>hostRoom(prefix));
+  $r('roomJoin').addEventListener('click',()=>joinRoom(prefix,$r('roomCode').value));
+  $r('roomCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom(prefix,$r('roomCode').value)});
+  $r('roomLeave').addEventListener('click',()=>leaveRoom(false));
+  roomUI();
+}
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={names:'',hide:60,hider:'',phase:'setup',found:[],losses:{}},timer=null,t0=0,left=0,last='';
-try{const s=JSON.parse(localStorage.getItem('grablish-sar'));if(s)S=Object.assign(S,s)}catch(e){}
-if(S.phase==='hiding'||S.phase==='search')S.phase='flipped';
-function save(){try{localStorage.setItem('grablish-sar',JSON.stringify(S))}catch(e){}}
+function fresh(){return{names:'',hide:60,hider:'',phase:'setup',found:[],losses:{},nextHider:'',hideEnd:0,searchStart:0,firsts:{},rounds:{}}}
+let S=fresh(),solo=null,last='',me='',prevPhase='';
+try{const s=JSON.parse(localStorage.getItem('grablish-sar'));if(s)S=Object.assign(fresh(),s)}catch(e){}
+if(S.phase==='flipped'||S.phase==='mono')S.phase='picked';
+try{me=localStorage.getItem('grablish-sar-me')||''}catch(e){}
+const guest=()=>Room.code&&!Room.host;
+function save(){if(guest())return;try{localStorage.setItem('grablish-sar',JSON.stringify(S))}catch(e){}}
 const list=()=>S.names.split(/[\n,]/).map(s=>s.trim()).filter(Boolean);
 const seekers=()=>list().filter(n=>n!==S.hider);
-const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-function card(cls,html,tap){
-  const c=$('card'),key=cls+html;if(key===last&&!/clock/.test(html))return;
-  const anim=cls.includes('flip');last=key;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const now=()=>Date.now();
+function buzz(){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}buzz()}
+function card(cls,html){
+  const c=$('card'),key=cls+html;if(key===last)return;
+  const anim=cls.includes('flip')&&!last.startsWith(cls);last=key;
   c.className='card '+cls.replace('flip','');if(anim){void c.offsetWidth;c.className='card flip '+cls.replace('flip','')}
-  c.innerHTML=html;
-  if(tap){c.setAttribute('role','button');c.tabIndex=0}else{c.removeAttribute('role');c.tabIndex=-1}
+  c.innerHTML=html;c.removeAttribute('role');c.tabIndex=-1;
 }
+const one=()=>!Room.code;   // one phone: the sardine keeps it all round
+const inControl=()=>one()||me===S.hider||(Room.host&&!list().includes(me));
+
+window.snapshot=()=>S;
+window.takeState=s=>{S=s;render()};
+window.onRoomChange=()=>{if(guest()){solo=solo||S}else if(solo){S=solo;solo=null}last='';render()};
+
+function finishIfDone(){const sk=seekers();if(sk.length>1&&S.found.length>=sk.length-1){S.phase='done';sk.forEach(x=>S.rounds[x]=(S.rounds[x]||0)+1);if(S.found[0])S.firsts[S.found[0]]=(S.firsts[S.found[0]]||0)+1;const loser=sk.find(x=>!S.found.includes(x));if(loser){S.losses[loser]=(S.losses[loser]||0)+1;S.nextHider=loser}}}
+function pickHider(){const p=list();return p.includes(S.nextHider)&&S.phase==='done'?S.nextHider:p[Math.floor(Math.random()*p.length)]}
+window.apply=a=>{
+  if(a.t==='go'){S.names=a.names;S.hide=a.hide;if(list().length<3)return;S.hider=pickHider();S.nextHider='';S.found=[];S.phase=Room.code?'brief':'picked'}
+  else if(a.t==='show'){if(S.phase==='picked')S.phase='brief'}
+  else if(a.t==='hide'){if(S.phase==='brief'){S.phase='hiding';S.hideEnd=now()+S.hide*1000}}
+  else if(a.t==='tick'){if(S.phase==='hiding'&&now()>=S.hideEnd){S.phase='search';S.searchStart=S.hideEnd}else return}
+  else if(a.t==='found'){if(S.phase!=='search')return;const i=S.found.indexOf(a.n);if(i>=0)S.found.splice(i,1);else if(seekers().includes(a.n))S.found.push(a.n);finishIfDone()}
+  else if(a.t==='newRound'){if(list().length<3){S.phase='setup'}else{S.hider=pickHider();S.nextHider='';S.found=[];S.phase=Room.code?'brief':'picked'}}
+  else if(a.t==='edit'){S.phase='setup'}
+  else if(a.t==='lbReset'){S.losses={};S.firsts={};S.rounds={};S.nextHider=''}
+  save();render();broadcast();
+};
+
 function render(){
+  const names=list();$('meBox').hidden=!Room.code||!names.length;
+  if(Room.code){const opts='<option value="">Just watching</option>'+names.map(n=>'<option'+(n===me?' selected':'')+'>'+esc(n)+'</option>').join('');if($('me').dataset.o!==opts){$('me').innerHTML=opts;$('me').dataset.o=opts}}
   $('setup').hidden=S.phase!=='setup';$('game').hidden=S.phase==='setup';
-  if(S.phase==='setup'){if(document.activeElement!==$('names'))$('names').value=S.names;$('hideSecs').value=S.hide;$('go').disabled=list().length<3;return}
+  if(S.phase==='setup'){if(document.activeElement!==$('names'))$('names').value=S.names;if(document.activeElement!==$('hideSecs'))$('hideSecs').value=S.hide;$('go').disabled=names.length<3;prevPhase='setup';return}
+  // never beep on the sardine's phone: it would give their hiding spot away
+  if(prevPhase&&prevPhase!==S.phase){
+    if(S.phase==='search'&&me!==S.hider)endBeep();
+    if(S.phase==='done'&&me!==S.hider)endBeep();
+  }
+  prevPhase=S.phase;
   const m=$('main');m.hidden=true;$('found').hidden=true;
   const tl=Object.entries(S.losses).filter(([,v])=>v).map(([k,v])=>esc(k)+' '+v).join(' · ');
   $('tally').innerHTML=tl?'Times caught searching last: '+tl:'';
-  if(S.phase==='picked'){card('back','<p class="big">Who’s hiding?</p><p class="sub">Everyone close your eyes. Then tap to flip.</p>',true);return}
-  if(S.phase==='flipped'){card('sea flip','<p class="sub">Your hider is</p><p class="big">'+esc(S.hider)+'</p><p class="sub">Everyone else: eyes closed and count with the timer.</p>',false);m.hidden=false;m.textContent='Start the hiding countdown';return}
-  if(S.phase==='hiding'){card('sea','<p class="sub">'+esc(S.hider)+' is hiding</p><p class="clock">'+fmt(left)+'</p><p class="sub">Eyes closed, no peeking!</p>',false);return}
-  if(S.phase==='search'||S.phase==='done'){
-    const sk=seekers(),f=S.found;
-    if(S.phase==='search')card('sea','<p class="sub">Ready or not! Find '+esc(S.hider)+' and squeeze in.</p><p class="clock">'+fmt((Date.now()-t0)/1000)+'</p><p class="sub">Tap your name below when you’re in the hiding spot.</p>',false);
-    else{const loser=sk.find(n=>!f.includes(n));card('flip','<p class="sub">Last one searching</p><p class="big">'+esc(loser||'Nobody')+'</p><p class="sub">'+esc(loser||'')+(loser?' hides next round, or takes a sip.':'')+'</p>',false)}
-    $('found').hidden=false;
-    $('found').innerHTML=sk.map(n=>{const i=f.indexOf(n);return `<li><button aria-pressed="${i>=0}" data-n="${esc(n)}">${esc(n)}${i>=0?'<b>'+(i+1)+'</b>':''}</button></li>`}).join('');
-  }
+  const H=esc(S.hider),n=S.hide;
+  if(S.phase==='picked'){
+    card('sea','<p class="sub">This round’s sardine is</p><p class="big">🐟 '+H+'</p><p class="sub">📱 Pass the phone to '+H+'.</p>');
+    m.hidden=false;m.textContent='I’m '+S.hider+', show me';return}
+  if(S.phase==='brief'){
+    if(inControl()){
+      card('sea','<p class="sub">'+H+', shout it out:</p><p class="say">“I’m hiding, I’m hiding, I’m hiding… timer starts now!”</p><p class="sub">'+(one()?'Tap the button on “now”, <b>leave the phone here</b> and go hide.':'Tap the button on “now” and go hide. Your phone stays silent.')+'</p>');
+      m.hidden=false;m.textContent='Timer starts now!';
+    }else card('sea','<p class="sub">This round’s sardine is</p><p class="big">🐟 '+H+'</p><p class="sub">Eyes on '+H+'. The timer starts when they say “now”.</p>');
+    return}
+  if(S.phase==='hiding'){
+    const sl=Math.max(0,Math.ceil((S.hideEnd-now())/1000)),l=fmt(sl);
+    if(sl<=3&&sl>0&&sl!==window._sb&&me!==S.hider){window._sb=sl;tickBeep()}
+    if(one())card('sea','<p class="sub">'+H+' is hiding</p><p class="clock">'+l+'</p><p class="sub">Everyone else: eyes closed, no peeking! The phone beeps when it’s time to search.</p>');
+    else if(me===S.hider)card('sea','<p class="sub">Go hide, '+H+'!</p><p class="clock">'+l+'</p><p class="sub">Your phone is on silent.</p>');
+    else card('sea','<p class="sub">'+H+' is hiding</p><p class="clock">'+l+'</p><p class="sub">Eyes closed, no peeking! Your phone beeps when it’s time to search.</p>');
+    return}
+  const sk=seekers(),f=S.found,t=fmt((now()-S.searchStart)/1000);
+  if(S.phase==='search'){
+    if(one())card('sea','<p class="sub">Ready or not! Go find '+H+' and squeeze in quietly.</p><p class="clock">'+t+'</p><p class="sub">Leave the phone here. When everyone’s back, tap names in the order you found '+H+'.</p>');
+    else if(me===S.hider)card('sea','<p class="sub">Shh, you’re hidden.</p><p class="clock">'+t+'</p><p class="sub">People tap in on their own phones. You can tap names below too.</p>');
+    else{const inn=me&&f.includes(me);
+      card('sea','<p class="sub">'+(inn?'You’re in! Squeeze tight and stay quiet.':'Ready or not! Find '+H+' and squeeze in.')+'</p><p class="clock">'+t+'</p><p class="sub">'+(me?(inn?'Tapped by mistake? Undo below.':'Found them? Tap the button below.'):'Pick your name above to tap in from this phone.')+'</p>');
+      if(me&&sk.includes(me)){m.hidden=false;m.textContent=inn?'Oops, I’m not in yet':'I found '+S.hider+'! I’m in 🐟'}}
+  }else{const loser=sk.find(x=>!f.includes(x));card('flip','<p class="sub">Last one searching</p><p class="big">'+esc(loser||'Nobody')+'</p><p class="sub">'+(loser?esc(loser)+' is the sardine next round. Or takes a sip.':'')+'</p>')}
+  $('found').hidden=false;
+  const fh=sk.map(x=>{const i=f.indexOf(x);return '<li><button aria-pressed="'+(i>=0)+'" data-n="'+esc(x)+'"'+(x===me?' class="mine"':'')+'>'+esc(x)+(i>=0?'<b>'+(i+1)+'</b>':'')+'</button></li>'}).join('');if($('found').dataset.h!==fh){$('found').innerHTML=fh;$('found').dataset.h=fh}
 }
-function stop(){clearInterval(timer);timer=null}
-$('go').addEventListener('click',()=>{S.names=$('names').value;S.hide=Math.max(15,parseInt($('hideSecs').value)||60);const p=list();if(p.length<3)return;S.hider=p[Math.floor(Math.random()*p.length)];S.found=[];S.phase='picked';save();render()});
-$('card').addEventListener('click',()=>{if(S.phase==='picked'){S.phase='flipped';save();render()}});
-$('card').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&S.phase==='picked'){e.preventDefault();S.phase='flipped';save();render()}});
+setInterval(()=>{if(S.phase==='hiding'&&!guest())apply({t:'tick'});if(S.phase==='hiding'||S.phase==='search')render()},500);
+$('go').addEventListener('click',()=>act({t:'go',names:$('names').value,hide:Math.max(15,parseInt($('hideSecs').value)||60)}));
 $('main').addEventListener('click',()=>{
-  if(S.phase!=='flipped')return;
-  S.phase='hiding';left=S.hide;render();
-  timer=setInterval(()=>{left--;if(left<=0){stop();beep();S.phase='search';t0=Date.now();render();timer=setInterval(render,1000)}else render()},1000);
+  if(S.phase==='picked')act({t:'show'});
+  else if(S.phase==='brief')act({t:'hide'});
+  else if(S.phase==='search'&&me)act({t:'found',n:me});
 });
-$('found').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||S.phase!=='search')return;
-  const n=b.dataset.n,i=S.found.indexOf(n);if(i>=0)S.found.splice(i,1);else S.found.push(n);
-  if(S.found.length>=seekers().length-1&&seekers().length>1){stop();S.phase='done';const loser=seekers().find(x=>!S.found.includes(x));if(loser)S.losses[loser]=(S.losses[loser]||0)+1;beep()}
-  save();render();
-});
-$('newRound').addEventListener('click',()=>{stop();const p=list();if(p.length<3){S.phase='setup'}else{S.hider=p[Math.floor(Math.random()*p.length)];S.found=[];S.phase='picked'}save();render()});
-$('edit').addEventListener('click',()=>{stop();S.phase='setup';save();render()});
-$('names').addEventListener('input',()=>{S.names=$('names').value;$('go').disabled=list().length<3;save()});
+$('found').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act({t:'found',n:b.dataset.n})});
+$('newRound').addEventListener('click',()=>act({t:'newRound'}));
+$('edit').addEventListener('click',()=>act({t:'edit'}));
+$('names').addEventListener('input',()=>{if(guest()){$('go').disabled=$('names').value.split(/[\n,]/).filter(x=>x.trim()).length<3;return}S.names=$('names').value;$('go').disabled=list().length<3;save();broadcast()});
+$('me').addEventListener('change',()=>{me=$('me').value;try{localStorage.setItem('grablish-sar-me',me)}catch(e){}last='';render()});
+wireRoom('grablish-sar-');
+window.LB={get(){const ns=[...new Set([...Object.keys(S.rounds),...Object.keys(S.losses),...Object.keys(S.firsts)])];
+  const rows=ns.map(n=>{const f=S.firsts[n]||0,l=S.losses[n]||0,rd=S.rounds[n]||0;return[n,f*2+Math.max(0,rd-l)-l,'found first '+f+'× · last '+l+'× · '+rd+' round'+(rd===1?'':'s')]}).sort((a,b)=>b[1]-a[1]);
+  return{sections:[{title:'Found +1 · found first +2 · last one −1',rows,empty:'Finish a round to start the leaderboard.'}],canReset:rows.length>0&&!guest()}},reset(){act({t:'lbReset'})}};
+const _rr=render;render=function(){_rr.apply(this,arguments);window.lbRefresh&&lbRefresh()};
 render();
 }
 </script>
+
 <style>@media (orientation:landscape) and (max-height:560px){.top{padding:8px 16px}.top h1{font-size:24px}.top svg{width:30px;height:34px}.room{padding-bottom:4px}#game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 18px;align-items:start}#game>.card{grid-column:1;grid-row:1/span 4;min-height:calc(100dvh - 90px)}#game>:not(.card){grid-column:2;margin:0}.clock{font-size:64px}.card .big{font-size:48px}}</style>
 <style>
 .intro[hidden]{display:none!important}
-.intro{position:fixed;inset:0;z-index:50;background:rgba(18,15,32,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.introBox{background:#2B2640;border:3px solid #E8457A;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(30,4,6,.94);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.introBox{margin:auto;background:#420B12;border:3px solid #F4EBDC;border-radius:28px;padding:24px 22px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-.introBox h2{font-family:'Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
+.introBox h2{font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:32px;line-height:1.1;margin:8px 0 14px;font-weight:600}
 .introBox ol{text-align:left;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .introBox li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:17px}
-.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#E8457A;color:#1E1A2E;display:grid;place-items:center;font-weight:700;font-family:'Fredoka',Arial,sans-serif}
-.introNote{color:#C9C3DA;font-size:15px;margin:0 0 14px}
-.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#E8457A;color:#1E1A2E;min-height:56px;width:100%;cursor:pointer}
-.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #E8457A;background:#2B2640;color:#F4F1E8;font-family:'Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
+.introBox li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#F4EBDC;color:#2B0609;display:grid;place-items:center;font-weight:700;font-family:'Contrail One','Fredoka',Arial,sans-serif}
+.introNote{color:#EAD7CF;font-size:15px;margin:0 0 14px}
+.introGo{border:0;border-radius:18px;padding:14px 24px;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;background:#F4EBDC;color:#2B0609;min-height:56px;width:100%;cursor:pointer}
+.howBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid #F4EBDC;background:#420B12;color:#F4F1E8;font-family:'Contrail One','Fredoka',Arial,sans-serif;font-size:24px;font-weight:600;cursor:pointer}
 @media (orientation:landscape) and (max-height:560px){.introBox{max-width:620px;padding:16px}.introBox svg{display:none}.introBox h2{font-size:26px;margin:0 0 8px}.introBox li{font-size:15px;margin:0 0 6px}}
 </style>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
-<div class="introBox"><svg width="72" height="80" viewBox="0 0 160 176" aria-hidden="true"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#E8457A"/><path d="M80 44 L80 122" stroke="#B3164F" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#F4F1E8" stroke-width="10" stroke-linecap="round"/></svg><h2 id="introT">Sardines, lish!</h2><ol><li><span>Add everyone’s name. The app picks a secret hider.</span></li><li><span>Everyone closes their eyes while the hider hides.</span></li><li><span>When time’s up, search. Find the hider? Squeeze in quietly and tap your name.</span></li><li><span>Last one still searching loses the round.</span></li></ol><button class="introGo" id="introGo">Let’s play</button></div>
+<div class="introBox"><svg width="72" height="72"  aria-hidden="true" viewBox="-20 -16 200 200"><circle cx="80" cy="84" r="100" fill="#F4EBDC"/><g transform="translate(80 84) scale(.68) translate(-80 -92)"><path d="M24 22 Q80 4 136 22 L136 100 Q136 170 80 170 Q24 170 24 100 Z" fill="#D42A65"/><path d="M80 44 L80 122" stroke="#8C0F3C" stroke-width="8" stroke-linecap="round"/><path d="M8 18 Q80 62 152 18" fill="none" stroke="#2B0609" stroke-width="10" stroke-linecap="round"/></g></svg><h2 id="introT">Sardines, lish!</h2><ol><li><span>Add everyone’s name. The app picks who hides, the <b>sardine</b>.</span></li><li><span>Pass the phone to the sardine. They shout “I’m hiding, I’m hiding, I’m hiding… timer starts now!”, tap start, <b>leave the phone</b> and hide.</span></li><li><span>When the phone beeps, go find them and squeeze in quietly. Back at the phone, tap names in the order you found them.</span></li><li><span>Last one still searching loses the round.</span></li></ol><p class="introNote">Playing on lots of phones? Tap <b>Play together</b>.</p><button class="introGo" id="introGo">Let’s play</button></div>
 </div>
 <button class="howBtn" id="howBtn" aria-label="How to play">?</button>
 <script>
@@ -168,5 +351,34 @@ document.getElementById('howBtn').addEventListener('click',open);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!i.hidden)close()});
 if(!seen)open();}
 </script>
+<style>@media (max-width:520px){.top h1,.brand h1{white-space:nowrap;font-size:clamp(18px,5.4vw,26px)!important}.top h1 small,.brand h1 small{white-space:normal}}</style>
+<button class="lbBtn" id="lbBtn" aria-label="Leaderboard" aria-controls="lb">🏆</button>
+<div class="intro" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="introBox"><h2 id="lbT">🏆 Leaderboard</h2><div id="lbBody"></div><button class="introGo" id="lbClose">Back to the game</button><br><button class="lbReset" id="lbReset">Reset the leaderboard</button></div></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let armed=0;
+function draw(){const d=window.LB?LB.get():{sections:[]};let h='';
+ (d.sections||[]).forEach(sec=>{if(sec.title)h+='<p class="lbSec">'+e(sec.title)+'</p>';
+  if(!sec.rows.length){h+='<p class="lbEmpty">'+e(sec.empty||'No scores yet.')+'</p>';return}
+  h+='<ol class="lbList">'+sec.rows.map((r,i)=>'<li><span class="r">'+(i===0&&r[1]>0&&!sec.noMedal?'<span class="crownE" role="img" aria-label="Winner" style="font-size:20px;line-height:1;display:inline-block;vertical-align:middle">👑</span>':(i+1))+'</span><span class="n">'+e(r[0])+(r[2]?'<small>'+e(r[2])+'</small>':'')+'</span><span class="s">'+e(r[1])+'</span></li>').join('')+'</ol>'});
+ if(!h)h='<p class="lbEmpty">'+e(d.empty||'No scores yet. Play a round!')+'</p>';
+ g('lbBody').innerHTML=h;g('lbReset').hidden=!d.canReset}
+window.lbRefresh=()=>{if(!g('lb').hidden)draw()};
+g('lbBtn').onclick=()=>{draw();g('lb').hidden=false;g('lbClose').focus()};
+g('lbClose').onclick=()=>{g('lb').hidden=true;g('lbBtn').focus()};
+g('lb').addEventListener('keydown',ev=>{if(ev.key==='Escape')g('lbClose').click()});
+g('lbReset').onclick=()=>{if(!armed){armed=1;g('lbReset').textContent='Tap again to wipe the scores';setTimeout(()=>{armed=0;g('lbReset').textContent='Reset the leaderboard'},3000);return}armed=0;g('lbReset').textContent='Reset the leaderboard';LB.reset();draw()};
+})();
+</script>
+<script>(()=>{const me=document.getElementById("me");if(me)me.addEventListener("change",()=>{if(me.value)Roster.setMe(me.value)})})()</script>
+<script>(()=>{const ta=document.getElementById("names"),G="sardines";const sync=()=>{const v=Roster.inGame(G).join("\n");if(ta.value!==v){ta.value=v;ta.dispatchEvent(new Event("input"));ta.dispatchEvent(new Event("change"))}};Roster.chips(document.getElementById("rcPick"),{game:G,onChange:sync});if(Roster.names().length)sync()})()</script>
+<div class="lbTip" id="lbTip" hidden role="status">🏆 Scores live here. Tap to check who’s winning.</div>
+<style>.lbTip{position:fixed;left:12px;bottom:72px;z-index:41;background:#F4EBDC;color:#2B0609;font-weight:700;font-size:14px;line-height:1.3;border-radius:14px;padding:10px 12px;max-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipIn .35s ease-out}.lbTip::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#F4EBDC}@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.lbTip{animation:none}}</style>
+<script>(()=>{const t=document.getElementById('lbTip'),b=document.getElementById('lbBtn');if(!t||!b)return;let seen=false;try{seen=localStorage.getItem('grablish-lbtip')==='1'}catch(e){}
+if(seen)return;const show=()=>{const i=document.getElementById('intro');if(i&&!i.hidden){setTimeout(show,800);return}t.hidden=false;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}setTimeout(hide,6000)};const hide=()=>{t.hidden=true;try{localStorage.setItem('grablish-lbtip','1')}catch(e){}};
+t.addEventListener('click',hide);b.addEventListener('click',hide);setTimeout(show,1200)})()</script>
+<style id="cardRatio">/* real playing-card shape: 5:7 portrait (63 x 88 mm) */
+.card{aspect-ratio:5/7;min-height:0!important;height:auto!important;width:min(100%,calc((100dvh - 420px) * 5 / 7),440px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px!important;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:560px){.card{width:min(100%,calc((100dvh - 40px) * 5 / 7))!important}}
+</style>
 </body>
 </html>
